@@ -1,112 +1,63 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#090611">
-<title>PURPLE BLOCKS</title>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#090611"><title>PURPLE ARCADE</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{color-scheme:dark;--bg:#090611;--panel:#151020;--panel2:#1d1530;--purple:#a855f7;--pink:#d946ef;--muted:#a99bbd;--line:#38234e}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% -10%,#32134c 0,#130b20 38%,#090611 75%);color:#fff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;overscroll-behavior:none}
-body{padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom);display:flex;justify-content:center}
-.app{width:min(100%,480px);padding:18px 0 22px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-.brand{font-weight:900;letter-spacing:2px;font-size:19px}.brand span{color:#c084fc}.tag{font-size:10px;color:#d8b4fe;border:1px solid #63378a;border-radius:99px;padding:6px 9px;letter-spacing:1px}
-.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
-.stat,.game-card,.below{background:linear-gradient(145deg,#1b1328,#100b19);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 30px #0005}
-.stat{padding:10px 8px;text-align:center}.stat label{display:block;color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase}.stat strong{display:block;font-size:20px;margin-top:3px;color:#e9d5ff;font-variant-numeric:tabular-nums}
-.game-card{padding:12px;position:relative}
-.board-wrap{position:relative;display:flex;justify-content:center}
-canvas#board{width:min(100%,300px);height:auto;aspect-ratio:1/2;background:#090611;border:1px solid #49305f;border-radius:8px;display:block;touch-action:none}
-.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;background:#090611d9;border-radius:8px;backdrop-filter:blur(4px);padding:20px}
-.overlay.hidden{display:none}.overlay h2{margin:0 0 8px;font-size:25px}.overlay p{margin:0 0 16px;color:#c4b5d5;font-size:13px;line-height:1.5}
-button{border:0;color:white;font:inherit;font-weight:750;cursor:pointer;touch-action:manipulation}
-.primary{background:linear-gradient(110deg,#9333ea,#c026d3);padding:13px 24px;border-radius:12px;box-shadow:0 6px 22px #a855f755}
-.below{margin-top:12px;padding:13px}
-.nextrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.nextlabel{font-size:11px;color:var(--muted);letter-spacing:1px}.nextcanvas{width:88px;height:68px;background:#0b0712;border:1px solid #38234e;border-radius:9px}
-.controls{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
-.ctrl{height:52px;border-radius:13px;background:linear-gradient(145deg,#28183b,#171020);border:1px solid #52336d;font-size:21px;box-shadow:inset 0 1px #ffffff12}
-.ctrl:active{transform:scale(.96);background:#512477}.wide{grid-column:span 2;font-size:13px;height:44px}
-.hint{text-align:center;color:#8f819f;font-size:10px;line-height:1.5;margin:12px 4px 0}
-.footer{text-align:center;color:#675a75;font-size:10px;margin-top:14px;letter-spacing:1px}
-@media(min-height:780px){.app{padding-top:24px}.game-card{padding:16px}canvas#board{width:min(100%,320px)}}
-</style>
-</head>
-<body>
-<main class="app">
-<header><div class="brand">PURPLE<span>BLOCKS</span></div><div class="tag">MINI GAME · V1.0</div></header>
-<section class="stats">
- <div class="stat"><label>Очки</label><strong id="score">0</strong></div>
- <div class="stat"><label>Уровень</label><strong id="level">1</strong></div>
- <div class="stat"><label>Рекорд</label><strong id="best">0</strong></div>
-</section>
-<section class="game-card">
- <div class="board-wrap">
-  <canvas id="board" width="300" height="600" aria-label="Игровое поле"></canvas>
-  <div class="overlay" id="overlay"><h2 id="overlayTitle">PURPLE BLOCKS</h2><p id="overlayText">Собирай горизонтальные линии и набирай очки.<br>Управление — кнопками ниже или свайпами.</p><button class="primary" id="startBtn">НАЧАТЬ ИГРУ</button></div>
- </div>
-</section>
-<section class="below">
- <div class="nextrow"><div><div class="nextlabel">СЛЕДУЮЩАЯ ФИГУРА</div><div style="font-size:12px;color:#c4b5d5;margin-top:5px">Планируй следующий ход</div></div><canvas id="next" class="nextcanvas" width="176" height="136"></canvas></div>
- <div class="controls">
-  <button class="ctrl" data-act="left" aria-label="Влево">←</button>
-  <button class="ctrl" data-act="rotate" aria-label="Повернуть">↻</button>
-  <button class="ctrl" data-act="right" aria-label="Вправо">→</button>
-  <button class="ctrl" data-act="down" aria-label="Вниз">↓</button>
-  <button class="ctrl wide" id="pauseBtn">Ⅱ ПАУЗА</button>
-  <button class="ctrl wide" id="restartBtn">↻ ЗАНОВО</button>
- </div>
- <p class="hint">На компьютере: ← → движение · ↑ поворот · ↓ ускорить · Пробел — сбросить фигуру.<br>На телефоне: кнопки или свайпы по игровому полю.</p>
-</section>
-<div class="footer">BUILT FOR TELEGRAM · PURPLE BLOCKS</div>
-</main>
+:root{color-scheme:dark;--bg:#090611;--panel:#171020;--line:#50306b;--purple:#a855f7;--pink:#e879f9;--muted:#b7a5c9}*{box-sizing:border-box}body{margin:0;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom);background:radial-gradient(ellipse at 50% -10%,#381653,#130b20 45%,#090611 80%);color:#fff;font:15px system-ui;min-height:100vh}.app{max-width:520px;margin:auto;padding:16px 0 28px}.top,.row,.profile,.stats,.sectionhead{display:flex;align-items:center;gap:9px}.top,.sectionhead{justify-content:space-between}.logo{font-size:20px;font-weight:950;letter-spacing:1.5px}.logo b{color:#d8b4fe}.pill{font-size:10px;border:1px solid #704596;border-radius:20px;padding:6px 9px;color:#e9d5ff}.panel,.profile,.stat{background:linear-gradient(145deg,#21152e,#100b18);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 28px #0005}.profile{padding:11px;margin:12px 0}.avatar{background:linear-gradient(140deg,#9333ea,#db2777);border-radius:13px;padding:10px;font-size:20px}.sub,.desc,.notice{color:var(--muted);font-size:11px}.currency{margin-left:auto;color:#f0abfc;text-align:right;font-weight:850}.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:10px 0}.stat{text-align:center;padding:9px 3px}.stat label{display:block;color:var(--muted);font-size:9px}.stat strong{font-size:17px;color:#ead5ff}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}.tab,button{font:inherit;color:white;border:0;cursor:pointer;touch-action:manipulation}.tab{background:#1b1126;border:1px solid #48285f;border-radius:11px;padding:10px 3px;font-size:11px;font-weight:800}.tab.active,.primary{background:linear-gradient(110deg,#792bc1,#c026d3);border-color:#d8b4fe}.panel{padding:13px;margin:0 0 12px}.panel h2{font-size:17px;margin:0 0 5px}.desc{line-height:1.5;margin:0 0 11px}.primary,.secondary{padding:11px 14px;border-radius:11px;font-weight:800}.secondary{background:#2a193b;border:1px solid #593777}.grow{flex:1}.hidden{display:none!important}canvas{display:block;margin:auto;max-width:100%;background:#090611;border:1px solid #50306b;border-radius:9px;touch-action:none}.board{width:min(100%,300px);aspect-ratio:1/2}.pong{width:min(100%,330px);aspect-ratio:3/4}.controls{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:9px}.ctrl{height:45px;background:#2a193b;border:1px solid #593777;border-radius:11px;font-size:20px}.bigclick{width:170px;height:170px;border-radius:50%;display:block;margin:14px auto;background:radial-gradient(circle at 30% 25%,#f0c4ff,#9333ea 50%,#42156a);border:7px solid #71419a;font-size:42px;box-shadow:0 0 32px #a855f766}.upgrades,.chargrid{display:grid;gap:8px}.upgrade{display:flex;align-items:center;gap:8px;padding:9px;background:#100b19;border:1px solid #432b59;border-radius:11px;font-size:12px}.price{color:#f0abfc;margin-left:auto}.chargrid{grid-template-columns:repeat(3,1fr)}.char{text-align:center;padding:9px 4px;background:#100b19;border:1px solid #432b59;border-radius:11px}.char .face{font-size:25px}.char b{display:block;font-size:10px}.char small{font-size:9px;color:var(--muted)}.char button{display:block;width:100%;margin-top:7px;padding:7px 2px;background:#55257c;border-radius:8px;font-size:10px}.track{height:10px;background:#2a193b;border-radius:10px;overflow:hidden}.track i{display:block;height:100%;background:linear-gradient(90deg,#9333ea,#f0abfc)}.lanes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}.lane{height:190px;background:#100b19;border:1px solid #50306b;border-radius:9px;position:relative;overflow:hidden}.hit{position:absolute;bottom:22px;left:4px;right:4px;height:4px;background:#f0d7ff;box-shadow:0 0 10px #d8b4fe}.note{position:absolute;left:4px;width:calc(100% - 8px);height:13px;border-radius:7px;background:#c084fc;box-shadow:0 0 12px #a855f7}.lane button{position:absolute;inset:0;background:transparent;width:100%}input[type=file]{max-width:100%;font-size:11px;color:#d8b4fe}audio{width:100%;height:34px}table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;padding:8px 4px;border-bottom:1px solid #39234d}th{color:var(--muted);font-size:10px}.notice{line-height:1.5;margin-top:9px}.footer{text-align:center;color:#8f7e9f;font-size:10px;margin-top:18px}
+</style></head><body><main class="app">
+<header class="top"><div class="logo">PURPLE <b>ARCADE</b></div><div class="pill">MINI GAMES · V2</div></header>
+<section class="profile"><div class="avatar">✦</div><div><b id="player">Игрок Telegram</b><div class="sub">Игровой профиль</div></div><div class="currency"><span id="gems">50</span> 💎<div class="sub">кристаллы</div></div></section>
+<section class="stats"><div class="stat"><label>Уровень</label><strong id="level">1</strong></div><div class="stat"><label>Очки</label><strong id="total">0</strong></div><div class="stat"><label>Доход / сек</label><strong id="income">0</strong></div></section>
+<nav><button class="tab active" data-tab="home">⌂ Главная</button><button class="tab" data-tab="blocks">▦ Блоки</button><button class="tab" data-tab="pong">🏓 Пинг-понг</button><button class="tab" data-tab="gifts">🎁 Подарки</button><button class="tab" data-tab="rhythm">♫ Ритм</button><button class="tab" data-tab="uma">🐎 Ума-кликер</button><button class="tab" data-tab="rank">♛ Топ</button></nav>
+<section id="home" class="view"><div class="panel"><h2>Добро пожаловать!</h2><p class="desc">Пять мини-игр, единый профиль, улучшения и прогресс в чёрно-фиолетовой неоновой теме.</p><div class="row"><button class="primary grow" onclick="show('blocks')">Играть</button><button class="secondary" onclick="show('gifts')">Подарки</button></div></div><div class="panel"><h2>Прогресс</h2><div class="track"><i id="xpbar" style="width:0%"></i></div><p class="notice" id="xptext">Набирай очки в играх.</p></div></section>
+<section id="blocks" class="view hidden"><div class="panel"><div class="sectionhead"><h2>Цветные блоки</h2><b id="bscore">0</b></div><p class="desc">Собирай горизонтальные линии. Свайп влево/вправо, вниз для ускорения, тап для поворота.</p><canvas id="tetris" class="board" width="300" height="600"></canvas><div class="controls"><button class="ctrl" onclick="tm(-1)">←</button><button class="ctrl" onclick="tr()">↻</button><button class="ctrl" onclick="tm(1)">→</button><button class="ctrl" onclick="td()">↓</button></div><div class="row" style="margin-top:9px"><button class="primary grow" onclick="tstart()">Старт / заново</button><button class="secondary" onclick="thard()">Сброс</button></div></div></section>
+<section id="pong" class="view hidden"><div class="panel"><div class="sectionhead"><h2>Neon Ping Pong</h2><b id="pscore">0 : 0</b></div><p class="desc">Води ракетку пальцем по полю или кнопками.</p><canvas id="pongcanvas" class="pong" width="300" height="400"></canvas><div class="row" style="margin-top:9px"><button class="secondary grow" onclick="paddle(-1)">▲</button><button class="secondary grow" onclick="paddle(1)">▼</button><button class="primary" onclick="pstart()">Старт</button></div></div></section>
+<section id="gifts" class="view hidden"><div class="panel"><h2>Telegram Gift Forge</h2><p class="desc">Игровая симуляция улучшения подарков и редкости. Не подключена к настоящим Telegram Gifts или Stars.</p><div style="text-align:center;padding:12px"><div style="font-size:64px" id="giftEmoji">🎁</div><b id="giftName">Обычный подарок</b><div class="sub" id="giftTier">Редкость I</div></div><div class="row"><button class="primary grow" onclick="upgradeGift()">⬆ Улучшить · <span id="giftCost">10</span> 💎</button><button class="secondary" onclick="sellGift()">Продать</button></div></div><div class="panel"><h2>Усилители</h2><div class="upgrades" id="giftUpgrades"></div></div></section>
+<section id="rhythm" class="view hidden"><div class="panel"><h2>Neon Rhythm</h2><p class="desc">Четыре дорожки и тайминговые ноты. Выбери легально полученный аудиофайл Animal I Have Become на своём устройстве. В комплекте тестовый ритм, точной автоматической синхронизации с песней пока нет.</p><input type="file" id="audioFile" accept="audio/*"><audio id="audio" controls></audio><div class="row" style="margin-top:9px"><button class="primary grow" onclick="rstart()">Начать</button><button class="secondary" onclick="rstop()">Стоп</button></div><div class="sectionhead" style="margin-top:10px"><b>Попадания</b><b id="rhits">0</b></div><div class="lanes" id="lanes"></div><div class="sub">Комбо: <b id="combo">0</b> · Точность: <b id="accuracy">—</b></div></div></section>
+<section id="uma" class="view hidden"><div class="panel"><h2>Uma Clicker Stable</h2><p class="desc">Фан-кликер с 15 героинями: собирай морковки, нанимай персонажей и получай пассивный доход. Без оригинальных игровых портретов.</p><b id="carrots">0</b> 🥕 · <span id="umaCps">0</span>/сек<button class="bigclick" onclick="clickUma()">🥕</button><div class="sectionhead"><h2>Твоя команда</h2><span class="sub" id="owned">0 / 15</span></div><div class="chargrid" id="chars"></div></div></section>
+<section id="rank" class="view hidden"><div class="panel"><h2>Таблица лидеров</h2><p class="desc">Демо-рейтинг. Для общего рейтинга игроков нужен сервер с проверкой Telegram initData и базой данных.</p><table><thead><tr><th>#</th><th>Игрок</th><th>Очки</th><th>Уровень</th></tr></thead><tbody id="leaders"></tbody></table><p class="notice">NPC — демонстрационные записи. Твой прогресс хранится локально на этом устройстве.</p></div><div class="panel"><h2>Мои рекорды</h2><p class="desc" id="records"></p></div></section>
+<footer class="footer">PURPLE ARCADE V2 · TELEGRAM MINI APP</footer></main>
 <script>
-(() => {
- const tg=window.Telegram?.WebApp;
- try{tg?.ready();tg?.expand();tg?.setHeaderColor?.('#090611');tg?.setBackgroundColor?.('#090611');}catch(e){}
- const COLS=10,ROWS=20,S=30;
- const canvas=document.getElementById('board'),ctx=canvas.getContext('2d');
- const nc=document.getElementById('next'),nctx=nc.getContext('2d');
- const scoreEl=document.getElementById('score'),levelEl=document.getElementById('level'),bestEl=document.getElementById('best');
- const overlay=document.getElementById('overlay'),titleEl=document.getElementById('overlayTitle'),textEl=document.getElementById('overlayText'),startBtn=document.getElementById('startBtn');
- const shapes=[
-  {m:[[1,1,1,1]],c:'#c084fc'},{m:[[1,1],[1,1]],c:'#f0abfc'},
-  {m:[[0,1,0],[1,1,1]],c:'#a855f7'},{m:[[1,0,0],[1,1,1]],c:'#8b5cf6'},
-  {m:[[0,0,1],[1,1,1]],c:'#d946ef'},{m:[[1,1,0],[0,1,1]],c:'#e879f9'},
-  {m:[[0,1,1],[1,1,0]],c:'#7c3aed'}
- ];
- let grid,cur,next,score=0,level=1,best=Number(localStorage.getItem('pb_best')||0),running=false,paused=false,over=false,last=0,acc=0,raf=0;
- bestEl.textContent=best;
- const clone=s=>s.map(r=>r.slice());
- function piece(){const p=shapes[Math.floor(Math.random()*shapes.length)];return {m:clone(p.m),c:p.c,x:Math.floor((COLS-p.m[0].length)/2),y:0};}
- function reset(){grid=Array.from({length:ROWS},()=>Array(COLS).fill(null));score=0;level=1;cur=piece();next=piece();running=true;paused=false;over=false;acc=0;updateStats();hideOverlay();cancelAnimationFrame(raf);last=0;draw();raf=requestAnimationFrame(loop);}
- function updateStats(){scoreEl.textContent=score;levelEl.textContent=level;bestEl.textContent=best;}
- function showOverlay(t,msg,btn){titleEl.textContent=t;textEl.innerHTML=msg;startBtn.textContent=btn;overlay.classList.remove('hidden');}
- function hideOverlay(){overlay.classList.add('hidden');}
- function collide(p,dx=0,dy=0,m=p.m){for(let y=0;y<m.length;y++)for(let x=0;x<m[y].length;x++)if(m[y][x]){let nx=p.x+x+dx,ny=p.y+y+dy;if(nx<0||nx>=COLS||ny>=ROWS||(ny>=0&&grid[ny][nx]))return true;}return false;}
- function merge(){cur.m.forEach((r,y)=>r.forEach((v,x)=>{if(v&&cur.y+y>=0)grid[cur.y+y][cur.x+x]=cur.c;}));}
- function clearLines(){let n=0;for(let y=ROWS-1;y>=0;y--)if(grid[y].every(Boolean)){grid.splice(y,1);grid.unshift(Array(COLS).fill(null));n++;y++;}if(n){score+=[0,100,300,500,800][n]*level;level=1+Math.floor(score/700);if(score>best){best=score;localStorage.setItem('pb_best',best);}updateStats();try{tg?.HapticFeedback?.notificationOccurred?.('success');}catch(e){}}}
- function spawn(){cur=next;next=piece();if(collide(cur)){endGame();}drawNext();}
- function lock(){merge();clearLines();spawn();}
- function move(dx,dy){if(!running||paused||over)return;if(!collide(cur,dx,dy)){cur.x+=dx;cur.y+=dy;draw();}else if(dy===1){lock();draw();}}
- function rotate(){if(!running||paused||over)return;let m=cur.m[0].map((_,i)=>cur.m.map(r=>r[i]).reverse());for(let k of [0,-1,1,-2,2])if(!collide(cur,k,0,m)){cur.m=m;cur.x+=k;break;}draw();}
- function hardDrop(){if(!running||paused||over)return;while(!collide(cur,0,1))cur.y++;lock();draw();}
- function endGame(){running=false;over=true;cancelAnimationFrame(raf);showOverlay('ИГРА ОКОНЧЕНА',`Твой результат: <b style="color:#e9d5ff">${score}</b><br>Рекорд: ${best}`,'ИГРАТЬ СНОВА');try{tg?.HapticFeedback?.notificationOccurred?.('error');}catch(e){}}
- function togglePause(){if(!running||over)return;paused=!paused;if(paused){cancelAnimationFrame(raf);showOverlay('ПАУЗА','Игра приостановлена. Продолжай, когда будешь готов.','ПРОДОЛЖИТЬ');}else{hideOverlay();last=0;raf=requestAnimationFrame(loop);}}
- function cell(c,x,y,size,alpha=1){ctx.globalAlpha=alpha;ctx.fillStyle=c;ctx.fillRect(x*size+1,y*size+1,size-2,size-2);ctx.fillStyle='#ffffff24';ctx.fillRect(x*size+3,y*size+3,size-6,3);ctx.globalAlpha=1;}
- function draw(){ctx.clearRect(0,0,300,600);ctx.fillStyle='#090611';ctx.fillRect(0,0,300,600);ctx.strokeStyle='#21152e';ctx.lineWidth=1;for(let x=0;x<=COLS;x++){ctx.beginPath();ctx.moveTo(x*S,0);ctx.lineTo(x*S,600);ctx.stroke();}for(let y=0;y<=ROWS;y++){ctx.beginPath();ctx.moveTo(0,y*S);ctx.lineTo(300,y*S);ctx.stroke();}grid.forEach((r,y)=>r.forEach((c,x)=>{if(c)cell(c,x,y,S);}));if(cur){cur.m.forEach((r,y)=>r.forEach((v,x)=>{if(v)cell(cur.c,cur.x+x,cur.y+y,S);}));let ghost={...cur,y:cur.y};while(!collide(ghost,0,1))ghost.y++;ghost.m.forEach((r,y)=>r.forEach((v,x)=>{if(v)cell(cur.c,ghost.x+x,ghost.y+y,S,.22);}));cur.m.forEach((r,y)=>r.forEach((v,x)=>{if(v)cell(cur.c,cur.x+x,cur.y+y,S);}));}}
- function drawNext(){nctx.clearRect(0,0,176,136);let m=next.m,sz=25,ox=(176-m[0].length*sz)/2,oy=(136-m.length*sz)/2;nctx.fillStyle='#0b0712';nctx.fillRect(0,0,176,136);m.forEach((r,y)=>r.forEach((v,x)=>{if(v){nctx.fillStyle=next.c;nctx.fillRect(ox+x*sz+1,oy+y*sz+1,sz-2,sz-2);nctx.fillStyle='#ffffff30';nctx.fillRect(ox+x*sz+3,oy+y*sz+3,sz-6,3);}}));}
- function loop(ts){if(!running||paused)return;if(!last)last=ts;let dt=ts-last;last=ts;acc+=dt;let speed=Math.max(90,800-(level-1)*65);if(acc>speed){move(0,1);acc=0;}if(running)raf=requestAnimationFrame(loop);}
- startBtn.addEventListener('click',()=>{if(paused){paused=false;hideOverlay();last=0;raf=requestAnimationFrame(loop);}else reset();});
- document.getElementById('pauseBtn').addEventListener('click',togglePause);
- document.getElementById('restartBtn').addEventListener('click',reset);
- document.querySelectorAll('[data-act]').forEach(b=>{let act=b.dataset.act;const fn=()=>{if(act==='left')move(-1,0);if(act==='right')move(1,0);if(act==='down')move(0,1);if(act==='rotate')rotate();};b.addEventListener('click',fn);b.addEventListener('touchstart',e=>{e.preventDefault();fn();},{passive:false});});
- document.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowDown','ArrowUp',' '].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft')move(-1,0);else if(e.key==='ArrowRight')move(1,0);else if(e.key==='ArrowDown')move(0,1);else if(e.key==='ArrowUp')rotate();else if(e.key===' ')hardDrop();else if(e.key==='Escape')togglePause();});
- let sx=0,sy=0;canvas.addEventListener('touchstart',e=>{let t=e.changedTouches[0];sx=t.clientX;sy=t.clientY;},{passive:true});
- canvas.addEventListener('touchend',e=>{if(!running||paused)return;let t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>25){move(dx>0?1:-1,0);}if(dy>28){if(dy>90)hardDrop();else move(0,1);}if(Math.abs(dx)<18&&Math.abs(dy)<18)rotate();},{passive:true});
- grid=Array.from({length:ROWS},()=>Array(COLS).fill(null));cur=null;next=piece();drawNext();draw();
-})();
-</script>
-</body>
-</html>
+const tg=window.Telegram?.WebApp;try{tg?.ready();tg?.expand();tg?.setHeaderColor?.('#090611');tg?.setBackgroundColor?.('#090611')}catch(e){}
+const $=id=>document.getElementById(id);let state=JSON.parse(localStorage.getItem('pa_state')||'null')||{gems:50,score:0,carrots:0,umaOwned:[],umaCps:0,gift:0,giftPower:0,blocks:0,pong:0,rhythm:0};
+function save(){localStorage.setItem('pa_state',JSON.stringify(state));refresh()}
+function refresh(){$('gems').textContent=Math.floor(state.gems);let total=state.score+state.blocks+state.pong+state.rhythm;$('total').textContent=total;$('level').textContent=1+Math.floor(total/500);$('income').textContent=state.umaCps+state.giftPower;$('carrots').textContent=Math.floor(state.carrots);$('umaCps').textContent=state.umaCps;$('owned').textContent=state.umaOwned.length+' / 15';$('xpbar').style.width=(total%500)/5+'%';$('xptext').textContent='До следующего уровня: '+(500-total%500)+' очков.';$('records').textContent='Блоки: '+state.blocks+' · Пинг-понг: '+state.pong+' · Ритм: '+state.rhythm+' · Кликер: '+Math.floor(state.carrots);drawGift();drawChars();drawLeaders()}
+function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.add('hidden'));$(id).classList.remove('hidden');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='blocks')tdraw();if(id==='pong')pdraw()}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+const gifts=[['🎁','Обычный подарок'],['🌹','Необычный подарок'],['💝','Редкий подарок'],['💎','Эпический подарок'],['👑','Легендарный подарок'],['🌌','Мифический подарок']];
+function giftCost(){return 10+state.gift*state.gift*9}
+function drawGift(){$('giftEmoji').textContent=gifts[Math.min(state.gift,5)][0];$('giftName').textContent=gifts[Math.min(state.gift,5)][1];$('giftTier').textContent='Редкость '+(state.gift+1);$('giftCost').textContent=giftCost();$('giftUpgrades').innerHTML=[['Автосбор кристаллов',50,'power'],['Удача подарков',100,'luck'],['Супер-усилитель',180,'super']].map(([n,c,k])=>'<div class="upgrade"><span>✨ '+n+'</span><b class="price">'+c+' 💎</b><button class="secondary" onclick="buyBoost(\''+k+'\','+c+')">Купить</button></div>').join('')}
+function upgradeGift(){let c=giftCost();if(state.gems<c)return alert('Не хватает кристаллов');if(state.gift>=5)return alert('Максимальная редкость');state.gems-=c;state.gift++;state.score+=25;save()}
+function sellGift(){if(!state.gift)return alert('Сначала улучши подарок');state.gems+=state.gift*20;state.gift=0;save()}
+function buyBoost(k,c){if(state.gems<c)return alert('Не хватает кристаллов');state.gems-=c;if(k==='power')state.giftPower++;else if(k==='luck')state.gems+=Math.floor(Math.random()*35);else state.giftPower+=2;save()}
+const names=['Special Week','Silence Suzuka','Tokai Teio','Mejiro McQueen','Gold Ship','Vodka','Daiwa Scarlet','Rice Shower','Haru Urara','Oguri Cap','Symboli Rudolf','Nice Nature','Kitasan Black','Sakura Bakushin O','Grass Wonder'],faces=['🌟','💨','⭐','👑','🐴','🥃','🌹','🌧️','🌸','🍚','🏆','🍀','🎀','⚡','🌿'];
+function clickUma(){state.carrots++;state.score++;if(Math.random()<.03)state.gems++;save();try{tg?.HapticFeedback?.impactOccurred?.('light')}catch(e){}}
+function recruit(i){let c=20+i*15;if(state.umaOwned.includes(i))return;if(state.carrots<c)return alert('Нужно '+c+' морковок');state.carrots-=c;state.umaOwned.push(i);state.umaCps+=1+Math.floor(i/5);save()}
+function drawChars(){$('chars').innerHTML=names.map((n,i)=>{let own=state.umaOwned.includes(i),c=20+i*15;return '<div class="char"><div class="face">'+faces[i]+'</div><b>'+n+'</b><small>'+(own?'В команде · +'+(1+Math.floor(i/5))+'/с':c+' 🥕')+'</small><button onclick="recruit('+i+')">'+(own?'Нанята':'Нанять')+'</button></div>'}).join('')}
+setInterval(()=>{if(state.umaCps||state.giftPower){state.carrots+=state.umaCps;state.gems+=state.giftPower;save()}},1000);
+function drawLeaders(){let npc=[['VioletFox',14800,18],['MikaMoon',11200,15],['NeonStar',8700,12],['PurpleCat',6200,9],['LunaByte',4100,7]],total=state.score+state.blocks+state.pong+state.rhythm;let rows=npc.concat([['Ты',total,1+Math.floor(total/500)]]).sort((a,b)=>b[1]-a[1]);$('leaders').innerHTML=rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>').join('')}
+/* Color blocks */
+const tc=$('tetris'),tx=tc.getContext('2d'),W=10,H=20,Z=30,shapes=[[[1,1,1,1],'#22d3ee'],[[1,1],[1,1],'#facc15'],[[0,1,0],[1,1,1],'#c084fc'],[[1,0,0],[1,1,1],'#fb7185'],[[0,0,1],[1,1,1],'#fb923c'],[[1,1,0],[0,1,1],'#4ade80'],[[0,1,1],[1,1,0],'#60a5fa']];let grid,cur,timer;
+function tp(){let s=shapes[Math.random()*shapes.length|0];return {m:s[0].map(r=>r.slice()),c:s[1],x:3,y:0}}
+function tstart(){grid=Array.from({length:H},()=>Array(W).fill(''));cur=tp();$('bscore').textContent='0';clearInterval(timer);timer=setInterval(()=>tmove(0,1),560);tdraw()}
+function tcol(dx,dy,m=cur.m){for(let y=0;y<m.length;y++)for(let x=0;x<m[y].length;x++)if(m[y][x]){let X=cur.x+x+dx,Y=cur.y+y+dy;if(X<0||X>=W||Y>=H||(Y>=0&&grid[Y][X]))return true}return false}
+function tmove(dx,dy){if(!cur)return;if(!tcol(dx,dy)){cur.x+=dx;cur.y+=dy}else if(dy){cur.m.forEach((r,y)=>r.forEach((v,x)=>{if(v&&cur.y+y>=0)grid[cur.y+y][cur.x+x]=cur.c}));let n=0;for(let y=H-1;y>=0;y--)if(grid[y].every(Boolean)){grid.splice(y,1);grid.unshift(Array(W).fill(''));n++;y++}if(n){let s=[0,100,300,500,800][n];$('bscore').textContent=+$('bscore').textContent+s;state.blocks+=s;state.score+=s;save()}cur=tp();if(tcol(0,0)){clearInterval(timer);cur=null;alert('Игра окончена!')} }tdraw()}
+function tm(dx){tmove(dx,0)}function td(){tmove(0,1)}function tr(){if(!cur)return;let m=cur.m[0].map((_,i)=>cur.m.map(r=>r[i]).reverse());if(!tcol(0,0,m))cur.m=m;tdraw()}function thard(){if(!cur)return;while(!tcol(0,1))cur.y++;tmove(0,1)}
+function tdraw(){tx.clearRect(0,0,300,600);tx.fillStyle='#090611';tx.fillRect(0,0,300,600);if(!grid)return;grid.forEach((r,y)=>r.forEach((c,x)=>{if(c){tx.fillStyle=c;tx.fillRect(x*Z+1,y*Z+1,Z-2,Z-2)}}));if(cur)cur.m.forEach((r,y)=>r.forEach((v,x)=>{if(v){tx.fillStyle=cur.c;tx.fillRect((cur.x+x)*Z+1,(cur.y+y)*Z+1,Z-2,Z-2)}}))}
+tc.addEventListener('touchstart',e=>tc._x=e.touches[0].clientX,{passive:true});tc.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-tc._x;if(Math.abs(dx)>20)tm(dx>0?1:-1);else tr()},{passive:true});
+/* Ping pong */
+const pc=$('pongcanvas'),px=pc.getContext('2d');let py=170,ball={x:150,y:200,vx:3,vy:2},pYou=0,pCpu=0,pon=false,pr,ry=200;
+function pstart(){pYou=0;pCpu=0;py=170;ry=200;ball={x:150,y:200,vx:3,vy:2};pon=true;$('pscore').textContent='0 : 0';cancelAnimationFrame(pr);ploop()}
+function paddle(d){py=Math.max(35,Math.min(365,py+d*35));pdraw()}
+function pdraw(){px.clearRect(0,0,300,400);px.fillStyle='#090611';px.fillRect(0,0,300,400);px.strokeStyle='#5b3475';px.setLineDash([6,8]);px.beginPath();px.moveTo(150,0);px.lineTo(150,400);px.stroke();px.setLineDash([]);px.fillStyle='#c084fc';px.fillRect(12,py-35,8,70);px.fillStyle='#e879f9';px.fillRect(280,ry-35,8,70);px.fillStyle='#f0abfc';px.beginPath();px.arc(ball.x,ball.y,7,0,7);px.fill();px.fillStyle='#fff';px.font='18px sans-serif';px.fillText(pYou+' : '+pCpu,130,24)}
+function ploop(){if(!pon)return;ball.x+=ball.vx;ball.y+=ball.vy;if(ball.y<8||ball.y>392)ball.vy*=-1;if(ball.x<25&&ball.y>py-39&&ball.y<py+39){ball.vx=Math.abs(ball.vx)*1.04;ball.vy+=(ball.y-py)*.045}ry+=(ball.y-ry)*.06;if(ball.x>272&&Math.abs(ball.y-ry)<40)ball.vx=-Math.abs(ball.vx);if(ball.x<0){pCpu++;ball={x:150,y:200,vx:3,vy:2}}if(ball.x>300){pYou++;ball={x:150,y:200,vx:-3,vy:2};state.pong+=10;state.score+=10;save()}$('pscore').textContent=pYou+' : '+pCpu;pdraw();if(pYou>=5||pCpu>=5){pon=false;return}pr=requestAnimationFrame(ploop)}
+pc.addEventListener('pointermove',e=>{let r=pc.getBoundingClientRect();py=(e.clientY-r.top)*400/r.height;pdraw()});
+/* Rhythm tap lanes */
+const lanes=$('lanes');lanes.innerHTML=[0,1,2,3].map(i=>'<div class="lane"><div class="hit"></div><button onclick="rhTap('+i+')"></button></div>').join('');let notes=[],rhOn=false,rhStart=0,rhFrame=0,hits=0,combo=0,attempt=0;
+function rstart(){rstop();notes=[];hits=0;combo=0;attempt=0;$('rhits').textContent='0';$('combo').textContent='0';$('accuracy').textContent='—';rhOn=true;rhStart=performance.now();for(let i=0;i<80;i++)notes.push({lane:Math.random()*4|0,t:600+i*450,done:false});if($('audio').src){$('audio').currentTime=0;$('audio').play().catch(()=>{})}rloop()}
+function rstop(){rhOn=false;cancelAnimationFrame(rhFrame);document.querySelectorAll('.note').forEach(n=>n.remove());$('audio').pause()}
+function rloop(){if(!rhOn)return;let elapsed=performance.now()-rhStart;document.querySelectorAll('.note').forEach(n=>n.remove());notes.forEach(n=>{if(n.done)return;let y=165-(n.t-elapsed)*.24;if(y>-20&&y<190){let el=document.createElement('i');el.className='note';el.style.top=y+'px';lanes.children[n.lane].appendChild(el)}if(elapsed>n.t+400){n.done=true;combo=0;attempt++}});$('combo').textContent=combo;$('accuracy').textContent=attempt?Math.round(hits/attempt*100)+'%':'—';if(notes.every(n=>n.done)){rhOn=false;state.rhythm+=hits*5;state.score+=hits*5;save();return}rhFrame=requestAnimationFrame(rloop)}
+function rhTap(l){if(!rhOn)return;let elapsed=performance.now()-rhStart,n=notes.filter(n=>!n.done&&n.lane===l&&Math.abs(n.t-elapsed)<260).sort((a,b)=>Math.abs(a.t-elapsed)-Math.abs(b.t-elapsed))[0];attempt++;if(n){n.done=true;hits++;combo++;$('rhits').textContent=hits;try{tg?.HapticFeedback?.impactOccurred?.('light')}catch(e){}}else combo=0}
+$('audioFile').addEventListener('change',e=>{let f=e.target.files[0];if(f)$('audio').src=URL.createObjectURL(f)});
+refresh();tstart();pdraw();
+</script></body></html>
