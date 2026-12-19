@@ -1,0 +1,32 @@
+name: Build Uma Clicker Android APK
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'uma-clicker-android/**'
+      - '.github/workflows/uma-clicker-android.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract project
+        run: |
+          mkdir -p "$RUNNER_TEMP/uma"
+          base64 -d uma-clicker-android/project.zip.b64 > "$RUNNER_TEMP/uma/project.zip"
+          unzip -q "$RUNNER_TEMP/uma/project.zip" -d "$RUNNER_TEMP/uma"
+      - name: Build APK with Macroquad Android toolchain
+        run: |
+          docker run --rm \
+            -v "$RUNNER_TEMP/uma/uma_clicker_rust_android:/root/src" \
+            -w /root/src \
+            notfl3/cargo-apk cargo quad-apk build --release
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: uma-clicker-android-apk
+          path: ${{ runner.temp }}/uma/uma_clicker_rust_android/target/android-artifacts/release/apk/*.apk
+          if-no-files-found: error
+          retention-days: 14
