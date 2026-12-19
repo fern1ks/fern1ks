@@ -47,7 +47,7 @@ button { font: inherit; }
 .brand-copy { display:flex; flex-direction:column; gap:2px; }
 .brand-copy strong { font-family:"Russo One",sans-serif; letter-spacing:1px; font-size:14px; }
 .brand-copy small { color:#9f8bad; font-size:8px; letter-spacing:1.55px; font-weight:800; }
-.top-actions { display:flex; align-items:center; gap:12px; }
+.top-actions { display:flex; align-items:center; gap:8px; }
 .save-indicator { display:flex; align-items:center; gap:7px; color:#998ba8; font-size:9px; font-weight:800; letter-spacing:1px; }
 .save-indicator i,.live-pill i { width:7px; height:7px; display:inline-block; background:#8ce4b5; border-radius:50%; box-shadow:0 0 12px #63e9a1; }
 .icon-button { width:34px; height:34px; border:1px solid var(--line); background:#1b1229; color:#d5b8ff; border-radius:11px; font-size:18px; cursor:pointer; transition:background .2s ease,border-color .2s ease,box-shadow .2s ease; }.icon-button.music-on { border-color:rgba(241,139,211,.62); background:linear-gradient(145deg,#4b2d62,#241530); color:#ffd2f1; box-shadow:0 0 18px rgba(211,133,255,.2); }
@@ -137,6 +137,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
       </a>
       <div class="top-actions">
         <div class="save-indicator"><i></i><span id="save-status">СОХРАНЕНО</span></div>
+        <button class="icon-button" id="language-toggle" type="button" aria-label="Switch language" title="Русский / English">RU</button>
         <button class="icon-button" id="sound-toggle" type="button" aria-label="Включить саундтрек" title="Включить саундтрек">
           <span id="sound-icon">♪</span>
         </button>
@@ -290,7 +291,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
     totalClicks: $("#total-clicks"), totalOwned: $("#total-owned"), totalEarned: $("#total-earned"),
     grid: $("#character-grid"), progress: $("#roster-progress"), rosterLabel: $("#roster-label"),
     clickTarget: $("#click-target"), toast: $("#toast"), saveStatus: $("#save-status"),
-    welcome: $("#welcome-sub"), soundToggle: $("#sound-toggle"), soundIcon: $("#sound-icon")
+    welcome: $("#welcome-sub"), soundToggle: $("#sound-toggle"), soundIcon: $("#sound-icon"), languageToggle: $("#language-toggle")
   };
 
   const freshState = () => ({
@@ -303,6 +304,72 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
 
   let state = freshState();
   let buyMode = "1";
+  let language = localStorage.getItem("uma-clicker-language") === "en" ? "en" : "ru";
+  const translations = {
+    "ТВОЯ МАЛЕНЬКАЯ КОНЮШНЯ":"YOUR LITTLE STABLE","СОХРАНЕНО":"SAVED","ОШИБКА SAVE":"SAVE ERROR",
+    "СТАРТ ТРЕНИРОВКИ":"TRAINING START","СОБЕРИ СВОЮ ":"BUILD YOUR ","КОМАНДУ":"TEAM",
+    "Нажимай, зарабатывай морковки и открывай новых звёзд!":"Tap, earn carrots and unlock new stars!",
+    "ЛИГА":"LEAGUE","НОВИЧОК":"ROOKIE","ТВОИ МОРКОВКИ":"YOUR CARROTS","Основная валюта":"Main currency",
+    "ЗА КЛИК":"PER CLICK","Сила тренировки":"Click power","В СЕКУНДУ":"PER SECOND","Пассивный доход":"Passive income",
+    "Тренировка":"Training","ПОРАБОТАЕМ?":"READY TO TRAIN?","Нажми, чтобы получить морковки":"Tap to earn carrots",
+    "ЖМИ НА МОРКОВКУ":"TAP THE CARROT","Каждое нажатие приносит морковки":"Every tap earns carrots",
+    "Всего кликов":"Total clicks","Девочек нанято":"Girls hired","Заработано всего":"Total earned",
+    "Подсказка:":"Tip:","первая девочка усиливает каждый твой клик. Остальные приносят морковки автоматически, даже когда ты не нажимаешь!":"The first girl boosts every click. The others earn carrots automatically, even while you are away!",
+    "Магазин девочек":"Girl shop","Количество покупки":"Purchase quantity","Нанимай девочек, улучшай доход и открывай следующие ранги.":"Hire girls, increase your income and unlock new ranks.",
+    "открыто":"unlocked","Купить":"Buy","Не хватает":"Not enough","МАКС.":"MAXED","Купить MAX":"Buy MAX",
+    "Бонус к клику":"Click bonus","Доход / сек":"Income / sec","клик":"click","сек":"sec",
+    "ТВОЯ КОНЮШНЯ НЕ СПИТ":"YOUR STABLE NEVER SLEEPS","Пассивный доход продолжает копиться, пока игра закрыта. При возвращении начислим накопленные морковки (максимум за 6 часов).":"Passive income keeps accumulating while the game is closed. When you return, your stored carrots are added (up to 6 hours).",
+    "Сбросить игру":"Reset game","СОБРАНО":"COLLECTED","Музыка и звуки включены!":"Music and sound effects enabled!","Музыка и звуки выключены":"Music and sound effects disabled",
+    "Пока не хватает морковок 🥕":"Not enough carrots yet 🥕","Новая тренировка началась! ✨":"A new training session has begun! ✨",
+    "Не удалось включить музыку в этом браузере":"Could not start music in this browser",
+    "Обычная":"Common","Необычная":"Uncommon","Редкая":"Rare","Элитная":"Elite","Эпическая":"Epic","Легендарная":"Legendary","Мифическая":"Mythic","Божественная":"Divine",
+    "Мечтает стать лучшей ума-мусуме Японии":"Dreams of becoming Japan’s top Uma Musume","Убегает вперёд и не оглядывается":"Runs ahead and never looks back","Оптимизм и фирменный Тейо-степ":"Optimism and the signature Teio step","Легенда скорости с безупречным стилем":"A speed legend with flawless style","Настоящая звезда и мастер сцены":"A true star and master of the stage","Невероятная выносливость и аппетит":"Incredible stamina and appetite","Хаос, юмор и непредсказуемая скорость":"Chaos, humor and unpredictable speed","Дерзкая гонщица с характером":"A bold racer with attitude","Всегда стремится быть первой":"Always strives to be first","Энергичный спринтер с мощным драйвом":"An energetic sprinter with a powerful drive","Спокойствие и точность на дистанции":"Calm and precision on the track","Мощь и настоящий боевой дух":"Power and true fighting spirit","Элегантность и королевская выносливость":"Elegance and royal stamina","Маска, стиль и чемпионский характер":"A mask, style and a champion’s spirit","Король сцены и великий артист":"King of the stage and a great performer","Хладнокровная сила и мощный финиш":"Cool-headed strength and a powerful finish","Императорская дисциплина и лидерство":"Imperial discipline and leadership","Железная воля и королевская грация":"Iron will and royal grace","Фанатка ума-мусуме до кончиков ушей":"An Uma Musume fan through and through","Спокойная тактика и неожиданное ускорение":"Calm tactics and a surprise burst of speed"
+  };
+  const textOriginals = new WeakMap();
+  const attrOriginals = new WeakMap();
+  function translateText(value) {
+    if (language === "ru") return value;
+    if (translations[value] !== undefined) return translations[value];
+    return value.replace(/^(\d+) \/ (\d+) открыто$/, "$1 / $2 unlocked")
+      .replace(/^\+(.+) клик$/, "+$1 click")
+      .replace(/^\+(.+) \/ сек$/, "+$1 / sec")
+      .replace(/^Купить ×(.+)$/, "Buy ×$1")
+      .replace(/^Пока тебя не было: /, "While you were away: ")
+      .replace(/^Сила клика теперь /, "Click power is now ")
+      .replace(/^Доход: /, "Income: ")
+      .replace(/ присоединилась ×/, " joined ×");
+  }
+  function applyLanguage() {
+    document.documentElement.lang = language;
+    document.querySelectorAll("body *").forEach((el) => {
+      if (el.children.length === 0 && el.tagName !== "SCRIPT" && el.tagName !== "STYLE") {
+        const node = el.firstChild;
+        if (node && node.nodeType === Node.TEXT_NODE) {
+          if (!textOriginals.has(node)) textOriginals.set(node, node.nodeValue);
+          const original = textOriginals.get(node);
+          node.nodeValue = original.replace(/^\s+|\s+$/g, (space) => space) && original.trim() ? original.replace(original.trim(), translateText(original.trim())) : original;
+        }
+      }
+      ["aria-label","title","alt"].forEach((attr) => {
+        if (el.hasAttribute(attr)) {
+          let saved = attrOriginals.get(el);
+          if (!saved) { saved = {}; attrOriginals.set(el, saved); }
+          if (saved[attr] === undefined) saved[attr] = el.getAttribute(attr);
+          el.setAttribute(attr, translateText(saved[attr]));
+        }
+      });
+    });
+    els.languageToggle.textContent = language === "ru" ? "RU" : "EN";
+    els.languageToggle.setAttribute("aria-label", language === "ru" ? "Switch language to English" : "Переключить язык на русский");
+    document.title = language === "ru" ? "Uma Clicker — Конюшня" : "Uma Clicker — Stable";
+  }
+  function setLanguage(next) {
+    language = next === "en" ? "en" : "ru";
+    try { localStorage.setItem("uma-clicker-language", language); } catch (_) {}
+    buildShop();
+    render();
+    applyLanguage();
+  }
   let soundEnabled = true;
   let lastTick = Date.now();
   let lastSave = 0;
@@ -448,10 +515,12 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
     els.progress.style.width = `${(unlocked / characters.length) * 100}%`;
     els.rosterLabel.textContent = `${unlocked} / ${characters.length} открыто`;
     updateShop();
+    applyLanguage();
   }
 
   function showToast(message) {
     els.toast.textContent = message;
+    applyLanguage();
     els.toast.classList.add("show");
     window.clearTimeout(toastTimer);
     toastTimer = window.setTimeout(() => els.toast.classList.remove("show"), 2200);
@@ -860,6 +929,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
       button.addEventListener("click", () => setBuyMode(button.dataset.mode));
     });
     $("#reset-game").addEventListener("click", resetGame);
+    els.languageToggle.addEventListener("click", () => setLanguage(language === "ru" ? "en" : "ru"));
     els.soundToggle.addEventListener("click", () => {
       soundEnabled = !soundEnabled;
       if (soundEnabled) startMusic();
@@ -881,6 +951,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
     buildShop();
     bindEvents();
     updateMusicButton();
+    applyLanguage();
     startMusic(); // Музыка включена по умолчанию; браузер запустит звук после первого касания, если автозапуск заблокирован.
     render();
     saveState();
