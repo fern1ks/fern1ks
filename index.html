@@ -517,35 +517,89 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
       if (musicTimer !== null) return;
       musicMaster = ctx.createGain();
       musicMaster.gain.setValueAtTime(0.0001, ctx.currentTime);
-      musicMaster.gain.linearRampToValueAtTime(1.0, ctx.currentTime + 0.45);
+      musicMaster.gain.linearRampToValueAtTime(1.0, ctx.currentTime + 0.6);
       musicMaster.connect(audioOutput || ctx.destination);
 
-      const melody = [76, 79, 83, 86, 83, 79, 76, 79, 74, 78, 81, 86, 81, 78, 76, null];
-      const roots = [48, 53, 45, 50];
-      const stepDuration = 60 / 112 / 2;
+      // A fuller original chiptune arrangement: lead, counter-melody, arpeggios, bass and drums.
+      const bpm = 126;
+      const beat = 60 / bpm;
+      const stepDuration = beat / 2;
+      const progression = [48, 45, 53, 50]; // C, A, F, D
+      const lead = [
+        76, null, 79, 83, 86, 83, 79, null,
+        81, null, 78, 81, 86, 81, 78, null,
+        76, 79, 83, 88, 86, 83, 79, 76,
+        74, null, 78, 81, 86, 81, 78, null
+      ];
+      const counter = [
+        null, 67, null, 71, null, 74, null, 71,
+        null, 69, null, 74, null, 76, null, 74,
+        null, 72, null, 76, null, 79, null, 76,
+        null, 69, null, 74, null, 78, null, 74
+      ];
+      const arpPatterns = [
+        [0, 7, 12, 7, 4, 7, 12, 7],
+        [0, 7, 12, 7, 3, 7, 12, 7],
+        [0, 7, 12, 7, 5, 7, 12, 7],
+        [0, 7, 12, 7, 2, 7, 12, 7]
+      ];
       let step = 0;
-      let nextTime = ctx.currentTime + 0.08;
+      let nextTime = ctx.currentTime + 0.09;
+
+      const percussion = (frequency, at, duration, volume, type = "square", endFrequency = frequency) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(frequency, at);
+        if (endFrequency !== frequency) osc.frequency.exponentialRampToValueAtTime(Math.max(1, endFrequency), at + duration);
+        gain.gain.setValueAtTime(0.0001, at);
+        gain.gain.linearRampToValueAtTime(volume, at + 0.004);
+        gain.gain.exponentialRampToValueAtTime(0.0001, at + duration);
+        osc.connect(gain);
+        gain.connect(musicMaster);
+        osc.start(at);
+        osc.stop(at + duration + 0.02);
+      };
 
       const schedule = () => {
         if (ctx.state !== "running") return;
-        while (nextTime < ctx.currentTime + 0.32) {
-          const position = step % 16;
-          const root = roots[Math.floor(position / 4)];
-          const note = melody[position];
-          if (note !== null) playTone(midiFrequency(note), nextTime, 0.19, "triangle", 0.88, musicMaster);
-          if (position % 4 === 0) {
-            [0, 4, 7].forEach((interval) => {
-              playTone(midiFrequency(root + 12 + interval), nextTime, stepDuration * 3.5, "sine", 0.38, musicMaster);
-            });
+        while (nextTime < ctx.currentTime + 0.35) {
+          const pos = step % 32;
+          const bar = Math.floor(pos / 8);
+          const root = progression[bar % progression.length];
+          const melodyNote = lead[pos];
+          const counterNote = counter[pos];
+
+          if (melodyNote !== null) {
+            playTone(midiFrequency(melodyNote), nextTime, stepDuration * 0.88, "square", 0.46, musicMaster);
+            // A quiet octave sparkle makes the hook sound fuller without muddying it.
+            if (pos % 4 === 0) playTone(midiFrequency(melodyNote + 12), nextTime, stepDuration * 0.48, "triangle", 0.13, musicMaster);
           }
-          if (position % 8 === 0) {
-            playTone(midiFrequency(root - 12), nextTime, 0.34, "triangle", 0.52, musicMaster);
+          if (counterNote !== null) {
+            playTone(midiFrequency(counterNote), nextTime, stepDuration * 0.7, "triangle", 0.22, musicMaster);
           }
+
+          const arp = arpPatterns[bar % arpPatterns.length][pos % 8];
+          playTone(midiFrequency(root + 12 + arp), nextTime, stepDuration * 0.62, "triangle", 0.22, musicMaster);
+
+          if (pos % 2 === 0) {
+            const bassNote = root - 12 + ((pos % 8 === 4) ? 7 : 0);
+            percussion(midiFrequency(bassNote), nextTime, beat * 0.42, 0.36, "triangle", midiFrequency(bassNote - 12));
+          }
+          if (pos % 8 === 0 || pos % 8 === 4) {
+            percussion(150, nextTime, 0.12, 0.34, "sine", 48);
+          }
+          if (pos % 8 === 2 || pos % 8 === 6) {
+            percussion(190, nextTime, 0.075, 0.13, "square", 95);
+          }
+          // Bright closed hi-hat on every eighth-note subdivision.
+          percussion(7200, nextTime, 0.025, pos % 4 === 0 ? 0.12 : 0.075, "square", 3600);
+
           nextTime += stepDuration;
           step += 1;
         }
       };
-      musicTimer = window.setInterval(schedule, 50);
+      musicTimer = window.setInterval(schedule, 35);
       schedule();
     } catch (error) {
       soundEnabled = false;
