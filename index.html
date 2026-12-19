@@ -50,7 +50,7 @@ button { font: inherit; }
 .top-actions { display:flex; align-items:center; gap:12px; }
 .save-indicator { display:flex; align-items:center; gap:7px; color:#998ba8; font-size:9px; font-weight:800; letter-spacing:1px; }
 .save-indicator i,.live-pill i { width:7px; height:7px; display:inline-block; background:#8ce4b5; border-radius:50%; box-shadow:0 0 12px #63e9a1; }
-.icon-button { width:34px; height:34px; border:1px solid var(--line); background:#1b1229; color:#d5b8ff; border-radius:11px; font-size:18px; cursor:pointer; }
+.icon-button { width:34px; height:34px; border:1px solid var(--line); background:#1b1229; color:#d5b8ff; border-radius:11px; font-size:18px; cursor:pointer; transition:background .2s ease,border-color .2s ease,box-shadow .2s ease; }.icon-button.music-on { border-color:rgba(241,139,211,.62); background:linear-gradient(145deg,#4b2d62,#241530); color:#ffd2f1; box-shadow:0 0 18px rgba(211,133,255,.2); }
 .welcome-row { display:flex; align-items:center; justify-content:space-between; gap:16px; margin:4px 0 19px; }
 .eyebrow { margin:0 0 7px; color:#b48be4; font-size:9px; line-height:1.2; letter-spacing:1.8px; font-weight:800; }
 .eyebrow span { color:#e18bdf; padding:0 4px; }
@@ -79,7 +79,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
 .orbit { position:absolute; width:270px; height:270px; border:1px solid rgba(186,134,244,.14); border-radius:50%; transform:rotate(-25deg) scaleY(.42); }
 .orbit-two { width:320px; height:320px; border-color:rgba(186,134,244,.08); transform:rotate(28deg) scaleY(.36); }
 .click-target { position:relative; isolation:isolate; display:grid; place-items:center; width:184px; height:184px; border:1px solid rgba(212,167,255,.43); border-radius:50%; cursor:pointer; color:white; background:radial-gradient(circle at 34% 27%,#55347c,#26163c 63%,#160d24); box-shadow:0 0 0 9px rgba(157,100,213,.07),0 0 0 19px rgba(157,100,213,.035),0 17px 45px rgba(0,0,0,.35), inset 0 2px 18px rgba(255,255,255,.09); transition:transform .12s ease,filter .12s ease; -webkit-tap-highlight-color:transparent; }
-.click-target:active { transform:scale(.94); filter:brightness(1.2); }
+.click-target:active { transform:scale(.94); filter:brightness(1.2); }.click-target.is-shaking { animation:tap-shake .18s ease-out; }
 .click-glow { position:absolute; inset:-8px; border-radius:50%; background:radial-gradient(circle,rgba(193,137,255,.22),transparent 69%); z-index:-1; animation:pulse 2.6s ease-in-out infinite; }
 .click-carrot { display:block; font-size:78px; filter:drop-shadow(0 8px 13px rgba(0,0,0,.36)); transform:rotate(-18deg); transition:transform .15s ease; }
 .click-target:active .click-carrot { transform:rotate(-18deg) scale(1.15); }
@@ -98,7 +98,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
 .character-card { min-width:0; position:relative; overflow:hidden; border:1px solid rgba(171,125,218,.16); border-radius:14px; background:linear-gradient(145deg,rgba(41,28,59,.86),rgba(24,16,38,.96)); transition:border-color .15s ease,transform .15s ease,opacity .15s ease; }
 .character-card.affordable { border-color:rgba(191,142,255,.48); box-shadow:0 0 0 1px rgba(173,117,239,.08),0 7px 22px rgba(91,52,133,.11); }.character-card.affordable .buy-button { background:linear-gradient(135deg,#a86cff,#7845bd); color:white; }
 .character-card.maxed { border-color:rgba(255,215,146,.34); }
-.character-art { position:relative; height:138px; overflow:hidden; background:#f7f1ed; }.character-art img { display:block; width:100%; height:100%; object-fit:cover; object-position:center 42%; transition:transform .25s ease; }.character-card:hover .character-art img { transform:scale(1.045); }
+.character-art { position:relative; height:138px; overflow:hidden; isolation:isolate; background:radial-gradient(ellipse at 50% 30%,rgba(164,112,224,.26),transparent 62%),linear-gradient(145deg,#2b1d42,#130d20 76%); }.character-art::after { content:""; position:absolute; inset:auto 12% 0; height:1px; background:linear-gradient(90deg,transparent,rgba(224,184,255,.28),transparent); }.character-art img { position:relative; z-index:1; display:block; width:100%; height:100%; object-fit:contain; object-position:center bottom; padding:5px 9px 0; filter:drop-shadow(0 5px 11px rgba(0,0,0,.4)); transition:transform .25s ease; }.character-card:hover .character-art img { transform:scale(1.045); }
 .character-rarity { position:absolute; top:7px; left:7px; max-width:calc(100% - 14px); padding:4px 7px; border:1px solid rgba(255,255,255,.32); border-radius:6px; background:rgba(20,12,30,.76); color:#f0dfff; font-size:7px; font-weight:800; letter-spacing:.7px; text-transform:uppercase; backdrop-filter:blur(8px); }
 .owned-badge { position:absolute; top:7px; right:7px; min-width:23px; padding:4px 6px; border-radius:6px; background:rgba(19,12,29,.82); color:#f7eaff; font-size:8px; font-weight:800; text-align:center; }
 .character-info { padding:9px 9px 10px; }.character-name-row { display:flex; align-items:center; justify-content:space-between; gap:4px; }.character-name { overflow:hidden; color:#f3eaff; font-size:11px; font-weight:800; text-overflow:ellipsis; white-space:nowrap; }.character-number { color:#766586; font-size:8px; font-weight:800; }
@@ -108,6 +108,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
 .footer { display:flex; justify-content:space-between; padding:18px 4px 4px; color:#6f607d; font-size:8px; font-weight:800; letter-spacing:1.2px; }.footer b { color:#bd89f1; }
 .toast { position:fixed; z-index:20; left:50%; bottom:calc(18px + env(safe-area-inset-bottom)); transform:translate(-50%,20px); opacity:0; pointer-events:none; max-width:calc(100vw - 30px); padding:10px 15px; border:1px solid rgba(190,146,245,.32); border-radius:12px; background:rgba(34,22,51,.96); color:#f4eaff; box-shadow:0 12px 35px rgba(0,0,0,.38); font-size:11px; font-weight:800; text-align:center; transition:opacity .2s ease,transform .2s ease; }.toast.show { transform:translate(-50%,0); opacity:1; }
 .float-number { position:fixed; z-index:15; pointer-events:none; color:#ffe5a7; font:800 18px "Russo One",sans-serif; text-shadow:0 3px 14px rgba(0,0,0,.6),0 0 14px rgba(255,210,133,.3); animation:float-up .8s ease-out forwards; }
+@keyframes tap-shake { 0%,100% { transform:translateX(0) rotate(0) scale(1); } 25% { transform:translateX(-2px) rotate(-1deg) scale(1.015); } 50% { transform:translateX(2px) rotate(1deg) scale(1.015); } 75% { transform:translateX(-1px) rotate(-.5deg) scale(1.005); } }
 @keyframes pulse { 0%,100% { transform:scale(.96); opacity:.5; } 50% { transform:scale(1.06); opacity:1; } }
 @keyframes float { 0%,100% { transform:translateY(0) rotate(0); opacity:.7; } 50% { transform:translateY(-9px) rotate(12deg); opacity:1; } }
 @keyframes float-up { 0% { opacity:0; transform:translate(-50%,0) scale(.8); } 18% { opacity:1; } 100% { opacity:0; transform:translate(-50%,-68px) scale(1.1); } }
@@ -136,7 +137,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
       </a>
       <div class="top-actions">
         <div class="save-indicator"><i></i><span id="save-status">СОХРАНЕНО</span></div>
-        <button class="icon-button" id="sound-toggle" type="button" aria-label="Звук выключен" title="Звук">
+        <button class="icon-button" id="sound-toggle" type="button" aria-label="Включить саундтрек" title="Включить саундтрек">
           <span id="sound-icon">♪</span>
         </button>
       </div>
@@ -226,40 +227,51 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
   "use strict";
 
   const characters = [
-    { name: "Руби", rarity: "Обычная", tier: "common", role: "Тренирует силу клика", cost: 25, cps: 0, click: 1 },
-    { name: "Кохару", rarity: "Обычная", tier: "common", role: "Приносит морковки каждую секунду", cost: 120, cps: 1 },
-    { name: "Аой", rarity: "Обычная", tier: "common", role: "Быстрая и очень старательная", cost: 500, cps: 5 },
-    { name: "Юки", rarity: "Необычная", tier: "common", role: "Не пропускает ни одной тренировки", cost: 2000, cps: 23 },
-    { name: "Хару", rarity: "Необычная", tier: "common", role: "Заряжает команду энергией", cost: 8000, cps: 100 },
-    { name: "Нацу", rarity: "Редкая", tier: "rare", role: "Молниеносная на дорожке", cost: 32000, cps: 450 },
-    { name: "Рин", rarity: "Редкая", tier: "rare", role: "Настоящая звезда спринта", cost: 130000, cps: 2000 },
-    { name: "Мидори", rarity: "Редкая", tier: "rare", role: "Выносливость — её талант", cost: 520000, cps: 8500 },
-    { name: "Кира", rarity: "Элитная", tier: "rare", role: "Каждый забег — рекорд", cost: 2100000, cps: 37000 },
-    { name: "Сора", rarity: "Элитная", tier: "rare", role: "Летит к финишу первой", cost: 8500000, cps: 160000 },
-    { name: "Цубаки", rarity: "Эпическая", tier: "epic", role: "Гордость большой арены", cost: 35000000, cps: 700000 },
-    { name: "Хикари", rarity: "Эпическая", tier: "epic", role: "Сияет ярче всех софитов", cost: 140000000, cps: 3000000 },
-    { name: "Рэй", rarity: "Эпическая", tier: "epic", role: "Хладнокровная чемпионка", cost: 560000000, cps: 13000000 },
-    { name: "Юна", rarity: "Эпическая", tier: "epic", role: "Её темп почти не догнать", cost: 2200000000, cps: 55000000 },
-    { name: "Сэйра", rarity: "Легендарная", tier: "legend", role: "Имя, которое знает стадион", cost: 9000000000, cps: 230000000 },
-    { name: "Амайя", rarity: "Легендарная", tier: "legend", role: "Королева длинной дистанции", cost: 38000000000, cps: 1000000000 },
-    { name: "Кагуя", rarity: "Легендарная", tier: "legend", role: "Непобедимая на своём поле", cost: 160000000000, cps: 4500000000 },
-    { name: "Астер", rarity: "Мифическая", tier: "legend", role: "Скорость за пределами рекордов", cost: 680000000000, cps: 20000000000 },
-    { name: "Хосино", rarity: "Мифическая", tier: "legend", role: "Легенда, ставшая символом", cost: 2900000000000, cps: 90000000000 },
-    { name: "Цуки", rarity: "Божественная", tier: "legend", role: "Абсолютная звезда конюшни", cost: 12000000000000, cps: 400000000000 }
+    { name: "Спешл Уик", rarity: "Обычная", tier: "common", role: "Мечтает стать лучшей ума-мусуме Японии", cost: 100, cps: 0, click: 1 },
+    { name: "Сайленс Судзука", rarity: "Обычная", tier: "common", role: "Убегает вперёд и не оглядывается", cost: 120, cps: 1 },
+    { name: "Токай Тейо", rarity: "Обычная", tier: "common", role: "Оптимизм и фирменный Тейо-степ", cost: 500, cps: 5 },
+    { name: "Марузенский", rarity: "Необычная", tier: "common", role: "Легенда скорости с безупречным стилем", cost: 2000, cps: 23 },
+    { name: "Фудзи Кисэки", rarity: "Необычная", tier: "common", role: "Настоящая звезда и мастер сцены", cost: 8000, cps: 100 },
+    { name: "Огури Кэп", rarity: "Редкая", tier: "rare", role: "Невероятная выносливость и аппетит", cost: 32000, cps: 450 },
+    { name: "Голд Шип", rarity: "Редкая", tier: "rare", role: "Хаос, юмор и непредсказуемая скорость", cost: 130000, cps: 2000 },
+    { name: "Водка", rarity: "Редкая", tier: "rare", role: "Дерзкая гонщица с характером", cost: 520000, cps: 8500 },
+    { name: "Дайва Скарлет", rarity: "Элитная", tier: "rare", role: "Всегда стремится быть первой", cost: 2100000, cps: 37000 },
+    { name: "Тайки Шаттл", rarity: "Элитная", tier: "rare", role: "Энергичный спринтер с мощным драйвом", cost: 8500000, cps: 160000 },
+    { name: "Грасс Уандер", rarity: "Эпическая", tier: "epic", role: "Спокойствие и точность на дистанции", cost: 35000000, cps: 700000 },
+    { name: "Хиши Амазон", rarity: "Эпическая", tier: "epic", role: "Мощь и настоящий боевой дух", cost: 140000000, cps: 3000000 },
+    { name: "Мэйдзиро Маккуин", rarity: "Эпическая", tier: "epic", role: "Элегантность и королевская выносливость", cost: 560000000, cps: 13000000 },
+    { name: "Эль Кондор Паса", rarity: "Эпическая", tier: "epic", role: "Маска, стиль и чемпионский характер", cost: 2200000000, cps: 55000000 },
+    { name: "Т.М. Опера О", rarity: "Легендарная", tier: "legend", role: "Король сцены и великий артист", cost: 9000000000, cps: 230000000 },
+    { name: "Нарита Брайан", rarity: "Легендарная", tier: "legend", role: "Хладнокровная сила и мощный финиш", cost: 38000000000, cps: 1000000000 },
+    { name: "Симболик Рудольф", rarity: "Легендарная", tier: "legend", role: "Императорская дисциплина и лидерство", cost: 160000000000, cps: 4500000000 },
+    { name: "Эйр Грув", rarity: "Мифическая", tier: "legend", role: "Железная воля и королевская грация", cost: 680000000000, cps: 20000000000 },
+    { name: "Агнес Диджитал", rarity: "Мифическая", tier: "legend", role: "Фанатка ума-мусуме до кончиков ушей", cost: 2900000000000, cps: 90000000000 },
+    { name: "Сэйун Скай", rarity: "Божественная", tier: "legend", role: "Спокойная тактика и неожиданное ускорение", cost: 12000000000000, cps: 400000000000 }
   ];
 
-  // Chibi Uma Musume artwork hosted by Game8; fallback to a local placeholder if a host blocks hotlinking.
+  // Official Uma Musume character visuals, matched to the roster below.
   const characterImages = [
-  "https://img.game8.jp/9202127/76983bba5fee3829485b1bce0bad3be4.png/show",
-  "https://img.game8.co/4249292/31a13c15948b3a34cca72f406935b00a.png/show",
-  "https://img.game8.jp/6889649/3bf14e9041c6d02d124493506de0c479.png/show",
-  "https://img.game8.jp/6508264/e4f20d9013d20b9d5e38862cc59216fb.png/show",
-  "https://img.game8.co/4249291/4e43519612f7e7b63055d7e1e8a8bdb9.png/show",
-  "https://img.game8.co/4251146/8d73ba8e0cc3f8e6104355248e50b4b8.png/show",
-  "https://img.game8.jp/10424227/d8c65762072dbcf6fe3677f5483be0ba.png/show",
-  "https://img.game8.jp/12223331/7e5aee2563c3044b08422816e72707bb.webp/show",
-  "https://img.game8.jp/5640831/dd4ddb99e16ae0f77d4edaa22dda199e.png/show"
-];
+    "https://images.microcms-assets.io/assets/973fc097984b400db8729642ddff5938/e529e8ff6a1746fa8a3af030c65f0cc4/specialweek_02_2.png",
+    "https://images.microcms-assets.io/assets/973fc097984b400db8729642ddff5938/7296e365fcfe47709048d7152f5020cb/silencesuzuka_02.png",
+    "https://images.microcms-assets.io/assets/973fc097984b400db8729642ddff5938/22d0e81b38644f22bbe1714c3125ff23/tokaiteio_02.png",
+    "https://images.microcms-assets.io/assets/973fc097984b400db8729642ddff5938/ad9858cc7e564d5d8b834ed556807951/maruzensky_02.png",
+    "https://images.microcms-assets.io/assets/973fc097984b400db8729642ddff5938/e2f6fd0eaa73487d9c1a2c7aa20b5648/fujikiseki_02.png",
+    "https://images.microcms-assets.io/assets/973fc097984b400db8729642ddff5938/82b20a3edaaf424c8aece70590a9d7e2/oguricap_02.png",
+    "https://images.microcms-assets.io/assets/973fc097984b400db8729642ddff5938/a3e95391f9f84d539da524afd78264f0/goldship_02.png",
+    "https://images.microcms-assets.io/assets/973fc097984b400db8729642ddff5938/d1fda143d78c4c9d8eaddb52d0ba1b29/vodka_02.png",
+    "https://images.microcms-assets.io/assets/973fc097984b400db8729642ddff5938/df4d1573b9d14810bef6a2325d6bc28b/daiwascarlet_02.png",
+    "https://images.microcms-assets.io/assets/973fc097984b400db8729642ddff5938/aa5a8386483f41b3bee5cfa7cdebccd4/taikishuttle_02.png",
+    "https://images.microcms-assets.io/assets/973fc097984b400db8729642ddff5938/0c82c6b5b6fd4c5fa600ebea81c78f46/grasswonder_02.png",
+    "https://images.microcms-assets.io/assets/973fc097984b400db8729642ddff5938/f7f890f53c8f4093aded4f362509904c/hishiamazon_02.png",
+    "https://images.microcms-assets.io/assets/973fc097984b400db8729642ddff5938/d7e165c2452344e7ac47467513fd53ba/mejiromcqueen_02.png",
+    "https://images.microcms-assets.io/assets/973fc097984b400db8729642ddff5938/36a8b525b7fe4365823574d3d748a57c/elcondorpasa_02.png",
+    "https://images.microcms-assets.io/assets/973fc097984b400db8729642ddff5938/549e1dc6e86f440e993a284d032b9e3d/tmoperao_02.png",
+    "https://images.microcms-assets.io/assets/973fc097984b400db8729642ddff5938/48723e8d418642e2a8072457e94cf93c/naritabrian_02.png",
+    "https://images.microcms-assets.io/assets/973fc097984b400db8729642ddff5938/d551669d9aa3428a96b53f44a4cb9d67/symbolirudolf_02.png",
+    "https://images.microcms-assets.io/assets/973fc097984b400db8729642ddff5938/dbf839fe2da04f7da0f70f50a6fdc556/airgroove_02.png",
+    "https://images.microcms-assets.io/assets/973fc097984b400db8729642ddff5938/ca522cb23717472f854fd69784c0288b/agnesdigital_02.png",
+    "https://images.microcms-assets.io/assets/973fc097984b400db8729642ddff5938/35483c4055ea4693a009ade02ba8bcd9/seiunsky_02.png"
+  ];
 
   const STORAGE_PREFIX = "uma-clicker-save-v1";
   const tg = window.Telegram?.WebApp || null;
@@ -270,6 +282,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
   const SAVE_INTERVAL = 4000;
   const OFFLINE_CAP_SECONDS = 6 * 60 * 60;
   const PRICE_GROWTH = 1.17;
+  const FIRST_UMA_PRICE_GROWTH = 1.5;
 
   const $ = (selector) => document.querySelector(selector);
   const els = {
@@ -281,7 +294,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
   };
 
   const freshState = () => ({
-    carrots: 100,
+    carrots: 0,
     owned: Array(characters.length).fill(0),
     totalClicks: 0,
     totalEarned: 0,
@@ -295,6 +308,8 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
   let lastSave = 0;
   let toastTimer = null;
   let audioContext = null;
+  let musicTimer = null;
+  let musicMaster = null;
 
   function safeNumber(value, fallback = 0) {
     const n = Number(value);
@@ -304,15 +319,13 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
   function loadState() {
     try {
       const raw = localStorage.getItem(storageKey);
-      if (!raw) return; // Новый игрок начинает со 100 морковок.
+      if (!raw) return; // Новый игрок начинает с 0 морковок.
       const saved = JSON.parse(raw);
       if (!saved || typeof saved !== "object") return;
       state.carrots = safeNumber(saved.carrots);
       state.totalClicks = Math.floor(safeNumber(saved.totalClicks));
       state.totalEarned = safeNumber(saved.totalEarned);
       state.owned = characters.map((_, i) => Math.min(1_000_000, Math.floor(safeNumber(saved.owned?.[i]))));
-      // Совместимость с ранней версией, где новый профиль ошибочно начинался с нуля.
-      if (state.carrots === 0 && state.totalClicks === 0 && state.totalEarned === 0 && state.owned.every((n) => n === 0)) state.carrots = 100;
       const elapsed = Math.max(0, (Date.now() - safeNumber(saved.savedAt, Date.now())) / 1000);
       const offlineSeconds = Math.min(OFFLINE_CAP_SECONDS, elapsed);
       const offlineGain = incomePerSecond() * offlineSeconds;
@@ -357,7 +370,8 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
   }
 
   function nextPrice(index) {
-    return Math.ceil(characters[index].cost * Math.pow(PRICE_GROWTH, state.owned[index]));
+    const growth = index === 0 ? FIRST_UMA_PRICE_GROWTH : PRICE_GROWTH;
+    return Math.ceil(characters[index].cost * Math.pow(growth, state.owned[index]));
   }
 
   function formatNumber(value, digits = 1) {
@@ -455,25 +469,129 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
     window.setTimeout(() => node.remove(), 850);
   }
 
+  function getAudioContext() {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) throw new Error("Web Audio API is not supported");
+    audioContext ||= new AudioContextClass();
+    if (audioContext.state === "suspended") audioContext.resume();
+    return audioContext;
+  }
+
+  function playTone(frequency, startAt, duration, waveform, volume, destination) {
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    oscillator.type = waveform;
+    oscillator.frequency.setValueAtTime(frequency, startAt);
+    gain.gain.setValueAtTime(0.0001, startAt);
+    gain.gain.linearRampToValueAtTime(volume, startAt + 0.025);
+    gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
+    oscillator.connect(gain);
+    gain.connect(destination);
+    oscillator.start(startAt);
+    oscillator.stop(startAt + duration + 0.035);
+  }
+
+  function midiFrequency(note) {
+    return 440 * Math.pow(2, (note - 69) / 12);
+  }
+
+  // Original, procedurally generated 8-bit stable theme. No external recording or copyrighted track.
+  function startMusic() {
+    try {
+      const ctx = getAudioContext();
+      if (musicTimer !== null) return;
+      musicMaster = ctx.createGain();
+      musicMaster.gain.setValueAtTime(0.0001, ctx.currentTime);
+      musicMaster.gain.linearRampToValueAtTime(0.115, ctx.currentTime + 0.45);
+      musicMaster.connect(ctx.destination);
+
+      const melody = [76, 79, 83, 86, 83, 79, 76, 79, 74, 78, 81, 86, 81, 78, 76, null];
+      const roots = [48, 53, 45, 50];
+      const stepDuration = 60 / 112 / 2;
+      let step = 0;
+      let nextTime = ctx.currentTime + 0.08;
+
+      const schedule = () => {
+        if (ctx.state !== "running") return;
+        while (nextTime < ctx.currentTime + 0.32) {
+          const position = step % 16;
+          const root = roots[Math.floor(position / 4)];
+          const note = melody[position];
+          if (note !== null) playTone(midiFrequency(note), nextTime, 0.19, "triangle", 0.047, musicMaster);
+          if (position % 4 === 0) {
+            [0, 4, 7].forEach((interval) => {
+              playTone(midiFrequency(root + 12 + interval), nextTime, stepDuration * 3.5, "sine", 0.012, musicMaster);
+            });
+          }
+          if (position % 8 === 0) {
+            playTone(midiFrequency(root - 12), nextTime, 0.34, "triangle", 0.035, musicMaster);
+          }
+          nextTime += stepDuration;
+          step += 1;
+        }
+      };
+      musicTimer = window.setInterval(schedule, 50);
+      schedule();
+    } catch (error) {
+      soundEnabled = false;
+      console.debug("Music is unavailable", error);
+      showToast("Не удалось включить музыку в этом браузере");
+      updateMusicButton();
+    }
+  }
+
+  function stopMusic() {
+    if (musicTimer !== null) {
+      window.clearInterval(musicTimer);
+      musicTimer = null;
+    }
+    if (musicMaster && audioContext) {
+      const master = musicMaster;
+      master.gain.cancelScheduledValues(audioContext.currentTime);
+      master.gain.setValueAtTime(Math.max(master.gain.value, 0.0001), audioContext.currentTime);
+      master.gain.linearRampToValueAtTime(0.0001, audioContext.currentTime + 0.18);
+      window.setTimeout(() => master.disconnect(), 260);
+      musicMaster = null;
+    }
+  }
+
+  function updateMusicButton() {
+    els.soundIcon.textContent = soundEnabled ? "♫" : "♪";
+    els.soundToggle.classList.toggle("music-on", soundEnabled);
+    els.soundToggle.setAttribute("aria-label", soundEnabled ? "Выключить саундтрек" : "Включить саундтрек");
+    els.soundToggle.title = soundEnabled ? "Выключить саундтрек" : "Включить саундтрек";
+  }
+
   function playClickSound() {
     if (!soundEnabled) return;
     try {
-      audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
-      const oscillator = audioContext.createOscillator();
-      const gain = audioContext.createGain();
+      const ctx = getAudioContext();
+      const oscillator = ctx.createOscillator();
+      const gain = ctx.createGain();
       oscillator.type = "sine";
-      oscillator.frequency.setValueAtTime(660, audioContext.currentTime);
-      oscillator.frequency.exponentialRampToValueAtTime(880, audioContext.currentTime + 0.045);
-      gain.gain.setValueAtTime(0.055, audioContext.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.09);
-      oscillator.connect(gain); gain.connect(audioContext.destination);
-      oscillator.start(); oscillator.stop(audioContext.currentTime + 0.09);
+      oscillator.frequency.setValueAtTime(660, ctx.currentTime);
+      oscillator.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.045);
+      gain.gain.setValueAtTime(0.055, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.09);
+      oscillator.connect(gain);
+      gain.connect(ctx.destination);
+      oscillator.start();
+      oscillator.stop(ctx.currentTime + 0.09);
     } catch (error) {
       console.debug("Audio is unavailable", error);
     }
   }
 
+  function animateClicker() {
+    const target = els.clickTarget;
+    target.classList.remove("is-shaking");
+    void target.offsetWidth;
+    target.classList.add("is-shaking");
+    window.setTimeout(() => target.classList.remove("is-shaking"), 210);
+  }
+
   function clickForCarrots(event) {
+    animateClicker();
     const gain = clickPower();
     state.carrots += gain;
     state.totalEarned += gain;
@@ -569,10 +687,10 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
     $("#reset-game").addEventListener("click", resetGame);
     els.soundToggle.addEventListener("click", () => {
       soundEnabled = !soundEnabled;
-      els.soundIcon.textContent = soundEnabled ? "♫" : "♪";
-      els.soundToggle.setAttribute("aria-label", soundEnabled ? "Выключить звук" : "Включить звук");
-      showToast(soundEnabled ? "Звук включён" : "Звук выключен");
-      if (soundEnabled) playClickSound();
+      if (soundEnabled) startMusic();
+      else stopMusic();
+      updateMusicButton();
+      showToast(soundEnabled ? "Саундтрек включён — приятной гонки!" : "Саундтрек выключен");
     });
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "hidden") saveState();
