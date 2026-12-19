@@ -1,0 +1,973 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0713" />
+  <meta name="description" content="Uma Clicker — собери свою конюшню девочек-лошадок." />
+  <title>Uma Clicker — Конюшня</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Russo+One&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  color-scheme: dark;
+  --bg: #0b0713;
+  --bg-2: #100a1c;
+  --panel: rgba(24, 16, 39, .92);
+  --panel-2: #1b122b;
+  --line: rgba(166, 119, 222, .19);
+  --line-bright: rgba(190, 139, 255, .34);
+  --text: #f7f1ff;
+  --muted: #a99ab9;
+  --purple: #a86cff;
+  --purple-bright: #c493ff;
+  --pink: #f18bd3;
+  --gold: #ffd58a;
+  --green: #8ee8bd;
+  --shadow: 0 18px 60px rgba(0,0,0,.28);
+  font-family: "Manrope", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--bg); }
+body {
+  margin: 0; min-height: 100vh; color: var(--text);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(108, 57, 164, .22), transparent 34rem),
+    radial-gradient(ellipse at 92% 18%, rgba(105, 54, 154, .13), transparent 32rem),
+    linear-gradient(160deg, #0b0713 0%, #10091b 48%, #0b0713 100%);
+  padding: max(12px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+}
+button { font: inherit; }
+.app-shell { width: min(1440px, 100%); margin: 0 auto; }
+.topbar { display:flex; align-items:center; justify-content:space-between; padding: 9px 2px 24px; }
+.brand { display:flex; align-items:center; gap:11px; color:inherit; text-decoration:none; }
+.brand-mark { width:43px; height:43px; display:grid; place-items:center; position:relative; border-radius:14px; background:linear-gradient(145deg,#8c50d8,#492878); box-shadow:0 6px 26px rgba(151,93,222,.28); font-family:"Russo One",sans-serif; font-size:14px; letter-spacing:-1px; }
+.brand-mark span { position:absolute; right:5px; top:3px; color:#ffe3a2; font-size:12px; }
+.brand-copy { display:flex; flex-direction:column; gap:2px; }
+.brand-copy strong { font-family:"Russo One",sans-serif; letter-spacing:1px; font-size:14px; }
+.brand-copy small { color:#9f8bad; font-size:8px; letter-spacing:1.55px; font-weight:800; }
+.top-actions { display:flex; align-items:center; gap:8px; }
+.save-indicator { display:flex; align-items:center; gap:7px; color:#998ba8; font-size:9px; font-weight:800; letter-spacing:1px; }
+.save-indicator i,.live-pill i { width:7px; height:7px; display:inline-block; background:#8ce4b5; border-radius:50%; box-shadow:0 0 12px #63e9a1; }
+.icon-button { display:inline-flex; align-items:center; justify-content:center; flex:0 0 34px; width:34px; height:34px; padding:0; line-height:1; vertical-align:middle; border:1px solid var(--line); background:#1b1229; color:#d5b8ff; border-radius:11px; font-size:18px; cursor:pointer; transition:background .2s ease,border-color .2s ease,box-shadow .2s ease; }.icon-button.music-on { border-color:rgba(241,139,211,.62); background:linear-gradient(145deg,#4b2d62,#241530); color:#ffd2f1; box-shadow:0 0 18px rgba(211,133,255,.2); }
+.welcome-row { display:flex; align-items:center; justify-content:space-between; gap:16px; margin:4px 0 19px; }
+.eyebrow { margin:0 0 7px; color:#b48be4; font-size:9px; line-height:1.2; letter-spacing:1.8px; font-weight:800; }
+.eyebrow span { color:#e18bdf; padding:0 4px; }
+h1,h2,p { margin-top:0; }
+h1 { margin:0; font-family:"Russo One",sans-serif; font-weight:400; font-size:clamp(22px,4vw,36px); letter-spacing:.2px; line-height:1.14; }
+h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,.25); }
+.welcome-sub { margin:8px 0 0; color:var(--muted); font-size:12px; }
+.season-badge { flex:0 0 auto; display:grid; justify-items:center; min-width:75px; padding:10px 12px; border:1px solid rgba(235,190,126,.25); background:linear-gradient(145deg,rgba(113,76,45,.18),rgba(40,28,47,.6)); border-radius:15px; }
+.season-badge span { font-size:18px; line-height:1.1; }.season-badge small { margin-top:3px; color:#b99a73; font-size:8px; font-weight:800; letter-spacing:1.4px; }.season-badge b { color:#ffdda5; font-size:9px; letter-spacing:.6px; }
+.stats-strip { display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:10px; margin-bottom:13px; }
+.stat-box { padding:13px 15px 12px; min-width:0; border:1px solid var(--line); border-radius:15px; background:linear-gradient(145deg,rgba(34,23,53,.96),rgba(22,14,34,.96)); box-shadow:0 9px 30px rgba(0,0,0,.12); }
+.stat-label { color:#9f8eae; font-size:8px; font-weight:800; letter-spacing:1.45px; }
+.stat-value { display:flex; align-items:center; gap:7px; margin:3px 0 1px; min-width:0; }
+.stat-value strong { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-family:"Russo One",sans-serif; font-weight:400; color:#f6edff; font-size:clamp(19px,3vw,27px); }
+.balance-box .stat-value strong { color:#f2d5a5; }
+.carrot-mini { font-size:19px; }
+.stat-hint { color:#887997; font-size:9px; }
+.game-layout { display:grid; grid-template-columns:minmax(290px,.78fr) minmax(0,1.42fr); gap:13px; align-items:start; }
+.panel { border:1px solid var(--line); border-radius:20px; background:linear-gradient(145deg,rgba(27,18,43,.96),rgba(17,11,28,.97)); box-shadow:var(--shadow); }
+.training-panel { position:sticky; top:12px; overflow:hidden; }
+.panel-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:18px 19px 0; }
+.panel-heading h2 { margin:0; font-family:"Russo One",sans-serif; font-size:18px; font-weight:400; letter-spacing:.4px; }
+.live-pill { padding:6px 9px; border:1px solid rgba(120,226,169,.18); border-radius:100px; color:#9be9bd; background:rgba(78,185,126,.07); font-size:8px; font-weight:800; letter-spacing:1.1px; }
+.live-pill i { width:6px; height:6px; margin-right:4px; }
+.clicker-stage { height:355px; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden; background:radial-gradient(ellipse at 50% 49%,rgba(119,72,172,.2),transparent 58%); }
+.orbit { position:absolute; width:270px; height:270px; border:1px solid rgba(186,134,244,.14); border-radius:50%; transform:rotate(-25deg) scaleY(.42); }
+.orbit-two { width:320px; height:320px; border-color:rgba(186,134,244,.08); transform:rotate(28deg) scaleY(.36); }
+.click-target { position:relative; isolation:isolate; display:grid; place-items:center; width:184px; height:184px; border:1px solid rgba(212,167,255,.43); border-radius:50%; cursor:pointer; color:white; background:radial-gradient(circle at 34% 27%,#55347c,#26163c 63%,#160d24); box-shadow:0 0 0 9px rgba(157,100,213,.07),0 0 0 19px rgba(157,100,213,.035),0 17px 45px rgba(0,0,0,.35), inset 0 2px 18px rgba(255,255,255,.09); transition:transform .12s ease,filter .12s ease; -webkit-tap-highlight-color:transparent; }
+.click-target:active { transform:scale(.94); filter:brightness(1.2); }.click-target.is-shaking { animation:tap-shake .18s ease-out; }
+.click-glow { position:absolute; inset:-8px; border-radius:50%; background:radial-gradient(circle,rgba(193,137,255,.22),transparent 69%); z-index:-1; animation:pulse 2.6s ease-in-out infinite; }
+.click-carrot { display:block; font-size:78px; filter:drop-shadow(0 8px 13px rgba(0,0,0,.36)); transform:rotate(-18deg); transition:transform .15s ease; }
+.click-target:active .click-carrot { transform:rotate(-18deg) scale(1.15); }
+.click-ring { position:absolute; bottom:23px; padding:4px 12px; border:1px solid rgba(214,177,255,.28); border-radius:20px; color:#dec7fa; background:rgba(22,12,35,.76); font-size:8px; font-weight:800; letter-spacing:2px; }
+.spark { position:absolute; color:#d7adff; font-size:19px; text-shadow:0 0 15px #b77cff; animation:float 3s ease-in-out infinite; }.spark-a { top:70px; left:22%; }.spark-b { top:125px; right:18%; animation-delay:.8s; }.spark-c { bottom:74px; left:25%; animation-delay:1.4s; }
+.click-caption { display:grid; gap:4px; margin-top:17px; text-align:center; }.click-caption strong { font-family:"Russo One",sans-serif; font-size:11px; font-weight:400; letter-spacing:1.4px; }.click-caption span { color:#92829f; font-size:9px; }
+.training-footer { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; margin:0 14px; padding:11px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.mini-stat { min-width:0; display:grid; gap:3px; text-align:center; }.mini-stat span { overflow:hidden; color:#92829f; font-size:8px; white-space:nowrap; }.mini-stat strong { font-family:"Russo One",sans-serif; font-size:12px; font-weight:400; color:#e6d5f8; }
+.tip-box { display:flex; gap:9px; margin:12px 14px 14px; padding:10px 11px; border:1px solid rgba(187,140,237,.14); border-radius:12px; background:rgba(116,76,157,.08); }.tip-box span { font-size:15px; }.tip-box p { margin:0; color:#a99ab9; font-size:9px; line-height:1.55; }.tip-box b { color:#d9c2f4; }
+.stable-panel { padding-bottom:14px; overflow:hidden; }.stable-heading { align-items:flex-end; padding-bottom:0; }.stable-heading h2 { display:flex; align-items:center; gap:8px; }.count-chip { display:inline-grid; place-items:center; height:21px; min-width:23px; padding:0 6px; border-radius:8px; background:rgba(171,112,235,.18); color:#d0adff; font:800 10px "Manrope",sans-serif; }
+.stable-description { margin:7px 19px 12px; color:#9c8bab; font-size:10px; }
+.buy-mode { display:flex; gap:3px; padding:3px; background:#100a1b; border:1px solid rgba(168,108,255,.18); border-radius:10px; }
+.mode-button { border:0; border-radius:7px; padding:6px 9px; color:#9382a2; background:transparent; font-size:9px; font-weight:800; cursor:pointer; }.mode-button.active { color:#fff; background:linear-gradient(135deg,#9f65e7,#7542b5); box-shadow:0 3px 10px rgba(135,78,194,.22); }
+.stable-progress { display:flex; align-items:center; gap:10px; margin:0 19px 13px; }.progress-track { height:5px; flex:1; overflow:hidden; border-radius:10px; background:#2a1c3c; }.progress-track span { display:block; height:100%; width:0; border-radius:10px; background:linear-gradient(90deg,#8f58d0,#ef9bd8); transition:width .25s ease; }.stable-progress>span { color:#a391b2; font-size:8px; white-space:nowrap; }
+.character-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; padding:0 13px; }
+.character-card { min-width:0; position:relative; overflow:hidden; border:1px solid rgba(171,125,218,.16); border-radius:14px; background:linear-gradient(145deg,rgba(41,28,59,.86),rgba(24,16,38,.96)); transition:border-color .15s ease,transform .15s ease,opacity .15s ease; }
+.character-card.affordable { border-color:rgba(191,142,255,.48); box-shadow:0 0 0 1px rgba(173,117,239,.08),0 7px 22px rgba(91,52,133,.11); }.character-card.affordable .buy-button { background:linear-gradient(135deg,#a86cff,#7845bd); color:white; }
+.character-card.maxed { border-color:rgba(255,215,146,.34); }
+.character-art { position:relative; height:138px; overflow:hidden; isolation:isolate; background:radial-gradient(ellipse at 50% 30%,rgba(164,112,224,.26),transparent 62%),linear-gradient(145deg,#2b1d42,#130d20 76%); }.character-art::after { content:""; position:absolute; inset:auto 12% 0; height:1px; background:linear-gradient(90deg,transparent,rgba(224,184,255,.28),transparent); }.character-art img { position:relative; z-index:1; display:block; width:100%; height:100%; object-fit:contain; object-position:center bottom; padding:5px 9px 0; filter:drop-shadow(0 5px 11px rgba(0,0,0,.4)); transition:transform .25s ease; }.character-card:hover .character-art img { transform:scale(1.045); }
+.character-rarity { position:absolute; top:7px; left:7px; max-width:calc(100% - 14px); padding:4px 7px; border:1px solid rgba(255,255,255,.32); border-radius:6px; background:rgba(20,12,30,.76); color:#f0dfff; font-size:7px; font-weight:800; letter-spacing:.7px; text-transform:uppercase; backdrop-filter:blur(8px); }
+.owned-badge { position:absolute; top:7px; right:7px; min-width:23px; padding:4px 6px; border-radius:6px; background:rgba(19,12,29,.82); color:#f7eaff; font-size:8px; font-weight:800; text-align:center; }
+.character-info { padding:9px 9px 10px; }.character-name-row { display:flex; align-items:center; justify-content:space-between; gap:4px; }.character-name { overflow:hidden; color:#f3eaff; font-size:11px; font-weight:800; text-overflow:ellipsis; white-space:nowrap; }.character-number { color:#766586; font-size:8px; font-weight:800; }
+.character-desc { min-height:25px; margin:3px 0 7px; color:#9d8cab; font-size:8px; line-height:1.45; }.character-income { display:flex; align-items:center; justify-content:space-between; gap:4px; margin-bottom:7px; color:#b8a6c8; font-size:8px; }.character-income strong { color:#d9c4f6; font-size:9px; white-space:nowrap; }.buy-row { display:flex; align-items:center; gap:6px; }.price { flex:1; overflow:hidden; color:#f3d9a6; font-size:9px; font-weight:800; white-space:nowrap; text-overflow:ellipsis; }.buy-button { min-width:62px; padding:7px 8px; border:1px solid rgba(171,126,218,.2); border-radius:8px; background:#342448; color:#c5b3d4; font-size:8px; font-weight:800; cursor:pointer; transition:filter .15s ease,transform .15s ease; }.buy-button:active { transform:scale(.96); }.buy-button:disabled { opacity:.58; cursor:not-allowed; }.buy-button:not(:disabled):hover { filter:brightness(1.12); }
+.tier-common .character-rarity { color:#c8bfd1; }.tier-rare .character-rarity { color:#a9d8ff; }.tier-epic .character-rarity { color:#e2b2ff; }.tier-legend .character-rarity { color:#ffe0a2; }
+.bottom-note { display:flex; align-items:center; gap:12px; margin-top:13px; padding:14px 16px; }.note-icon { display:grid; place-items:center; flex:0 0 38px; width:38px; height:38px; border-radius:12px; background:rgba(155,102,220,.13); font-size:19px; }.bottom-note>div:nth-child(2) { flex:1; }.bottom-note strong { color:#e8d8fa; font-family:"Russo One",sans-serif; font-weight:400; font-size:10px; letter-spacing:.6px; }.bottom-note p { margin:4px 0 0; color:#9e8eac; font-size:9px; line-height:1.5; }.reset-button { flex:0 0 auto; padding:8px 10px; border:1px solid rgba(232,131,166,.2); border-radius:9px; color:#d69bb7; background:rgba(155,57,102,.08); font-size:8px; font-weight:800; cursor:pointer; }
+.footer { display:flex; justify-content:space-between; padding:18px 4px 4px; color:#6f607d; font-size:8px; font-weight:800; letter-spacing:1.2px; }.footer b { color:#bd89f1; }
+.toast { position:fixed; z-index:20; left:50%; bottom:calc(18px + env(safe-area-inset-bottom)); transform:translate(-50%,20px); opacity:0; pointer-events:none; max-width:calc(100vw - 30px); padding:10px 15px; border:1px solid rgba(190,146,245,.32); border-radius:12px; background:rgba(34,22,51,.96); color:#f4eaff; box-shadow:0 12px 35px rgba(0,0,0,.38); font-size:11px; font-weight:800; text-align:center; transition:opacity .2s ease,transform .2s ease; }.toast.show { transform:translate(-50%,0); opacity:1; }
+.float-number { position:fixed; z-index:15; pointer-events:none; color:#ffe5a7; font:800 18px "Russo One",sans-serif; text-shadow:0 3px 14px rgba(0,0,0,.6),0 0 14px rgba(255,210,133,.3); animation:float-up .8s ease-out forwards; }
+@keyframes tap-shake { 0%,100% { transform:translateX(0) rotate(0) scale(1); } 25% { transform:translateX(-2px) rotate(-1deg) scale(1.015); } 50% { transform:translateX(2px) rotate(1deg) scale(1.015); } 75% { transform:translateX(-1px) rotate(-.5deg) scale(1.005); } }
+@keyframes pulse { 0%,100% { transform:scale(.96); opacity:.5; } 50% { transform:scale(1.06); opacity:1; } }
+@keyframes float { 0%,100% { transform:translateY(0) rotate(0); opacity:.7; } 50% { transform:translateY(-9px) rotate(12deg); opacity:1; } }
+@keyframes float-up { 0% { opacity:0; transform:translate(-50%,0) scale(.8); } 18% { opacity:1; } 100% { opacity:0; transform:translate(-50%,-68px) scale(1.1); } }
+@media (min-width:1100px) { .character-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }.character-art { height:145px; } }
+@media (max-width:760px) {
+  body { padding-left:11px; padding-right:11px; }
+  .topbar { padding-bottom:18px; }.welcome-row { align-items:flex-start; }.welcome-sub { max-width:290px; font-size:10px; line-height:1.5; }
+  .stats-strip { gap:7px; }.stat-box { padding:10px 9px; border-radius:12px; }.stat-label { font-size:7px; letter-spacing:.9px; }.stat-hint { font-size:8px; }.stat-value strong { font-size:19px; }
+  .game-layout { grid-template-columns:1fr; gap:11px; }.training-panel { position:relative; top:auto; }.clicker-stage { height:310px; }.click-target { width:165px; height:165px; }.click-carrot { font-size:70px; }
+  .character-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding:0 10px; }.character-art { height:clamp(112px,35vw,158px); }.character-info { padding:8px; }
+  .panel-heading { padding-left:14px; padding-right:14px; }.stable-description { margin-left:14px; margin-right:14px; }.stable-progress { margin-left:14px; margin-right:14px; }
+  .bottom-note { flex-wrap:wrap; padding:12px; }.bottom-note>div:nth-child(2) { min-width:calc(100% - 55px); }.reset-button { margin-left:50px; }
+}
+@media (max-width:380px) { .brand-copy strong { font-size:12px; }.brand-copy small { font-size:7px; }.save-indicator { font-size:7px; }.season-badge { min-width:61px; padding:8px; }.buy-mode { gap:1px; }.mode-button { padding:6px 7px; }.character-art { height:108px; }.character-name { font-size:10px; } }
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.01ms !important; } }
+
+  </style>
+  <script src="https://telegram.org/js/telegram-web-app.js?65"></script>
+  </head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Uma Clicker — наверх">
+        <span class="brand-mark">UMA<span>✦</span></span>
+        <span class="brand-copy"><strong>UMA CLICKER</strong><small>ТВОЯ МАЛЕНЬКАЯ КОНЮШНЯ</small></span>
+      </a>
+      <div class="top-actions">
+        <div class="save-indicator"><i></i><span id="save-status">СОХРАНЕНО</span></div>
+        <button class="icon-button" id="language-toggle" type="button" aria-label="Switch language" title="Русский / English">RU</button>
+        <button class="icon-button" id="sound-toggle" type="button" aria-label="Включить саундтрек" title="Включить саундтрек">
+          <span id="sound-icon">♪</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="welcome-row">
+        <div>
+          <p class="eyebrow">СТАРТ ТРЕНИРОВКИ <span>•</span> СЕЗОН 01</p>
+          <h1>СОБЕРИ СВОЮ <em>КОМАНДУ</em></h1>
+          <p class="welcome-sub" id="welcome-sub">Нажимай, зарабатывай морковки и открывай новых звёзд!</p>
+        </div>
+        <div class="season-badge"><span>🏆</span><small>ЛИГА</small><b>НОВИЧОК</b></div>
+      </section>
+
+      <section class="stats-strip" aria-label="Статистика">
+        <article class="stat-box balance-box">
+          <span class="stat-label">ТВОИ МОРКОВКИ</span>
+          <div class="stat-value"><span class="carrot-mini">🥕</span><strong id="balance">0</strong></div>
+          <span class="stat-hint">Основная валюта</span>
+        </article>
+        <article class="stat-box">
+          <span class="stat-label">ЗА КЛИК</span>
+          <div class="stat-value"><strong id="click-power">+1</strong></div>
+          <span class="stat-hint">Сила тренировки</span>
+        </article>
+        <article class="stat-box">
+          <span class="stat-label">В СЕКУНДУ</span>
+          <div class="stat-value"><strong id="income">0</strong></div>
+          <span class="stat-hint">Пассивный доход</span>
+        </article>
+      </section>
+
+      <div class="game-layout">
+        <section class="training-panel panel" aria-label="Тренировка">
+          <div class="panel-heading">
+            <div><p class="eyebrow">01 / ТРЕНИРОВКА</p><h2>ПОРАБОТАЕМ?</h2></div>
+            <span class="live-pill"><i></i> LIVE</span>
+          </div>
+          <div class="clicker-stage">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="spark spark-a">✦</div><div class="spark spark-b">✧</div><div class="spark spark-c">✦</div>
+            <button class="click-target" id="click-target" type="button" aria-label="Нажми, чтобы получить морковки">
+              <span class="click-glow"></span>
+              <span class="click-carrot">🥕</span>
+              <span class="click-ring">CLICK!</span>
+            </button>
+            <div class="click-caption"><strong>ЖМИ НА МОРКОВКУ</strong><span>Каждое нажатие приносит морковки</span></div>
+          </div>
+          <div class="training-footer">
+            <div class="mini-stat"><span>Всего кликов</span><strong id="total-clicks">0</strong></div>
+            <div class="mini-stat"><span>Девочек нанято</span><strong id="total-owned">0</strong></div>
+            <div class="mini-stat"><span>Заработано всего</span><strong id="total-earned">0</strong></div>
+          </div>
+          <div class="tip-box"><span>💡</span><p><b>Подсказка:</b> первая девочка усиливает каждый твой клик. Остальные приносят морковки автоматически, даже когда ты не нажимаешь!</p></div>
+        </section>
+
+        <section class="stable-panel panel" id="stable" aria-label="Магазин девочек">
+          <div class="panel-heading stable-heading">
+            <div><p class="eyebrow">02 / НАБОР В КОМАНДУ</p><h2>КОНЮШНЯ <span class="count-chip">20</span></h2></div>
+            <div class="buy-mode" role="group" aria-label="Количество покупки">
+              <button type="button" class="mode-button active" data-mode="1">×1</button>
+              <button type="button" class="mode-button" data-mode="10">×10</button>
+              <button type="button" class="mode-button" data-mode="max">MAX</button>
+            </div>
+          </div>
+          <p class="stable-description">Нанимай девочек, улучшай доход и открывай следующие ранги.</p>
+          <div class="stable-progress"><div class="progress-track"><span id="roster-progress"></span></div><span id="roster-label">0 / 20 открыто</span></div>
+          <div class="character-grid" id="character-grid"></div>
+        </section>
+      </div>
+
+      <section class="bottom-note panel">
+        <div class="note-icon">🌙</div>
+        <div><strong>ТВОЯ КОНЮШНЯ НЕ СПИТ</strong><p>Пассивный доход продолжает копиться, пока игра закрыта. При возвращении начислим накопленные морковки (максимум за 6 часов).</p></div>
+        <button class="reset-button" id="reset-game" type="button">Сбросить игру</button>
+      </section>
+    </main>
+
+    <footer class="footer"><span>UMA CLICKER</span><span>MADE FOR YOUR MINI APP <b>✦</b></span></footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(() => {
+  "use strict";
+
+  const characters = [
+    { name: "Спешл Уик", rarity: "Обычная", tier: "common", role: "Мечтает стать лучшей ума-мусуме Японии", cost: 100, cps: 0, click: 1 },
+    { name: "Сайленс Судзука", rarity: "Обычная", tier: "common", role: "Убегает вперёд и не оглядывается", cost: 120, cps: 1 },
+    { name: "Токай Тейо", rarity: "Обычная", tier: "common", role: "Оптимизм и фирменный Тейо-степ", cost: 500, cps: 5 },
+    { name: "Марузенский", rarity: "Необычная", tier: "common", role: "Легенда скорости с безупречным стилем", cost: 2000, cps: 23 },
+    { name: "Фудзи Кисэки", rarity: "Необычная", tier: "common", role: "Настоящая звезда и мастер сцены", cost: 8000, cps: 100 },
+    { name: "Огури Кэп", rarity: "Редкая", tier: "rare", role: "Невероятная выносливость и аппетит", cost: 32000, cps: 450 },
+    { name: "Голд Шип", rarity: "Редкая", tier: "rare", role: "Хаос, юмор и непредсказуемая скорость", cost: 130000, cps: 2000 },
+    { name: "Водка", rarity: "Редкая", tier: "rare", role: "Дерзкая гонщица с характером", cost: 520000, cps: 8500 },
+    { name: "Дайва Скарлет", rarity: "Элитная", tier: "rare", role: "Всегда стремится быть первой", cost: 2100000, cps: 37000 },
+    { name: "Тайки Шаттл", rarity: "Элитная", tier: "rare", role: "Энергичный спринтер с мощным драйвом", cost: 8500000, cps: 160000 },
+    { name: "Грасс Уандер", rarity: "Эпическая", tier: "epic", role: "Спокойствие и точность на дистанции", cost: 35000000, cps: 700000 },
+    { name: "Хиши Амазон", rarity: "Эпическая", tier: "epic", role: "Мощь и настоящий боевой дух", cost: 140000000, cps: 3000000 },
+    { name: "Мэйдзиро Маккуин", rarity: "Эпическая", tier: "epic", role: "Элегантность и королевская выносливость", cost: 560000000, cps: 13000000 },
+    { name: "Эль Кондор Паса", rarity: "Эпическая", tier: "epic", role: "Маска, стиль и чемпионский характер", cost: 2200000000, cps: 55000000 },
+    { name: "Т.М. Опера О", rarity: "Легендарная", tier: "legend", role: "Король сцены и великий артист", cost: 9000000000, cps: 230000000 },
+    { name: "Нарита Брайан", rarity: "Легендарная", tier: "legend", role: "Хладнокровная сила и мощный финиш", cost: 38000000000, cps: 1000000000 },
+    { name: "Симболик Рудольф", rarity: "Легендарная", tier: "legend", role: "Императорская дисциплина и лидерство", cost: 160000000000, cps: 4500000000 },
+    { name: "Эйр Грув", rarity: "Мифическая", tier: "legend", role: "Железная воля и королевская грация", cost: 680000000000, cps: 20000000000 },
+    { name: "Агнес Диджитал", rarity: "Мифическая", tier: "legend", role: "Фанатка ума-мусуме до кончиков ушей", cost: 2900000000000, cps: 90000000000 },
+    { name: "Сэйун Скай", rarity: "Божественная", tier: "legend", role: "Спокойная тактика и неожиданное ускорение", cost: 12000000000000, cps: 400000000000 }
+  ];
+
+  // Official Uma Musume character visuals, matched to the roster below.
+  const characterImages = [
+    "https://media.gametora.com/umamusume/characters/chibi/100101_0010.png",
+    "https://media.gametora.com/umamusume/characters/chibi/100201_0010.png",
+    "https://media.gametora.com/umamusume/characters/chibi/100301_0010.png",
+    "https://media.gametora.com/umamusume/characters/chibi/100401_0010.png",
+    "https://media.gametora.com/umamusume/characters/chibi/100501_0010.png",
+    "https://media.gametora.com/umamusume/characters/chibi/100601_0010.png",
+    "https://media.gametora.com/umamusume/characters/chibi/100701_0010.png",
+    "https://media.gametora.com/umamusume/characters/chibi/100801_0010.png",
+    "https://media.gametora.com/umamusume/characters/chibi/100901_0010.png",
+    "https://media.gametora.com/umamusume/characters/chibi/101001_0010.png",
+    "https://media.gametora.com/umamusume/characters/chibi/101101_0010.png",
+    "https://media.gametora.com/umamusume/characters/chibi/101201_0010.png",
+    "https://media.gametora.com/umamusume/characters/chibi/101301_0010.png",
+    "https://media.gametora.com/umamusume/characters/chibi/101401_0010.png",
+    "https://media.gametora.com/umamusume/characters/chibi/101501_0010.png",
+    "https://media.gametora.com/umamusume/characters/chibi/101601_0010.png",
+    "https://media.gametora.com/umamusume/characters/chibi/101701_0010.png",
+    "https://media.gametora.com/umamusume/characters/chibi/101801_0010.png",
+    "https://media.gametora.com/umamusume/characters/chibi/101901_0010.png",
+    "https://media.gametora.com/umamusume/characters/chibi/102001_0010.png"
+  ];
+
+  const STORAGE_PREFIX = "uma-clicker-save-v1";
+  const tg = window.Telegram?.WebApp || null;
+  const telegramUserId = tg?.initDataUnsafe?.user?.id;
+  // Telegram's client-side user object is used only to separate local saves,
+  // never as trusted identity or authorization data on a server.
+  const storageKey = `${STORAGE_PREFIX}:${telegramUserId || "browser"}`;
+  const SAVE_INTERVAL = 4000;
+  const OFFLINE_CAP_SECONDS = 6 * 60 * 60;
+  const PRICE_GROWTH = 1.17;
+  const FIRST_UMA_PRICE_GROWTH = 1.5;
+
+  const $ = (selector) => document.querySelector(selector);
+  const els = {
+    balance: $("#balance"), clickPower: $("#click-power"), income: $("#income"),
+    totalClicks: $("#total-clicks"), totalOwned: $("#total-owned"), totalEarned: $("#total-earned"),
+    grid: $("#character-grid"), progress: $("#roster-progress"), rosterLabel: $("#roster-label"),
+    clickTarget: $("#click-target"), toast: $("#toast"), saveStatus: $("#save-status"),
+    welcome: $("#welcome-sub"), soundToggle: $("#sound-toggle"), soundIcon: $("#sound-icon"), languageToggle: $("#language-toggle")
+  };
+
+  const freshState = () => ({
+    carrots: 0,
+    owned: Array(characters.length).fill(0),
+    totalClicks: 0,
+    totalEarned: 0,
+    savedAt: Date.now()
+  });
+
+  let state = freshState();
+  let buyMode = "1";
+  let language = localStorage.getItem("uma-clicker-language") === "en" ? "en" : "ru";
+  const translations = {
+    "ТВОЯ МАЛЕНЬКАЯ КОНЮШНЯ":"YOUR LITTLE STABLE","СОХРАНЕНО":"SAVED","ОШИБКА SAVE":"SAVE ERROR",
+    "СТАРТ ТРЕНИРОВКИ":"TRAINING START","СЕЗОН 01":"SEASON 01","СОБЕРИ СВОЮ":"BUILD YOUR", "01 / ТРЕНИРОВКА":"01 / TRAINING", "02 / НАБОР В КОМАНДУ":"02 / JOIN THE TEAM", "Включить саундтрек":"Enable soundtrack", "Выключить музыку и звуки":"Turn off music and sounds", "Включить музыку и звуки":"Turn on music and sounds", "Выключить саундтрек":"Turn off soundtrack","КОМАНДУ":"TEAM","КОНЮШНЯ":"STABLE","Спешл Уик":"Special Week","Сайленс Судзука":"Silence Suzuka","Токай Тейо":"Tokai Teio","Марузенский":"Maruzensky","Фудзи Кисэки":"Fuji Kiseki","Огури Кэп":"Oguri Cap","Голд Шип":"Gold Ship","Водка":"Vodka","Дайва Скарлет":"Daiwa Scarlet","Тайки Шаттл":"Taiki Shuttle","Грасс Уандер":"Grass Wonder","Хиши Амазон":"Hishi Amazon","Мэйдзиро Маккуин":"Mejiro McQueen","Эль Кондор Паса":"El Condor Pasa","Т.М. Опера О":"T.M. Opera O","Нарита Брайан":"Narita Brian","Симболик Рудольф":"Symboli Rudolf","Эйр Грув":"Air Groove","Агнес Диджитал":"Agnes Digital","Сэйун Скай":"Seiun Sky",
+    "Нажимай, зарабатывай морковки и открывай новых звёзд!":"Tap, earn carrots and unlock new stars!",
+    "ЛИГА":"LEAGUE","НОВИЧОК":"ROOKIE","ТВОИ МОРКОВКИ":"YOUR CARROTS","Основная валюта":"Main currency",
+    "ЗА КЛИК":"PER CLICK","Сила тренировки":"Click power","В СЕКУНДУ":"PER SECOND","Пассивный доход":"Passive income",
+    "Тренировка":"Training","ПОРАБОТАЕМ?":"READY TO TRAIN?","Нажми, чтобы получить морковки":"Tap to earn carrots",
+    "ЖМИ НА МОРКОВКУ":"TAP THE CARROT","Каждое нажатие приносит морковки":"Every tap earns carrots",
+    "Всего кликов":"Total clicks","Девочек нанято":"Girls hired","Заработано всего":"Total earned",
+    "Подсказка:":"Tip:","первая девочка усиливает каждый твой клик. Остальные приносят морковки автоматически, даже когда ты не нажимаешь!":"The first girl boosts every click. The others earn carrots automatically, even while you are away!",
+    "Магазин девочек":"Girl shop","Количество покупки":"Purchase quantity","Нанимай девочек, улучшай доход и открывай следующие ранги.":"Hire girls, increase your income and unlock new ranks.",
+    "открыто":"unlocked","Купить":"Buy","Не хватает":"Not enough","МАКС.":"MAXED","Купить MAX":"Buy MAX",
+    "Бонус к клику":"Click bonus","Доход / сек":"Income / sec","клик":"click","сек":"sec",
+    "ТВОЯ КОНЮШНЯ НЕ СПИТ":"YOUR STABLE NEVER SLEEPS","Пассивный доход продолжает копиться, пока игра закрыта. При возвращении начислим накопленные морковки (максимум за 6 часов).":"Passive income keeps accumulating while the game is closed. When you return, your stored carrots are added (up to 6 hours).",
+    "Сбросить игру":"Reset game","СОБРАНО":"COLLECTED","Музыка и звуки включены!":"Music and sound effects enabled!","Музыка и звуки выключены":"Music and sound effects disabled",
+    "Пока не хватает морковок 🥕":"Not enough carrots yet 🥕","Новая тренировка началась! ✨":"A new training session has begun! ✨",
+    "Не удалось включить музыку в этом браузере":"Could not start music in this browser",
+    "Обычная":"Common","Необычная":"Uncommon","Редкая":"Rare","Элитная":"Elite","Эпическая":"Epic","Легендарная":"Legendary","Мифическая":"Mythic","Божественная":"Divine",
+    "Мечтает стать лучшей ума-мусуме Японии":"Dreams of becoming Japan’s top Uma Musume","Убегает вперёд и не оглядывается":"Runs ahead and never looks back","Оптимизм и фирменный Тейо-степ":"Optimism and the signature Teio step","Легенда скорости с безупречным стилем":"A speed legend with flawless style","Настоящая звезда и мастер сцены":"A true star and master of the stage","Невероятная выносливость и аппетит":"Incredible stamina and appetite","Хаос, юмор и непредсказуемая скорость":"Chaos, humor and unpredictable speed","Дерзкая гонщица с характером":"A bold racer with attitude","Всегда стремится быть первой":"Always strives to be first","Энергичный спринтер с мощным драйвом":"An energetic sprinter with a powerful drive","Спокойствие и точность на дистанции":"Calm and precision on the track","Мощь и настоящий боевой дух":"Power and true fighting spirit","Элегантность и королевская выносливость":"Elegance and royal stamina","Маска, стиль и чемпионский характер":"A mask, style and a champion’s spirit","Король сцены и великий артист":"King of the stage and a great performer","Хладнокровная сила и мощный финиш":"Cool-headed strength and a powerful finish","Императорская дисциплина и лидерство":"Imperial discipline and leadership","Железная воля и королевская грация":"Iron will and royal grace","Фанатка ума-мусуме до кончиков ушей":"An Uma Musume fan through and through","Спокойная тактика и неожиданное ускорение":"Calm tactics and a surprise burst of speed"
+  };
+  const textOriginals = new WeakMap();
+  const attrOriginals = new WeakMap();
+  function translateText(value) {
+    if (language === "ru") return value;
+    if (translations[value] !== undefined) return translations[value];
+    return value.replace(/^(\d+) \/ (\d+) открыто$/, "$1 / $2 unlocked")
+      .replace(/^\+(.+) клик$/, "+$1 click")
+      .replace(/^\+(.+) \/ сек$/, "+$1 / sec")
+      .replace(/^Купить ×(.+)$/, "Buy ×$1")
+      .replace(/^Пока тебя не было: /, "While you were away: ")
+      .replace(/^Сила клика теперь /, "Click power is now ")
+      .replace(/^Доход: /, "Income: ")
+      .replace(/ присоединилась ×/, " joined ×");
+  }
+  function applyLanguage() {
+    document.documentElement.lang = language;
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let textNode;
+    while ((textNode = walker.nextNode())) {
+      const parent = textNode.parentElement;
+      if (!parent || ["SCRIPT","STYLE"].includes(parent.tagName)) continue;
+      if (!textOriginals.has(textNode)) textOriginals.set(textNode, textNode.nodeValue);
+      const original = textOriginals.get(textNode);
+      const trimmed = original.trim();
+      textNode.nodeValue = trimmed ? original.replace(trimmed, translateText(trimmed)) : original;
+    }
+    document.querySelectorAll("body *").forEach((el) => {
+      ["aria-label","title","alt"].forEach((attr) => {
+        if (el.hasAttribute(attr)) {
+          let saved = attrOriginals.get(el);
+          if (!saved) { saved = {}; attrOriginals.set(el, saved); }
+          if (saved[attr] === undefined) saved[attr] = el.getAttribute(attr);
+          el.setAttribute(attr, translateText(saved[attr]));
+        }
+      });
+    });
+    els.languageToggle.textContent = language === "ru" ? "RU" : "EN";
+    els.languageToggle.setAttribute("aria-label", language === "ru" ? "Switch language to English" : "Переключить язык на русский");
+    document.title = language === "ru" ? "Uma Clicker — Конюшня" : "Uma Clicker — Stable";
+  }
+  function setLanguage(next) {
+    language = next === "en" ? "en" : "ru";
+    try { localStorage.setItem("uma-clicker-language", language); } catch (_) {}
+    buildShop();
+    render();
+    applyLanguage();
+  }
+  let soundEnabled = true;
+  let lastTick = Date.now();
+  let lastSave = 0;
+  let toastTimer = null;
+  let audioContext = null;
+  let audioOutput = null;
+  let musicTimer = null;
+  let musicMaster = null;
+
+  function safeNumber(value, fallback = 0) {
+    const n = Number(value);
+    return Number.isFinite(n) && n >= 0 ? n : fallback;
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(storageKey);
+      if (!raw) return; // Новый игрок начинает с 0 морковок.
+      const saved = JSON.parse(raw);
+      if (!saved || typeof saved !== "object") return;
+      state.carrots = safeNumber(saved.carrots);
+      state.totalClicks = Math.floor(safeNumber(saved.totalClicks));
+      state.totalEarned = safeNumber(saved.totalEarned);
+      state.owned = characters.map((_, i) => Math.min(1_000_000, Math.floor(safeNumber(saved.owned?.[i]))));
+      const elapsed = Math.max(0, (Date.now() - safeNumber(saved.savedAt, Date.now())) / 1000);
+      const offlineSeconds = Math.min(OFFLINE_CAP_SECONDS, elapsed);
+      const offlineGain = incomePerSecond() * offlineSeconds;
+      if (offlineGain > 0) {
+        state.carrots += offlineGain;
+        state.totalEarned += offlineGain;
+        window.setTimeout(() => showToast(`Пока тебя не было: +${formatNumber(offlineGain)} 🥕`), 650);
+      }
+    } catch (error) {
+      console.warn("Не удалось прочитать сохранение игры:", error);
+      state = freshState();
+    }
+  }
+
+  function saveState() {
+    try {
+      state.savedAt = Date.now();
+      localStorage.setItem(storageKey, JSON.stringify(state));
+      els.saveStatus.textContent = "СОХРАНЕНО";
+      els.saveStatus.style.color = "#998ba8";
+      applyLanguage();
+    } catch (error) {
+      els.saveStatus.textContent = "ОШИБКА SAVE";
+      els.saveStatus.style.color = "#f0a0b2";
+      applyLanguage();
+      console.warn("Не удалось сохранить игру:", error);
+    }
+  }
+
+  function incomePerSecond() {
+    return state.owned.reduce((sum, amount, index) => sum + amount * (characters[index].cps || 0), 0);
+  }
+
+  function clickPower() {
+    return 1 + state.owned[0] * (characters[0].click || 1);
+  }
+
+  function totalOwned() {
+    return state.owned.reduce((sum, amount) => sum + amount, 0);
+  }
+
+  function unlockedCharacters() {
+    return state.owned.filter((amount) => amount > 0).length;
+  }
+
+  function nextPrice(index) {
+    const growth = index === 0 ? FIRST_UMA_PRICE_GROWTH : PRICE_GROWTH;
+    return Math.ceil(characters[index].cost * Math.pow(growth, state.owned[index]));
+  }
+
+  function formatNumber(value, digits = 1) {
+    const n = Math.max(0, Number(value) || 0);
+    const units = [
+      [1e15, "квдрлн"], [1e12, "трлн"], [1e9, "млрд"], [1e6, "млн"], [1e3, "тыс"]
+    ];
+    for (const [threshold, suffix] of units) {
+      if (n >= threshold) {
+        const scaled = n / threshold;
+        const maxFractionDigits = scaled >= 100 ? 0 : scaled >= 10 ? 1 : digits;
+        return `${scaled.toLocaleString(language === "en" ? "en-US" : "ru-RU", { maximumFractionDigits: maxFractionDigits })} ${language === "en" ? ({ "квдрлн":"Q", "трлн":"T", "млрд":"B", "млн":"M", "тыс":"K" }[suffix]) : suffix}`;
+      }
+    }
+    return Math.floor(n).toLocaleString(language === "en" ? "en-US" : "ru-RU");
+  }
+
+  function formatRate(value) {
+    if (value >= 1000) return formatNumber(value);
+    if (value > 0 && value < 1) return value.toLocaleString(language === "en" ? "en-US" : "ru-RU", { maximumFractionDigits: 2 });
+    return Math.floor(value).toLocaleString("ru-RU");
+  }
+
+  function buildShop() {
+    els.grid.innerHTML = characters.map((character, index) => `
+      <article class="character-card tier-${character.tier}" data-card="${index}">
+        <div class="character-art">
+          <img src="${characterImages[index % characterImages.length]}" alt="Чиби-девочка ${character.name}" loading="lazy" />
+          <span class="character-rarity">${character.rarity}</span>
+          <span class="owned-badge" data-owned="${index}">0</span>
+        </div>
+        <div class="character-info">
+          <div class="character-name-row"><strong class="character-name">${character.name}</strong><span class="character-number">#${String(index + 1).padStart(2, "0")}</span></div>
+          <p class="character-desc">${character.role}</p>
+          <div class="character-income"><span>${index === 0 ? "Бонус к клику" : "Доход / сек"}</span><strong data-rate="${index}">${index === 0 ? "+1 клик" : `${formatRate(character.cps)} / сек`}</strong></div>
+          <div class="buy-row"><span class="price" data-price="${index}">🥕 ${formatNumber(character.cost)}</span><button class="buy-button" type="button" data-buy="${index}">Купить</button></div>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  function updateShop() {
+    characters.forEach((character, index) => {
+      const amount = state.owned[index];
+      const price = nextPrice(index);
+      const card = els.grid.querySelector(`[data-card="${index}"]`);
+      const owned = card.querySelector(`[data-owned="${index}"]`);
+      const priceLabel = card.querySelector(`[data-price="${index}"]`);
+      const rateLabel = card.querySelector(`[data-rate="${index}"]`);
+      const button = card.querySelector(`[data-buy="${index}"]`);
+      const affordable = state.carrots >= price;
+      owned.textContent = amount > 999 ? `${formatNumber(amount, 0)}` : String(amount);
+      priceLabel.textContent = `🥕 ${formatNumber(price)}`;
+      rateLabel.textContent = index === 0 ? `+${amount ? formatNumber(amount, 0) : "1"} клик` : `+${formatNumber(character.cps)} / сек`;
+      card.classList.toggle("affordable", affordable);
+      card.classList.toggle("maxed", amount >= 1_000_000);
+      button.disabled = !affordable || amount >= 1_000_000;
+      button.textContent = amount >= 1_000_000 ? "МАКС." : affordable ? (buyMode === "max" ? "Купить MAX" : `Купить ×${buyMode}`) : "Не хватает";
+    });
+    applyLanguage();
+  }
+
+  function render() {
+    const cps = incomePerSecond();
+    const click = clickPower();
+    const owned = totalOwned();
+    els.balance.textContent = formatNumber(state.carrots, 2);
+    els.clickPower.textContent = `+${formatNumber(click, 0)}`;
+    els.income.textContent = formatRate(cps);
+    els.totalClicks.textContent = formatNumber(state.totalClicks, 0);
+    els.totalOwned.textContent = formatNumber(owned, 0);
+    els.totalEarned.textContent = formatNumber(state.totalEarned);
+    const unlocked = unlockedCharacters();
+    els.progress.style.width = `${(unlocked / characters.length) * 100}%`;
+    els.rosterLabel.textContent = `${unlocked} / ${characters.length} открыто`;
+    updateShop();
+    applyLanguage();
+  }
+
+  function showToast(message) {
+    els.toast.textContent = message;
+    applyLanguage();
+    els.toast.classList.add("show");
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => els.toast.classList.remove("show"), 2200);
+  }
+
+  function spawnFloat(event, amount) {
+    const rect = els.clickTarget.getBoundingClientRect();
+    const x = event?.clientX || rect.left + rect.width / 2;
+    const y = event?.clientY || rect.top + rect.height / 2;
+    const node = document.createElement("span");
+    node.className = "float-number";
+    node.textContent = `+${formatNumber(amount, 0)} 🥕`;
+    node.style.left = `${x}px`;
+    node.style.top = `${y}px`;
+    document.body.appendChild(node);
+    window.setTimeout(() => node.remove(), 850);
+  }
+
+  function getAudioContext() {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) throw new Error("Web Audio API is not supported");
+    if (!audioContext) {
+      audioContext = new AudioContextClass();
+      const compressor = audioContext.createDynamicsCompressor();
+      compressor.threshold.setValueAtTime(-16, audioContext.currentTime);
+      compressor.knee.setValueAtTime(18, audioContext.currentTime);
+      compressor.ratio.setValueAtTime(8, audioContext.currentTime);
+      compressor.attack.setValueAtTime(0.003, audioContext.currentTime);
+      compressor.release.setValueAtTime(0.18, audioContext.currentTime);
+      audioOutput = audioContext.createGain();
+      audioOutput.gain.setValueAtTime(2.2, audioContext.currentTime);
+      compressor.connect(audioOutput);
+      audioOutput.connect(audioContext.destination);
+    }
+    if (audioContext.state === "suspended") {
+      audioContext.resume().catch((error) => console.debug("Audio resume failed", error));
+    }
+    return audioContext;
+  }
+
+  function playTone(frequency, startAt, duration, waveform, volume, destination) {
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    oscillator.type = waveform;
+    oscillator.frequency.setValueAtTime(frequency, startAt);
+    gain.gain.setValueAtTime(0.0001, startAt);
+    gain.gain.linearRampToValueAtTime(volume, startAt + 0.025);
+    gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
+    oscillator.connect(gain);
+    gain.connect(destination);
+    oscillator.start(startAt);
+    oscillator.stop(startAt + duration + 0.035);
+  }
+
+  function midiFrequency(note) {
+    return 440 * Math.pow(2, (note - 69) / 12);
+  }
+
+  // Original, procedurally generated 8-bit stable theme. No external recording or copyrighted track.
+  function startMusic() {
+    try {
+      const ctx = getAudioContext();
+      if (musicTimer !== null) return;
+      musicMaster = ctx.createGain();
+      musicMaster.gain.setValueAtTime(0.0001, ctx.currentTime);
+      musicMaster.gain.linearRampToValueAtTime(0.92, ctx.currentTime + 1.1);
+      musicMaster.connect(audioOutput || ctx.destination);
+
+      // Original melodic J-rock / anime-opening inspired instrumental: warm guitar-like
+      // layers, picked bass, piano-like accents and a natural-feeling drum groove.
+      const bpm = 148;
+      const beat = 60 / bpm;
+      const eighth = beat / 2;
+      const roots = [57, 53, 60, 55]; // Am - F - C - G
+      const lead = [
+        81, null, 84, 88, 89, 88, 84, null,
+        81, 84, 88, 91, 89, 88, 84, null,
+        83, null, 86, 89, 91, 89, 86, 83,
+        84, 88, 91, 93, 91, 88, 84, null
+      ];
+      const response = [
+        null, 76, null, 79, null, 81, null, 79,
+        null, 77, null, 81, null, 84, null, 81,
+        null, 79, null, 83, null, 86, null, 83,
+        null, 79, null, 84, null, 88, null, 84
+      ];
+      const chordTones = [[0, 3, 7, 12], [0, 4, 7, 12], [0, 4, 7, 11], [0, 4, 7, 12]];
+      let step = 0;
+      let nextTime = ctx.currentTime + 0.1;
+
+      const guitarNote = (midi, at, length, volume = 0.24, bright = false) => {
+        const f = midiFrequency(midi);
+        const amp = ctx.createGain();
+        const filter = ctx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(bright ? 5200 : 3400, at);
+        filter.frequency.exponentialRampToValueAtTime(bright ? 1700 : 1150, at + length * 0.85);
+        filter.Q.setValueAtTime(0.7, at);
+        amp.gain.setValueAtTime(0.0001, at);
+        amp.gain.linearRampToValueAtTime(volume, at + 0.012);
+        amp.gain.setTargetAtTime(volume * 0.42, at + 0.018, 0.075);
+        amp.gain.exponentialRampToValueAtTime(0.0001, at + length);
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        osc1.type = "sawtooth";
+        osc2.type = "triangle";
+        osc1.frequency.setValueAtTime(f, at);
+        osc2.frequency.setValueAtTime(f * 1.003, at);
+        const blend = ctx.createGain();
+        blend.gain.setValueAtTime(0.58, at);
+        osc1.connect(blend);
+        osc2.connect(blend);
+        blend.connect(filter);
+        filter.connect(amp);
+        amp.connect(musicMaster);
+        osc1.start(at); osc2.start(at);
+        osc1.stop(at + length + 0.03); osc2.stop(at + length + 0.03);
+      };
+
+      const softKeys = (midi, at, length, volume = 0.11) => {
+        const osc = ctx.createOscillator();
+        const overtone = ctx.createOscillator();
+        const amp = ctx.createGain();
+        const filter = ctx.createBiquadFilter();
+        osc.type = "triangle"; overtone.type = "sine";
+        osc.frequency.setValueAtTime(midiFrequency(midi), at);
+        overtone.frequency.setValueAtTime(midiFrequency(midi) * 2.01, at);
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(4200, at);
+        amp.gain.setValueAtTime(0.0001, at);
+        amp.gain.linearRampToValueAtTime(volume, at + 0.009);
+        amp.gain.exponentialRampToValueAtTime(0.0001, at + length);
+        osc.connect(filter); overtone.connect(filter);
+        filter.connect(amp); amp.connect(musicMaster);
+        osc.start(at); overtone.start(at);
+        osc.stop(at + length + 0.02); overtone.stop(at + length + 0.02);
+      };
+
+      const bassNote = (midi, at, length, volume = 0.32) => {
+        const osc = ctx.createOscillator();
+        const amp = ctx.createGain();
+        const filter = ctx.createBiquadFilter();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(midiFrequency(midi), at);
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(700, at);
+        amp.gain.setValueAtTime(0.0001, at);
+        amp.gain.linearRampToValueAtTime(volume, at + 0.012);
+        amp.gain.setTargetAtTime(volume * 0.55, at + 0.02, 0.09);
+        amp.gain.exponentialRampToValueAtTime(0.0001, at + length);
+        osc.connect(filter); filter.connect(amp); amp.connect(musicMaster);
+        osc.start(at); osc.stop(at + length + 0.02);
+      };
+
+      const noiseHit = (at, length, volume, highpass, decay = 0.035) => {
+        const buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * length), ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / data.length, 2);
+        const source = ctx.createBufferSource();
+        const filter = ctx.createBiquadFilter();
+        const amp = ctx.createGain();
+        source.buffer = buffer;
+        filter.type = "highpass"; filter.frequency.setValueAtTime(highpass, at);
+        amp.gain.setValueAtTime(volume, at);
+        amp.gain.exponentialRampToValueAtTime(0.0001, at + Math.max(0.015, decay));
+        source.connect(filter); filter.connect(amp); amp.connect(musicMaster);
+        source.start(at); source.stop(at + length);
+      };
+
+      const kick = (at, volume = 0.42) => {
+        const osc = ctx.createOscillator();
+        const amp = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(125, at);
+        osc.frequency.exponentialRampToValueAtTime(43, at + 0.13);
+        amp.gain.setValueAtTime(volume, at);
+        amp.gain.exponentialRampToValueAtTime(0.0001, at + 0.19);
+        osc.connect(amp); amp.connect(musicMaster);
+        osc.start(at); osc.stop(at + 0.2);
+      };
+
+      const snare = (at) => {
+        noiseHit(at, 0.16, 0.22, 900, 0.13);
+        const body = ctx.createOscillator();
+        const amp = ctx.createGain();
+        body.type = "triangle"; body.frequency.setValueAtTime(185, at);
+        amp.gain.setValueAtTime(0.12, at);
+        amp.gain.exponentialRampToValueAtTime(0.0001, at + 0.095);
+        body.connect(amp); amp.connect(musicMaster);
+        body.start(at); body.stop(at + 0.1);
+      };
+
+      const schedule = () => {
+        if (ctx.state !== "running") return;
+        while (nextTime < ctx.currentTime + 0.32) {
+          const pos = step % 32;
+          const bar = Math.floor(pos / 8);
+          const root = roots[bar % 4];
+          const note = lead[pos];
+          const answer = response[pos];
+
+          if (note !== null) {
+            guitarNote(note, nextTime, eighth * 1.55, 0.31, true);
+            if (pos % 4 === 0) softKeys(note + 12, nextTime + 0.008, eighth * 1.8, 0.075);
+          }
+          if (answer !== null) softKeys(answer, nextTime, eighth * 1.15, 0.095);
+
+          // Gentle offbeat chord strokes add the wide, live-band feel.
+          if (pos % 4 === 0 || pos % 4 === 2) {
+            const chord = chordTones[bar % 4];
+            chord.slice(0, 3).forEach((interval, index) => {
+              guitarNote(root + 12 + interval, nextTime + index * 0.006, eighth * 1.25, 0.075, false);
+            });
+          }
+          if (pos % 2 === 0) {
+            bassNote(root - 12 + (pos % 8 === 4 ? 7 : 0), nextTime, beat * 0.82, 0.34);
+          }
+
+          // Pop-rock drum groove: kick, snare and soft cymbal texture.
+          if (pos % 8 === 0 || pos % 8 === 5) kick(nextTime, pos % 8 === 0 ? 0.46 : 0.29);
+          if (pos % 8 === 2 || pos % 8 === 6) snare(nextTime);
+          if (pos % 2 === 0) noiseHit(nextTime, 0.055, pos % 4 === 0 ? 0.075 : 0.045, 6500, 0.045);
+
+          nextTime += eighth;
+          step += 1;
+        }
+      };
+      musicTimer = window.setInterval(schedule, 25);
+      schedule();
+    } catch (error) {
+      soundEnabled = false;
+      console.debug("Music is unavailable", error);
+      showToast("Не удалось включить музыку в этом браузере");
+      updateMusicButton();
+    }
+  }
+
+  function stopMusic() {
+    if (musicTimer !== null) {
+      window.clearInterval(musicTimer);
+      musicTimer = null;
+    }
+    if (musicMaster && audioContext) {
+      const master = musicMaster;
+      master.gain.cancelScheduledValues(audioContext.currentTime);
+      master.gain.setValueAtTime(Math.max(master.gain.value, 0.0001), audioContext.currentTime);
+      master.gain.linearRampToValueAtTime(0.0001, audioContext.currentTime + 0.18);
+      window.setTimeout(() => master.disconnect(), 260);
+      musicMaster = null;
+    }
+  }
+
+  function updateMusicButton() {
+    els.soundIcon.textContent = soundEnabled ? "♫" : "♪";
+    els.soundToggle.classList.toggle("music-on", soundEnabled);
+    els.soundToggle.setAttribute("aria-label", soundEnabled ? "Выключить музыку и звуки" : "Включить музыку и звуки");
+    els.soundToggle.title = soundEnabled ? "Выключить саундтрек" : "Включить саундтрек";
+    applyLanguage();
+  }
+
+  function playClickSound() {
+    if (!soundEnabled) return;
+    try {
+      const ctx = getAudioContext();
+      const oscillator = ctx.createOscillator();
+      const gain = ctx.createGain();
+      oscillator.type = "sine";
+      oscillator.frequency.setValueAtTime(660, ctx.currentTime);
+      oscillator.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.045);
+      gain.gain.setValueAtTime(1.0, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.09);
+      oscillator.connect(gain);
+      gain.connect(audioOutput || ctx.destination);
+      oscillator.start();
+      oscillator.stop(ctx.currentTime + 0.09);
+    } catch (error) {
+      console.debug("Audio is unavailable", error);
+    }
+  }
+
+  function playBuySound() {
+    if (!soundEnabled) return;
+    try {
+      const ctx = getAudioContext();
+      const now = ctx.currentTime;
+      const notes = [784, 988, 1175];
+      notes.forEach((frequency, index) => {
+        const oscillator = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const at = now + index * 0.055;
+        oscillator.type = "triangle";
+        oscillator.frequency.setValueAtTime(frequency, at);
+        gain.gain.setValueAtTime(0.0001, at);
+        gain.gain.linearRampToValueAtTime(1.0, at + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.16);
+        oscillator.connect(gain);
+        gain.connect(audioOutput || ctx.destination);
+        oscillator.start(at);
+        oscillator.stop(at + 0.18);
+      });
+    } catch (error) {
+      console.debug("Buy sound is unavailable", error);
+    }
+  }
+
+  function animateClicker() {
+    const target = els.clickTarget;
+    target.classList.remove("is-shaking");
+    void target.offsetWidth;
+    target.classList.add("is-shaking");
+    window.setTimeout(() => target.classList.remove("is-shaking"), 210);
+  }
+
+  function clickForCarrots(event) {
+    animateClicker();
+    const gain = clickPower();
+    state.carrots += gain;
+    state.totalEarned += gain;
+    state.totalClicks += 1;
+    spawnFloat(event, gain);
+    playClickSound();
+    tg?.HapticFeedback?.impactOccurred?.("light");
+    render();
+  }
+
+  function buyCharacter(index) {
+    if (!Number.isInteger(index) || index < 0 || index >= characters.length) return;
+    let bought = 0;
+    let spent = 0;
+    const limit = buyMode === "max" ? 5000 : Number(buyMode);
+    while (bought < limit && state.owned[index] < 1_000_000) {
+      const price = nextPrice(index);
+      if (state.carrots < price) break;
+      state.carrots -= price;
+      spent += price;
+      state.owned[index] += 1;
+      bought += 1;
+    }
+    if (!bought) {
+      showToast("Пока не хватает морковок 🥕");
+      return;
+    }
+    const girl = characters[index];
+    playBuySound();
+    const bonus = index === 0 ? `Сила клика теперь +${formatNumber(clickPower(), 0)}!` : `Доход: +${formatNumber(girl.cps * bought)} / сек`;
+    showToast(`${girl.name} присоединилась ×${bought}. ${bonus}`);
+    tg?.HapticFeedback?.notificationOccurred?.("success");
+    render();
+    saveState();
+  }
+
+  function gameTick() {
+    const now = Date.now();
+    const elapsed = Math.min(5, Math.max(0, (now - lastTick) / 1000));
+    lastTick = now;
+    const gain = incomePerSecond() * elapsed;
+    if (gain > 0) {
+      state.carrots += gain;
+      state.totalEarned += gain;
+    }
+    if (gain > 0) render();
+    if (now - lastSave >= SAVE_INTERVAL) {
+      saveState();
+      lastSave = now;
+    }
+  }
+
+  function setBuyMode(mode) {
+    if (!["1", "10", "max"].includes(mode)) return;
+    buyMode = mode;
+    document.querySelectorAll(".mode-button").forEach((button) => {
+      button.classList.toggle("active", button.dataset.mode === mode);
+    });
+    updateShop();
+  }
+
+  function resetGame() {
+    const confirmed = window.confirm("Точно начать заново? Весь прогресс этой конюшни будет удалён.");
+    if (!confirmed) return;
+    state = freshState();
+    saveState();
+    render();
+    showToast("Новая тренировка началась! ✨");
+  }
+
+  function initTelegram() {
+    if (!tg) return;
+    try {
+      tg.ready();
+      tg.expand();
+      tg.setHeaderColor?.("#0b0713");
+      tg.setBackgroundColor?.("#0b0713");
+      const firstName = tg.initDataUnsafe?.user?.first_name;
+      if (firstName) els.welcome.textContent = `${firstName}, нажимай, зарабатывай морковки и открывай новых звёзд!`;
+    } catch (error) {
+      console.debug("Telegram WebApp bridge unavailable", error);
+    }
+  }
+
+  function bindEvents() {
+    els.clickTarget.addEventListener("click", clickForCarrots);
+    els.grid.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-buy]");
+      if (button) buyCharacter(Number(button.dataset.buy));
+    });
+    document.querySelectorAll(".mode-button").forEach((button) => {
+      button.addEventListener("click", () => setBuyMode(button.dataset.mode));
+    });
+    $("#reset-game").addEventListener("click", resetGame);
+    els.languageToggle.addEventListener("click", () => setLanguage(language === "ru" ? "en" : "ru"));
+    els.soundToggle.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      if (soundEnabled) startMusic();
+      else stopMusic();
+      updateMusicButton();
+      showToast(soundEnabled ? "Музыка и звуки включены!" : "Музыка и звуки выключены");
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") saveState();
+      else lastTick = Date.now();
+    });
+    window.addEventListener("pagehide", saveState);
+    window.addEventListener("beforeunload", saveState);
+  }
+
+  function start() {
+    initTelegram();
+    loadState();
+    buildShop();
+    bindEvents();
+    updateMusicButton();
+    applyLanguage();
+    startMusic(); // Музыка включена по умолчанию; браузер запустит звук после первого касания, если автозапуск заблокирован.
+    render();
+    saveState();
+    lastSave = Date.now();
+    window.setInterval(gameTick, 250);
+  }
+
+  start();
+})();
+
+  </script>
+</body>
+</html>
