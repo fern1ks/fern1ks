@@ -502,7 +502,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
       if (musicTimer !== null) return;
       musicMaster = ctx.createGain();
       musicMaster.gain.setValueAtTime(0.0001, ctx.currentTime);
-      musicMaster.gain.linearRampToValueAtTime(0.48, ctx.currentTime + 0.45);
+      musicMaster.gain.linearRampToValueAtTime(0.82, ctx.currentTime + 0.45);
       musicMaster.connect(ctx.destination);
 
       const melody = [76, 79, 83, 86, 83, 79, 76, 79, 74, 78, 81, 86, 81, 78, 76, null];
@@ -517,14 +517,14 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
           const position = step % 16;
           const root = roots[Math.floor(position / 4)];
           const note = melody[position];
-          if (note !== null) playTone(midiFrequency(note), nextTime, 0.19, "triangle", 0.085, musicMaster);
+          if (note !== null) playTone(midiFrequency(note), nextTime, 0.19, "triangle", 0.14, musicMaster);
           if (position % 4 === 0) {
             [0, 4, 7].forEach((interval) => {
-              playTone(midiFrequency(root + 12 + interval), nextTime, stepDuration * 3.5, "sine", 0.025, musicMaster);
+              playTone(midiFrequency(root + 12 + interval), nextTime, stepDuration * 3.5, "sine", 0.045, musicMaster);
             });
           }
           if (position % 8 === 0) {
-            playTone(midiFrequency(root - 12), nextTime, 0.34, "triangle", 0.06, musicMaster);
+            playTone(midiFrequency(root - 12), nextTime, 0.34, "triangle", 0.095, musicMaster);
           }
           nextTime += stepDuration;
           step += 1;
@@ -571,7 +571,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
       oscillator.type = "sine";
       oscillator.frequency.setValueAtTime(660, ctx.currentTime);
       oscillator.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.045);
-      gain.gain.setValueAtTime(0.055, ctx.currentTime);
+      gain.gain.setValueAtTime(0.28, ctx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.09);
       oscillator.connect(gain);
       gain.connect(ctx.destination);
@@ -595,7 +595,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
         oscillator.type = "triangle";
         oscillator.frequency.setValueAtTime(frequency, at);
         gain.gain.setValueAtTime(0.0001, at);
-        gain.gain.linearRampToValueAtTime(0.075, at + 0.012);
+        gain.gain.linearRampToValueAtTime(0.28, at + 0.012);
         gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.16);
         oscillator.connect(gain);
         gain.connect(ctx.destination);
