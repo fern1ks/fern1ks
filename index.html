@@ -303,7 +303,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
 
   let state = freshState();
   let buyMode = "1";
-  let soundEnabled = false;
+  let soundEnabled = true;
   let lastTick = Date.now();
   let lastSave = 0;
   let toastTimer = null;
@@ -482,7 +482,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
       compressor.attack.setValueAtTime(0.003, audioContext.currentTime);
       compressor.release.setValueAtTime(0.18, audioContext.currentTime);
       audioOutput = audioContext.createGain();
-      audioOutput.gain.setValueAtTime(1.7, audioContext.currentTime);
+      audioOutput.gain.setValueAtTime(2.2, audioContext.currentTime);
       compressor.connect(audioOutput);
       audioOutput.connect(audioContext.destination);
     }
@@ -532,14 +532,14 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
           const position = step % 16;
           const root = roots[Math.floor(position / 4)];
           const note = melody[position];
-          if (note !== null) playTone(midiFrequency(note), nextTime, 0.19, "triangle", 0.62, musicMaster);
+          if (note !== null) playTone(midiFrequency(note), nextTime, 0.19, "triangle", 0.88, musicMaster);
           if (position % 4 === 0) {
             [0, 4, 7].forEach((interval) => {
-              playTone(midiFrequency(root + 12 + interval), nextTime, stepDuration * 3.5, "sine", 0.22, musicMaster);
+              playTone(midiFrequency(root + 12 + interval), nextTime, stepDuration * 3.5, "sine", 0.38, musicMaster);
             });
           }
           if (position % 8 === 0) {
-            playTone(midiFrequency(root - 12), nextTime, 0.34, "triangle", 0.32, musicMaster);
+            playTone(midiFrequency(root - 12), nextTime, 0.34, "triangle", 0.52, musicMaster);
           }
           nextTime += stepDuration;
           step += 1;
@@ -586,7 +586,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
       oscillator.type = "sine";
       oscillator.frequency.setValueAtTime(660, ctx.currentTime);
       oscillator.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.045);
-      gain.gain.setValueAtTime(0.85, ctx.currentTime);
+      gain.gain.setValueAtTime(1.0, ctx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.09);
       oscillator.connect(gain);
       gain.connect(audioOutput || ctx.destination);
@@ -610,10 +610,10 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
         oscillator.type = "triangle";
         oscillator.frequency.setValueAtTime(frequency, at);
         gain.gain.setValueAtTime(0.0001, at);
-        gain.gain.linearRampToValueAtTime(0.85, at + 0.012);
+        gain.gain.linearRampToValueAtTime(1.0, at + 0.012);
         gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.16);
         oscillator.connect(gain);
-        gain.connect(ctx.destination);
+        gain.connect(audioOutput || ctx.destination);
         oscillator.start(at);
         oscillator.stop(at + 0.18);
       });
@@ -746,6 +746,8 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
     loadState();
     buildShop();
     bindEvents();
+    updateMusicButton();
+    startMusic(); // Музыка включена по умолчанию; браузер запустит звук после первого касания, если автозапуск заблокирован.
     render();
     saveState();
     lastSave = Date.now();
