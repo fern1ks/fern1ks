@@ -307,7 +307,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
   let language = localStorage.getItem("uma-clicker-language") === "en" ? "en" : "ru";
   const translations = {
     "ТВОЯ МАЛЕНЬКАЯ КОНЮШНЯ":"YOUR LITTLE STABLE","СОХРАНЕНО":"SAVED","ОШИБКА SAVE":"SAVE ERROR",
-    "СТАРТ ТРЕНИРОВКИ":"TRAINING START","СОБЕРИ СВОЮ":"BUILD YOUR", "01 / ТРЕНИРОВКА":"01 / TRAINING", "02 / НАБОР В КОМАНДУ":"02 / JOIN THE TEAM", "Включить саундтрек":"Enable soundtrack", "Выключить музыку и звуки":"Turn off music and sounds", "Включить музыку и звуки":"Turn on music and sounds", "Выключить саундтрек":"Turn off soundtrack","КОМАНДУ":"TEAM",
+    "СТАРТ ТРЕНИРОВКИ":"TRAINING START","СЕЗОН 01":"SEASON 01","СОБЕРИ СВОЮ":"BUILD YOUR", "01 / ТРЕНИРОВКА":"01 / TRAINING", "02 / НАБОР В КОМАНДУ":"02 / JOIN THE TEAM", "Включить саундтрек":"Enable soundtrack", "Выключить музыку и звуки":"Turn off music and sounds", "Включить музыку и звуки":"Turn on music and sounds", "Выключить саундтрек":"Turn off soundtrack","КОМАНДУ":"TEAM",
     "Нажимай, зарабатывай морковки и открывай новых звёзд!":"Tap, earn carrots and unlock new stars!",
     "ЛИГА":"LEAGUE","НОВИЧОК":"ROOKIE","ТВОИ МОРКОВКИ":"YOUR CARROTS","Основная валюта":"Main currency",
     "ЗА КЛИК":"PER CLICK","Сила тренировки":"Click power","В СЕКУНДУ":"PER SECOND","Пассивный доход":"Passive income",
@@ -455,15 +455,15 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
       if (n >= threshold) {
         const scaled = n / threshold;
         const maxFractionDigits = scaled >= 100 ? 0 : scaled >= 10 ? 1 : digits;
-        return `${scaled.toLocaleString("ru-RU", { maximumFractionDigits: maxFractionDigits })} ${suffix}`;
+        return `${scaled.toLocaleString(language === "en" ? "en-US" : "ru-RU", { maximumFractionDigits: maxFractionDigits })} ${language === "en" ? ({ "квдрлн":"Q", "трлн":"T", "млрд":"B", "млн":"M", "тыс":"K" }[suffix]) : suffix}`;
       }
     }
-    return Math.floor(n).toLocaleString("ru-RU");
+    return Math.floor(n).toLocaleString(language === "en" ? "en-US" : "ru-RU");
   }
 
   function formatRate(value) {
     if (value >= 1000) return formatNumber(value);
-    if (value > 0 && value < 1) return value.toLocaleString("ru-RU", { maximumFractionDigits: 2 });
+    if (value > 0 && value < 1) return value.toLocaleString(language === "en" ? "en-US" : "ru-RU", { maximumFractionDigits: 2 });
     return Math.floor(value).toLocaleString("ru-RU");
   }
 
@@ -503,6 +503,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
       button.disabled = !affordable || amount >= 1_000_000;
       button.textContent = amount >= 1_000_000 ? "МАКС." : affordable ? (buyMode === "max" ? "Купить MAX" : `Купить ×${buyMode}`) : "Не хватает";
     });
+    applyLanguage();
   }
 
   function render() {
@@ -782,6 +783,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
     els.soundToggle.classList.toggle("music-on", soundEnabled);
     els.soundToggle.setAttribute("aria-label", soundEnabled ? "Выключить музыку и звуки" : "Включить музыку и звуки");
     els.soundToggle.title = soundEnabled ? "Выключить саундтрек" : "Включить саундтрек";
+    applyLanguage();
   }
 
   function playClickSound() {
