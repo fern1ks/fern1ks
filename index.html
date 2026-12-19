@@ -517,89 +517,169 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
       if (musicTimer !== null) return;
       musicMaster = ctx.createGain();
       musicMaster.gain.setValueAtTime(0.0001, ctx.currentTime);
-      musicMaster.gain.linearRampToValueAtTime(1.0, ctx.currentTime + 0.6);
+      musicMaster.gain.linearRampToValueAtTime(0.92, ctx.currentTime + 1.1);
       musicMaster.connect(audioOutput || ctx.destination);
 
-      // A fuller original chiptune arrangement: lead, counter-melody, arpeggios, bass and drums.
-      const bpm = 126;
+      // Original melodic J-rock / anime-opening inspired instrumental: warm guitar-like
+      // layers, picked bass, piano-like accents and a natural-feeling drum groove.
+      const bpm = 148;
       const beat = 60 / bpm;
-      const stepDuration = beat / 2;
-      const progression = [48, 45, 53, 50]; // C, A, F, D
+      const eighth = beat / 2;
+      const roots = [57, 53, 60, 55]; // Am - F - C - G
       const lead = [
-        76, null, 79, 83, 86, 83, 79, null,
-        81, null, 78, 81, 86, 81, 78, null,
-        76, 79, 83, 88, 86, 83, 79, 76,
-        74, null, 78, 81, 86, 81, 78, null
+        81, null, 84, 88, 89, 88, 84, null,
+        81, 84, 88, 91, 89, 88, 84, null,
+        83, null, 86, 89, 91, 89, 86, 83,
+        84, 88, 91, 93, 91, 88, 84, null
       ];
-      const counter = [
-        null, 67, null, 71, null, 74, null, 71,
-        null, 69, null, 74, null, 76, null, 74,
-        null, 72, null, 76, null, 79, null, 76,
-        null, 69, null, 74, null, 78, null, 74
+      const response = [
+        null, 76, null, 79, null, 81, null, 79,
+        null, 77, null, 81, null, 84, null, 81,
+        null, 79, null, 83, null, 86, null, 83,
+        null, 79, null, 84, null, 88, null, 84
       ];
-      const arpPatterns = [
-        [0, 7, 12, 7, 4, 7, 12, 7],
-        [0, 7, 12, 7, 3, 7, 12, 7],
-        [0, 7, 12, 7, 5, 7, 12, 7],
-        [0, 7, 12, 7, 2, 7, 12, 7]
-      ];
+      const chordTones = [[0, 3, 7, 12], [0, 4, 7, 12], [0, 4, 7, 11], [0, 4, 7, 12]];
       let step = 0;
-      let nextTime = ctx.currentTime + 0.09;
+      let nextTime = ctx.currentTime + 0.1;
 
-      const percussion = (frequency, at, duration, volume, type = "square", endFrequency = frequency) => {
+      const guitarNote = (midi, at, length, volume = 0.24, bright = false) => {
+        const f = midiFrequency(midi);
+        const amp = ctx.createGain();
+        const filter = ctx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(bright ? 5200 : 3400, at);
+        filter.frequency.exponentialRampToValueAtTime(bright ? 1700 : 1150, at + length * 0.85);
+        filter.Q.setValueAtTime(0.7, at);
+        amp.gain.setValueAtTime(0.0001, at);
+        amp.gain.linearRampToValueAtTime(volume, at + 0.012);
+        amp.gain.setTargetAtTime(volume * 0.42, at + 0.018, 0.075);
+        amp.gain.exponentialRampToValueAtTime(0.0001, at + length);
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        osc1.type = "sawtooth";
+        osc2.type = "triangle";
+        osc1.frequency.setValueAtTime(f, at);
+        osc2.frequency.setValueAtTime(f * 1.003, at);
+        const blend = ctx.createGain();
+        blend.gain.setValueAtTime(0.58, at);
+        osc1.connect(blend);
+        osc2.connect(blend);
+        blend.connect(filter);
+        filter.connect(amp);
+        amp.connect(musicMaster);
+        osc1.start(at); osc2.start(at);
+        osc1.stop(at + length + 0.03); osc2.stop(at + length + 0.03);
+      };
+
+      const softKeys = (midi, at, length, volume = 0.11) => {
         const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(frequency, at);
-        if (endFrequency !== frequency) osc.frequency.exponentialRampToValueAtTime(Math.max(1, endFrequency), at + duration);
-        gain.gain.setValueAtTime(0.0001, at);
-        gain.gain.linearRampToValueAtTime(volume, at + 0.004);
-        gain.gain.exponentialRampToValueAtTime(0.0001, at + duration);
-        osc.connect(gain);
-        gain.connect(musicMaster);
-        osc.start(at);
-        osc.stop(at + duration + 0.02);
+        const overtone = ctx.createOscillator();
+        const amp = ctx.createGain();
+        const filter = ctx.createBiquadFilter();
+        osc.type = "triangle"; overtone.type = "sine";
+        osc.frequency.setValueAtTime(midiFrequency(midi), at);
+        overtone.frequency.setValueAtTime(midiFrequency(midi) * 2.01, at);
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(4200, at);
+        amp.gain.setValueAtTime(0.0001, at);
+        amp.gain.linearRampToValueAtTime(volume, at + 0.009);
+        amp.gain.exponentialRampToValueAtTime(0.0001, at + length);
+        osc.connect(filter); overtone.connect(filter);
+        filter.connect(amp); amp.connect(musicMaster);
+        osc.start(at); overtone.start(at);
+        osc.stop(at + length + 0.02); overtone.stop(at + length + 0.02);
+      };
+
+      const bassNote = (midi, at, length, volume = 0.32) => {
+        const osc = ctx.createOscillator();
+        const amp = ctx.createGain();
+        const filter = ctx.createBiquadFilter();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(midiFrequency(midi), at);
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(700, at);
+        amp.gain.setValueAtTime(0.0001, at);
+        amp.gain.linearRampToValueAtTime(volume, at + 0.012);
+        amp.gain.setTargetAtTime(volume * 0.55, at + 0.02, 0.09);
+        amp.gain.exponentialRampToValueAtTime(0.0001, at + length);
+        osc.connect(filter); filter.connect(amp); amp.connect(musicMaster);
+        osc.start(at); osc.stop(at + length + 0.02);
+      };
+
+      const noiseHit = (at, length, volume, highpass, decay = 0.035) => {
+        const buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * length), ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / data.length, 2);
+        const source = ctx.createBufferSource();
+        const filter = ctx.createBiquadFilter();
+        const amp = ctx.createGain();
+        source.buffer = buffer;
+        filter.type = "highpass"; filter.frequency.setValueAtTime(highpass, at);
+        amp.gain.setValueAtTime(volume, at);
+        amp.gain.exponentialRampToValueAtTime(0.0001, at + Math.max(0.015, decay));
+        source.connect(filter); filter.connect(amp); amp.connect(musicMaster);
+        source.start(at); source.stop(at + length);
+      };
+
+      const kick = (at, volume = 0.42) => {
+        const osc = ctx.createOscillator();
+        const amp = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(125, at);
+        osc.frequency.exponentialRampToValueAtTime(43, at + 0.13);
+        amp.gain.setValueAtTime(volume, at);
+        amp.gain.exponentialRampToValueAtTime(0.0001, at + 0.19);
+        osc.connect(amp); amp.connect(musicMaster);
+        osc.start(at); osc.stop(at + 0.2);
+      };
+
+      const snare = (at) => {
+        noiseHit(at, 0.16, 0.22, 900, 0.13);
+        const body = ctx.createOscillator();
+        const amp = ctx.createGain();
+        body.type = "triangle"; body.frequency.setValueAtTime(185, at);
+        amp.gain.setValueAtTime(0.12, at);
+        amp.gain.exponentialRampToValueAtTime(0.0001, at + 0.095);
+        body.connect(amp); amp.connect(musicMaster);
+        body.start(at); body.stop(at + 0.1);
       };
 
       const schedule = () => {
         if (ctx.state !== "running") return;
-        while (nextTime < ctx.currentTime + 0.35) {
+        while (nextTime < ctx.currentTime + 0.32) {
           const pos = step % 32;
           const bar = Math.floor(pos / 8);
-          const root = progression[bar % progression.length];
-          const melodyNote = lead[pos];
-          const counterNote = counter[pos];
+          const root = roots[bar % 4];
+          const note = lead[pos];
+          const answer = response[pos];
 
-          if (melodyNote !== null) {
-            playTone(midiFrequency(melodyNote), nextTime, stepDuration * 0.88, "square", 0.46, musicMaster);
-            // A quiet octave sparkle makes the hook sound fuller without muddying it.
-            if (pos % 4 === 0) playTone(midiFrequency(melodyNote + 12), nextTime, stepDuration * 0.48, "triangle", 0.13, musicMaster);
+          if (note !== null) {
+            guitarNote(note, nextTime, eighth * 1.55, 0.31, true);
+            if (pos % 4 === 0) softKeys(note + 12, nextTime + 0.008, eighth * 1.8, 0.075);
           }
-          if (counterNote !== null) {
-            playTone(midiFrequency(counterNote), nextTime, stepDuration * 0.7, "triangle", 0.22, musicMaster);
+          if (answer !== null) softKeys(answer, nextTime, eighth * 1.15, 0.095);
+
+          // Gentle offbeat chord strokes add the wide, live-band feel.
+          if (pos % 4 === 0 || pos % 4 === 2) {
+            const chord = chordTones[bar % 4];
+            chord.slice(0, 3).forEach((interval, index) => {
+              guitarNote(root + 12 + interval, nextTime + index * 0.006, eighth * 1.25, 0.075, false);
+            });
           }
-
-          const arp = arpPatterns[bar % arpPatterns.length][pos % 8];
-          playTone(midiFrequency(root + 12 + arp), nextTime, stepDuration * 0.62, "triangle", 0.22, musicMaster);
-
           if (pos % 2 === 0) {
-            const bassNote = root - 12 + ((pos % 8 === 4) ? 7 : 0);
-            percussion(midiFrequency(bassNote), nextTime, beat * 0.42, 0.36, "triangle", midiFrequency(bassNote - 12));
+            bassNote(root - 12 + (pos % 8 === 4 ? 7 : 0), nextTime, beat * 0.82, 0.34);
           }
-          if (pos % 8 === 0 || pos % 8 === 4) {
-            percussion(150, nextTime, 0.12, 0.34, "sine", 48);
-          }
-          if (pos % 8 === 2 || pos % 8 === 6) {
-            percussion(190, nextTime, 0.075, 0.13, "square", 95);
-          }
-          // Bright closed hi-hat on every eighth-note subdivision.
-          percussion(7200, nextTime, 0.025, pos % 4 === 0 ? 0.12 : 0.075, "square", 3600);
 
-          nextTime += stepDuration;
+          // Pop-rock drum groove: kick, snare and soft cymbal texture.
+          if (pos % 8 === 0 || pos % 8 === 5) kick(nextTime, pos % 8 === 0 ? 0.46 : 0.29);
+          if (pos % 8 === 2 || pos % 8 === 6) snare(nextTime);
+          if (pos % 2 === 0) noiseHit(nextTime, 0.055, pos % 4 === 0 ? 0.075 : 0.045, 6500, 0.045);
+
+          nextTime += eighth;
           step += 1;
         }
       };
-      musicTimer = window.setInterval(schedule, 35);
+      musicTimer = window.setInterval(schedule, 25);
       schedule();
     } catch (error) {
       soundEnabled = false;
