@@ -126,7 +126,102 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
 
   </style>
   <script src="https://telegram.org/js/telegram-web-app.js?65"></script>
-  <script>
+  </head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Uma Clicker — наверх">
+        <span class="brand-mark">UMA<span>✦</span></span>
+        <span class="brand-copy"><strong>UMA CLICKER</strong><small>ТВОЯ МАЛЕНЬКАЯ КОНЮШНЯ</small></span>
+      </a>
+      <div class="top-actions">
+        <div class="save-indicator"><i></i><span id="save-status">СОХРАНЕНО</span></div>
+        <button class="icon-button" id="sound-toggle" type="button" aria-label="Звук выключен" title="Звук">
+          <span id="sound-icon">♪</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="welcome-row">
+        <div>
+          <p class="eyebrow">СТАРТ ТРЕНИРОВКИ <span>•</span> СЕЗОН 01</p>
+          <h1>СОБЕРИ СВОЮ <em>КОМАНДУ</em></h1>
+          <p class="welcome-sub" id="welcome-sub">Нажимай, зарабатывай морковки и открывай новых звёзд!</p>
+        </div>
+        <div class="season-badge"><span>🏆</span><small>ЛИГА</small><b>НОВИЧОК</b></div>
+      </section>
+
+      <section class="stats-strip" aria-label="Статистика">
+        <article class="stat-box balance-box">
+          <span class="stat-label">ТВОИ МОРКОВКИ</span>
+          <div class="stat-value"><span class="carrot-mini">🥕</span><strong id="balance">0</strong></div>
+          <span class="stat-hint">Основная валюта</span>
+        </article>
+        <article class="stat-box">
+          <span class="stat-label">ЗА КЛИК</span>
+          <div class="stat-value"><strong id="click-power">+1</strong></div>
+          <span class="stat-hint">Сила тренировки</span>
+        </article>
+        <article class="stat-box">
+          <span class="stat-label">В СЕКУНДУ</span>
+          <div class="stat-value"><strong id="income">0</strong></div>
+          <span class="stat-hint">Пассивный доход</span>
+        </article>
+      </section>
+
+      <div class="game-layout">
+        <section class="training-panel panel" aria-label="Тренировка">
+          <div class="panel-heading">
+            <div><p class="eyebrow">01 / ТРЕНИРОВКА</p><h2>ПОРАБОТАЕМ?</h2></div>
+            <span class="live-pill"><i></i> LIVE</span>
+          </div>
+          <div class="clicker-stage">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="spark spark-a">✦</div><div class="spark spark-b">✧</div><div class="spark spark-c">✦</div>
+            <button class="click-target" id="click-target" type="button" aria-label="Нажми, чтобы получить морковки">
+              <span class="click-glow"></span>
+              <span class="click-carrot">🥕</span>
+              <span class="click-ring">CLICK!</span>
+            </button>
+            <div class="click-caption"><strong>ЖМИ НА МОРКОВКУ</strong><span>Каждое нажатие приносит морковки</span></div>
+          </div>
+          <div class="training-footer">
+            <div class="mini-stat"><span>Всего кликов</span><strong id="total-clicks">0</strong></div>
+            <div class="mini-stat"><span>Девочек нанято</span><strong id="total-owned">0</strong></div>
+            <div class="mini-stat"><span>Заработано всего</span><strong id="total-earned">0</strong></div>
+          </div>
+          <div class="tip-box"><span>💡</span><p><b>Подсказка:</b> первая девочка усиливает каждый твой клик. Остальные приносят морковки автоматически, даже когда ты не нажимаешь!</p></div>
+        </section>
+
+        <section class="stable-panel panel" id="stable" aria-label="Магазин девочек">
+          <div class="panel-heading stable-heading">
+            <div><p class="eyebrow">02 / НАБОР В КОМАНДУ</p><h2>КОНЮШНЯ <span class="count-chip">20</span></h2></div>
+            <div class="buy-mode" role="group" aria-label="Количество покупки">
+              <button type="button" class="mode-button active" data-mode="1">×1</button>
+              <button type="button" class="mode-button" data-mode="10">×10</button>
+              <button type="button" class="mode-button" data-mode="max">MAX</button>
+            </div>
+          </div>
+          <p class="stable-description">Нанимай девочек, улучшай доход и открывай следующие ранги.</p>
+          <div class="stable-progress"><div class="progress-track"><span id="roster-progress"></span></div><span id="roster-label">0 / 20 открыто</span></div>
+          <div class="character-grid" id="character-grid"></div>
+        </section>
+      </div>
+
+      <section class="bottom-note panel">
+        <div class="note-icon">🌙</div>
+        <div><strong>ТВОЯ КОНЮШНЯ НЕ СПИТ</strong><p>Пассивный доход продолжает копиться, пока игра закрыта. При возвращении начислим накопленные морковки (максимум за 6 часов).</p></div>
+        <button class="reset-button" id="reset-game" type="button">Сбросить игру</button>
+      </section>
+    </main>
+
+    <footer class="footer"><span>UMA CLICKER</span><span>MADE FOR YOUR MINI APP <b>✦</b></span></footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
 (() => {
   "use strict";
 
@@ -186,7 +281,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
   };
 
   const freshState = () => ({
-    carrots: 0,
+    carrots: 100,
     owned: Array(characters.length).fill(0),
     totalClicks: 0,
     totalEarned: 0,
@@ -209,13 +304,15 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
   function loadState() {
     try {
       const raw = localStorage.getItem(storageKey);
-      if (!raw) return;
+      if (!raw) return; // Новый игрок начинает со 100 морковок.
       const saved = JSON.parse(raw);
       if (!saved || typeof saved !== "object") return;
       state.carrots = safeNumber(saved.carrots);
       state.totalClicks = Math.floor(safeNumber(saved.totalClicks));
       state.totalEarned = safeNumber(saved.totalEarned);
       state.owned = characters.map((_, i) => Math.min(1_000_000, Math.floor(safeNumber(saved.owned?.[i]))));
+      // Совместимость с ранней версией, где новый профиль ошибочно начинался с нуля.
+      if (state.carrots === 0 && state.totalClicks === 0 && state.totalEarned === 0 && state.owned.every((n) => n === 0)) state.carrots = 100;
       const elapsed = Math.max(0, (Date.now() - safeNumber(saved.savedAt, Date.now())) / 1000);
       const offlineSeconds = Math.min(OFFLINE_CAP_SECONDS, elapsed);
       const offlineGain = incomePerSecond() * offlineSeconds;
@@ -500,100 +597,5 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
 })();
 
   </script>
-</head>
-<body>
-  <div class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="#top" aria-label="Uma Clicker — наверх">
-        <span class="brand-mark">UMA<span>✦</span></span>
-        <span class="brand-copy"><strong>UMA CLICKER</strong><small>ТВОЯ МАЛЕНЬКАЯ КОНЮШНЯ</small></span>
-      </a>
-      <div class="top-actions">
-        <div class="save-indicator"><i></i><span id="save-status">СОХРАНЕНО</span></div>
-        <button class="icon-button" id="sound-toggle" type="button" aria-label="Звук выключен" title="Звук">
-          <span id="sound-icon">♪</span>
-        </button>
-      </div>
-    </header>
-
-    <main id="top">
-      <section class="welcome-row">
-        <div>
-          <p class="eyebrow">СТАРТ ТРЕНИРОВКИ <span>•</span> СЕЗОН 01</p>
-          <h1>СОБЕРИ СВОЮ <em>КОМАНДУ</em></h1>
-          <p class="welcome-sub" id="welcome-sub">Нажимай, зарабатывай морковки и открывай новых звёзд!</p>
-        </div>
-        <div class="season-badge"><span>🏆</span><small>ЛИГА</small><b>НОВИЧОК</b></div>
-      </section>
-
-      <section class="stats-strip" aria-label="Статистика">
-        <article class="stat-box balance-box">
-          <span class="stat-label">ТВОИ МОРКОВКИ</span>
-          <div class="stat-value"><span class="carrot-mini">🥕</span><strong id="balance">0</strong></div>
-          <span class="stat-hint">Основная валюта</span>
-        </article>
-        <article class="stat-box">
-          <span class="stat-label">ЗА КЛИК</span>
-          <div class="stat-value"><strong id="click-power">+1</strong></div>
-          <span class="stat-hint">Сила тренировки</span>
-        </article>
-        <article class="stat-box">
-          <span class="stat-label">В СЕКУНДУ</span>
-          <div class="stat-value"><strong id="income">0</strong></div>
-          <span class="stat-hint">Пассивный доход</span>
-        </article>
-      </section>
-
-      <div class="game-layout">
-        <section class="training-panel panel" aria-label="Тренировка">
-          <div class="panel-heading">
-            <div><p class="eyebrow">01 / ТРЕНИРОВКА</p><h2>ПОРАБОТАЕМ?</h2></div>
-            <span class="live-pill"><i></i> LIVE</span>
-          </div>
-          <div class="clicker-stage">
-            <div class="orbit orbit-one"></div>
-            <div class="orbit orbit-two"></div>
-            <div class="spark spark-a">✦</div><div class="spark spark-b">✧</div><div class="spark spark-c">✦</div>
-            <button class="click-target" id="click-target" type="button" aria-label="Нажми, чтобы получить морковки">
-              <span class="click-glow"></span>
-              <span class="click-carrot">🥕</span>
-              <span class="click-ring">CLICK!</span>
-            </button>
-            <div class="click-caption"><strong>ЖМИ НА МОРКОВКУ</strong><span>Каждое нажатие приносит морковки</span></div>
-          </div>
-          <div class="training-footer">
-            <div class="mini-stat"><span>Всего кликов</span><strong id="total-clicks">0</strong></div>
-            <div class="mini-stat"><span>Девочек нанято</span><strong id="total-owned">0</strong></div>
-            <div class="mini-stat"><span>Заработано всего</span><strong id="total-earned">0</strong></div>
-          </div>
-          <div class="tip-box"><span>💡</span><p><b>Подсказка:</b> первая девочка усиливает каждый твой клик. Остальные приносят морковки автоматически, даже когда ты не нажимаешь!</p></div>
-        </section>
-
-        <section class="stable-panel panel" id="stable" aria-label="Магазин девочек">
-          <div class="panel-heading stable-heading">
-            <div><p class="eyebrow">02 / НАБОР В КОМАНДУ</p><h2>КОНЮШНЯ <span class="count-chip">20</span></h2></div>
-            <div class="buy-mode" role="group" aria-label="Количество покупки">
-              <button type="button" class="mode-button active" data-mode="1">×1</button>
-              <button type="button" class="mode-button" data-mode="10">×10</button>
-              <button type="button" class="mode-button" data-mode="max">MAX</button>
-            </div>
-          </div>
-          <p class="stable-description">Нанимай девочек, улучшай доход и открывай следующие ранги.</p>
-          <div class="stable-progress"><div class="progress-track"><span id="roster-progress"></span></div><span id="roster-label">0 / 20 открыто</span></div>
-          <div class="character-grid" id="character-grid"></div>
-        </section>
-      </div>
-
-      <section class="bottom-note panel">
-        <div class="note-icon">🌙</div>
-        <div><strong>ТВОЯ КОНЮШНЯ НЕ СПИТ</strong><p>Пассивный доход продолжает копиться, пока игра закрыта. При возвращении начислим накопленные морковки (максимум за 6 часов).</p></div>
-        <button class="reset-button" id="reset-game" type="button">Сбросить игру</button>
-      </section>
-    </main>
-
-    <footer class="footer"><span>UMA CLICKER</span><span>MADE FOR YOUR MINI APP <b>✦</b></span></footer>
-  </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
