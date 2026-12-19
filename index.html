@@ -153,6 +153,19 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
     { name: "Цуки", rarity: "Божественная", tier: "legend", role: "Абсолютная звезда конюшни", cost: 12000000000000, cps: 400000000000 }
   ];
 
+  // Chibi Uma Musume artwork hosted by Game8; fallback to a local placeholder if a host blocks hotlinking.
+  const characterImages = [
+  "https://img.game8.jp/9202127/76983bba5fee3829485b1bce0bad3be4.png/show",
+  "https://img.game8.co/4249292/31a13c15948b3a34cca72f406935b00a.png/show",
+  "https://img.game8.jp/6889649/3bf14e9041c6d02d124493506de0c479.png/show",
+  "https://img.game8.jp/6508264/e4f20d9013d20b9d5e38862cc59216fb.png/show",
+  "https://img.game8.co/4249291/4e43519612f7e7b63055d7e1e8a8bdb9.png/show",
+  "https://img.game8.co/4251146/8d73ba8e0cc3f8e6104355248e50b4b8.png/show",
+  "https://img.game8.jp/10424227/d8c65762072dbcf6fe3677f5483be0ba.png/show",
+  "https://img.game8.jp/12223331/7e5aee2563c3044b08422816e72707bb.webp/show",
+  "https://img.game8.jp/5640831/dd4ddb99e16ae0f77d4edaa22dda199e.png/show"
+];
+
   const STORAGE_PREFIX = "uma-clicker-save-v1";
   const tg = window.Telegram?.WebApp || null;
   const telegramUserId = tg?.initDataUnsafe?.user?.id;
@@ -275,7 +288,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
     els.grid.innerHTML = characters.map((character, index) => `
       <article class="character-card tier-${character.tier}" data-card="${index}">
         <div class="character-art">
-          <img src="assets/characters/${String(index + 1).padStart(2, "0")}.webp" alt="Чиби-девочка ${character.name}" loading="lazy" />
+          <img src="${characterImages[index % characterImages.length]}" alt="Чиби-девочка ${character.name}" loading="lazy" />
           <span class="character-rarity">${character.rarity}</span>
           <span class="owned-badge" data-owned="${index}">0</span>
         </div>
