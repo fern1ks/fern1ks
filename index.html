@@ -307,7 +307,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
   let language = localStorage.getItem("uma-clicker-language") === "en" ? "en" : "ru";
   const translations = {
     "ТВОЯ МАЛЕНЬКАЯ КОНЮШНЯ":"YOUR LITTLE STABLE","СОХРАНЕНО":"SAVED","ОШИБКА SAVE":"SAVE ERROR",
-    "СТАРТ ТРЕНИРОВКИ":"TRAINING START","СОБЕРИ СВОЮ ":"BUILD YOUR ","КОМАНДУ":"TEAM",
+    "СТАРТ ТРЕНИРОВКИ":"TRAINING START","СОБЕРИ СВОЮ":"BUILD YOUR", "01 / ТРЕНИРОВКА":"01 / TRAINING", "02 / НАБОР В КОМАНДУ":"02 / JOIN THE TEAM", "Включить саундтрек":"Enable soundtrack", "Выключить музыку и звуки":"Turn off music and sounds", "Включить музыку и звуки":"Turn on music and sounds", "Выключить саундтрек":"Turn off soundtrack","КОМАНДУ":"TEAM",
     "Нажимай, зарабатывай морковки и открывай новых звёзд!":"Tap, earn carrots and unlock new stars!",
     "ЛИГА":"LEAGUE","НОВИЧОК":"ROOKIE","ТВОИ МОРКОВКИ":"YOUR CARROTS","Основная валюта":"Main currency",
     "ЗА КЛИК":"PER CLICK","Сила тренировки":"Click power","В СЕКУНДУ":"PER SECOND","Пассивный доход":"Passive income",
@@ -341,15 +341,17 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
   }
   function applyLanguage() {
     document.documentElement.lang = language;
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let textNode;
+    while ((textNode = walker.nextNode())) {
+      const parent = textNode.parentElement;
+      if (!parent || ["SCRIPT","STYLE"].includes(parent.tagName)) continue;
+      if (!textOriginals.has(textNode)) textOriginals.set(textNode, textNode.nodeValue);
+      const original = textOriginals.get(textNode);
+      const trimmed = original.trim();
+      textNode.nodeValue = trimmed ? original.replace(trimmed, translateText(trimmed)) : original;
+    }
     document.querySelectorAll("body *").forEach((el) => {
-      if (el.children.length === 0 && el.tagName !== "SCRIPT" && el.tagName !== "STYLE") {
-        const node = el.firstChild;
-        if (node && node.nodeType === Node.TEXT_NODE) {
-          if (!textOriginals.has(node)) textOriginals.set(node, node.nodeValue);
-          const original = textOriginals.get(node);
-          node.nodeValue = original.replace(/^\s+|\s+$/g, (space) => space) && original.trim() ? original.replace(original.trim(), translateText(original.trim())) : original;
-        }
-      }
       ["aria-label","title","alt"].forEach((attr) => {
         if (el.hasAttribute(attr)) {
           let saved = attrOriginals.get(el);
@@ -414,9 +416,11 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
       localStorage.setItem(storageKey, JSON.stringify(state));
       els.saveStatus.textContent = "СОХРАНЕНО";
       els.saveStatus.style.color = "#998ba8";
+      applyLanguage();
     } catch (error) {
       els.saveStatus.textContent = "ОШИБКА SAVE";
       els.saveStatus.style.color = "#f0a0b2";
+      applyLanguage();
       console.warn("Не удалось сохранить игру:", error);
     }
   }
@@ -880,7 +884,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
       state.carrots += gain;
       state.totalEarned += gain;
     }
-    render();
+    if (gain > 0) render();
     if (now - lastSave >= SAVE_INTERVAL) {
       saveState();
       lastSave = now;
