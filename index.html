@@ -502,7 +502,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
       if (musicTimer !== null) return;
       musicMaster = ctx.createGain();
       musicMaster.gain.setValueAtTime(0.0001, ctx.currentTime);
-      musicMaster.gain.linearRampToValueAtTime(0.115, ctx.currentTime + 0.45);
+      musicMaster.gain.linearRampToValueAtTime(0.48, ctx.currentTime + 0.45);
       musicMaster.connect(ctx.destination);
 
       const melody = [76, 79, 83, 86, 83, 79, 76, 79, 74, 78, 81, 86, 81, 78, 76, null];
@@ -517,14 +517,14 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
           const position = step % 16;
           const root = roots[Math.floor(position / 4)];
           const note = melody[position];
-          if (note !== null) playTone(midiFrequency(note), nextTime, 0.19, "triangle", 0.047, musicMaster);
+          if (note !== null) playTone(midiFrequency(note), nextTime, 0.19, "triangle", 0.085, musicMaster);
           if (position % 4 === 0) {
             [0, 4, 7].forEach((interval) => {
-              playTone(midiFrequency(root + 12 + interval), nextTime, stepDuration * 3.5, "sine", 0.012, musicMaster);
+              playTone(midiFrequency(root + 12 + interval), nextTime, stepDuration * 3.5, "sine", 0.025, musicMaster);
             });
           }
           if (position % 8 === 0) {
-            playTone(midiFrequency(root - 12), nextTime, 0.34, "triangle", 0.035, musicMaster);
+            playTone(midiFrequency(root - 12), nextTime, 0.34, "triangle", 0.06, musicMaster);
           }
           nextTime += stepDuration;
           step += 1;
@@ -558,7 +558,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
   function updateMusicButton() {
     els.soundIcon.textContent = soundEnabled ? "♫" : "♪";
     els.soundToggle.classList.toggle("music-on", soundEnabled);
-    els.soundToggle.setAttribute("aria-label", soundEnabled ? "Выключить саундтрек" : "Включить саундтрек");
+    els.soundToggle.setAttribute("aria-label", soundEnabled ? "Выключить музыку и звуки" : "Включить музыку и звуки");
     els.soundToggle.title = soundEnabled ? "Выключить саундтрек" : "Включить саундтрек";
   }
 
@@ -579,6 +579,31 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
       oscillator.stop(ctx.currentTime + 0.09);
     } catch (error) {
       console.debug("Audio is unavailable", error);
+    }
+  }
+
+  function playBuySound() {
+    if (!soundEnabled) return;
+    try {
+      const ctx = getAudioContext();
+      const now = ctx.currentTime;
+      const notes = [784, 988, 1175];
+      notes.forEach((frequency, index) => {
+        const oscillator = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const at = now + index * 0.055;
+        oscillator.type = "triangle";
+        oscillator.frequency.setValueAtTime(frequency, at);
+        gain.gain.setValueAtTime(0.0001, at);
+        gain.gain.linearRampToValueAtTime(0.075, at + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.16);
+        oscillator.connect(gain);
+        gain.connect(ctx.destination);
+        oscillator.start(at);
+        oscillator.stop(at + 0.18);
+      });
+    } catch (error) {
+      console.debug("Buy sound is unavailable", error);
     }
   }
 
@@ -620,6 +645,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
       return;
     }
     const girl = characters[index];
+    playBuySound();
     const bonus = index === 0 ? `Сила клика теперь +${formatNumber(clickPower(), 0)}!` : `Доход: +${formatNumber(girl.cps * bought)} / сек`;
     showToast(`${girl.name} присоединилась ×${bought}. ${bonus}`);
     tg?.HapticFeedback?.notificationOccurred?.("success");
@@ -690,7 +716,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
       if (soundEnabled) startMusic();
       else stopMusic();
       updateMusicButton();
-      showToast(soundEnabled ? "Саундтрек включён — приятной гонки!" : "Саундтрек выключен");
+      showToast(soundEnabled ? "Музыка и звуки включены!" : "Музыка и звуки выключены");
     });
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "hidden") saveState();
