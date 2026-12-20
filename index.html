@@ -125,6 +125,8 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
 @media (max-width:380px) { .brand-copy strong { font-size:12px; }.brand-copy small { font-size:7px; }.save-indicator { font-size:7px; }.season-badge { min-width:61px; padding:8px; }.buy-mode { gap:1px; }.mode-button { padding:6px 7px; }.character-art { height:108px; }.character-name { font-size:10px; } }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.01ms !important; } }
 
+  .tab-bar{display:flex;gap:7px;margin:0 0 13px;padding:5px;border:1px solid var(--line);border-radius:14px;background:rgba(20,13,32,.88)}.tab-button{flex:1;border:1px solid transparent;border-radius:10px;padding:10px 6px;background:transparent;color:#aa98bd;font-size:10px;font-weight:800;cursor:pointer}.tab-button.active{color:#fff;border-color:rgba(190,139,255,.32);background:linear-gradient(135deg,rgba(143,88,208,.42),rgba(83,51,127,.38))}.extra-panel{padding:0 0 14px;margin-bottom:13px;overflow:hidden}.extra-list{display:grid;gap:8px;padding:0 14px}.upgrade-card,.leader-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid rgba(171,125,218,.18);border-radius:12px;background:linear-gradient(145deg,rgba(41,28,59,.8),rgba(24,16,38,.95))}.upgrade-card.locked{opacity:.58}.upgrade-card b{display:block;color:#f3eaff;font-size:11px}.upgrade-card small{display:block;margin-top:4px;color:#a99ab9;font-size:9px}.leader-row b{color:#d5b8ff;min-width:28px}.leader-row span{flex:1;font-size:11px}.leader-row strong{color:#f3d9a6;font-size:10px;white-space:nowrap}[hidden]{display:none!important}body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.22;background-image:radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent 100%),radial-gradient(1px 1px at 74% 8%,#d7b4ff 50%,transparent 100%),radial-gradient(1.5px 1.5px at 88% 62%,#fff 50%,transparent 100%);background-size:230px 190px,310px 260px,270px 230px}
+  @media(max-width:760px){.tab-button{font-size:9px;padding:9px 3px}.upgrade-card{align-items:flex-start}}
   </style>
   <script src="https://telegram.org/js/telegram-web-app.js?65"></script>
   </head>
@@ -172,6 +174,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
         </article>
       </section>
 
+      <nav class="tab-bar"><button class="tab-button active" data-tab="game">🏠 Игра</button><button class="tab-button" data-tab="upgrades">✨ Улучшения</button><button class="tab-button" data-tab="leaderboard">🏆 Лидерборд</button></nav><section data-tab-panel="game"><div class="panel bottom-note" style="margin-bottom:12px"><div class="note-icon">🌌</div><div><strong>ПЕРЕРОЖДЕНИЕ</strong><p>Нужно накопить <b id="rebirth-requirement">1 квдрлн</b> общей прибыли. Сбросит текущую конюшню, но навсегда даст +20% к доходу.</p></div><button class="reset-button" id="rebirth-button">Переродиться</button></div>
       <div class="game-layout">
         <section class="training-panel panel" aria-label="Тренировка">
           <div class="panel-heading">
@@ -216,7 +219,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
         <div class="note-icon">🌙</div>
         <div><strong>ТВОЯ КОНЮШНЯ НЕ СПИТ</strong><p>Пассивный доход продолжает копиться, пока игра закрыта. При возвращении начислим накопленные морковки (максимум за 6 часов).</p></div>
         <button class="reset-button" id="reset-game" type="button">Сбросить игру</button>
-      </section>
+      </section></section><section class="panel extra-panel" data-tab-panel="upgrades" hidden><div class="panel-heading"><div><p class="eyebrow">03 / STAR POWER</p><h2>✨ КОСМИЧЕСКИЕ УЛУЧШЕНИЯ</h2></div></div><p class="stable-description">Открываются по общей прибыли; каждый бонус усиливает весь доход.</p><div id="upgrade-list" class="extra-list"></div></section><section class="panel extra-panel" data-tab-panel="leaderboard" hidden><div class="panel-heading"><div><p class="eyebrow">04 / TOP TRAINERS</p><h2>🏆 ЛИДЕРБОРД · TOP 10</h2></div></div><p class="stable-description">Локальный рейтинг на этом устройстве. Общий онлайн-рейтинг для всех игроков требует серверного хранилища.</p><div id="leaderboard-list" class="extra-list"></div></section>
     </main>
 
     <footer class="footer"><span>UMA CLICKER</span><span>MADE FOR YOUR MINI APP <b>✦</b></span></footer>
@@ -247,7 +250,22 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
     { name: "Симболик Рудольф", rarity: "Легендарная", tier: "legend", role: "Императорская дисциплина и лидерство", cost: 160000000000, cps: 4500000000 },
     { name: "Эйр Грув", rarity: "Мифическая", tier: "legend", role: "Железная воля и королевская грация", cost: 680000000000, cps: 20000000000 },
     { name: "Агнес Диджитал", rarity: "Мифическая", tier: "legend", role: "Фанатка ума-мусуме до кончиков ушей", cost: 2900000000000, cps: 90000000000 },
-    { name: "Сэйун Скай", rarity: "Божественная", tier: "legend", role: "Спокойная тактика и неожиданное ускорение", cost: 12000000000000, cps: 400000000000 }
+    { name: "Сэйун Скай", rarity: "Божественная", tier: "legend", role: "Спокойная тактика и неожиданное ускорение", cost: 12000000000000, cps: 400000000000 },
+    {name:"Найс Натюр",rarity:"Космическая",tier:"legend",role:"Мудрая и спокойная, но всегда верит в свой шанс",cost:22000000000000,cps:750000000000},
+    {name:"Кинг Хало",rarity:"Космическая",tier:"legend",role:"Рождена блистать и доказать своё величие",cost:45000000000000,cps:1800000000000},
+    {name:"Матиканэфуккитару",rarity:"Космическая",tier:"legend",role:"Предсказания, удача и немного хаоса",cost:90000000000000,cps:4200000000000},
+    {name:"Мэйсё Дото",rarity:"Космическая",tier:"legend",role:"Скромная трудяга с огромным сердцем",cost:180000000000000,cps:9000000000000},
+    {name:"Твин Турбо",rarity:"Космическая",tier:"legend",role:"Только полный газ и никаких тормозов",cost:360000000000000,cps:19000000000000},
+    {name:"Икуно Диктус",rarity:"Космическая",tier:"legend",role:"Расчёт, дисциплина и идеальная стратегия",cost:720000000000000,cps:40000000000000},
+    {name:"Мэйдзиро Палмер",rarity:"Космическая",tier:"legend",role:"Свободный дух и любовь к неожиданным поворотам",cost:1450000000000000,cps:85000000000000},
+    {name:"Дайтаку Хелиос",rarity:"Космическая",tier:"legend",role:"Энергия вечеринки и солнечный характер",cost:2900000000000000,cps:180000000000000},
+    {name:"Мэйдзиро Ардан",rarity:"Космическая",tier:"legend",role:"Изящная грация и несгибаемая воля",cost:5800000000000000,cps:380000000000000},
+    {name:"Сакура Чиёно О",rarity:"Космическая",tier:"legend",role:"Романтика гонок и дух настоящего чемпиона",cost:11600000000000000,cps:800000000000000},
+    {name:"Яэно Мутэки",rarity:"Космическая",tier:"legend",role:"Самурайская решимость и мощный рывок",cost:23200000000000000,cps:1700000000000000},
+    {name:"Цурумару Цуёси",rarity:"Космическая",tier:"legend",role:"Маленькая, но невероятно упорная",cost:46400000000000000,cps:3600000000000000},
+    {name:"Мэйдзиро Брайт",rarity:"Космическая",tier:"legend",role:"Невозмутимость и бесконечная выносливость",cost:92800000000000000,cps:7500000000000000},
+    {name:"Сатоно Даймонд",rarity:"Космическая",tier:"legend",role:"Бриллиантовая воля и королевская скорость",cost:186000000000000000,cps:16000000000000000},
+    {name:"Китасан Блэк",rarity:"Космическая",tier:"legend",role:"Яркая звезда, которая никогда не сдаётся",cost:372000000000000000,cps:34000000000000000}
   ];
 
   // Official Uma Musume character visuals, matched to the roster below.
@@ -271,10 +289,26 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
     "https://media.gametora.com/umamusume/characters/chibi/101701_0010.png",
     "https://media.gametora.com/umamusume/characters/chibi/101801_0010.png",
     "https://media.gametora.com/umamusume/characters/chibi/101901_0010.png",
-    "https://media.gametora.com/umamusume/characters/chibi/102001_0010.png"
+    "https://media.gametora.com/umamusume/characters/chibi/102001_0010.png",
+    "https://media.gametora.com/umamusume/characters/chibi/102101_0010.png",
+    "https://media.gametora.com/umamusume/characters/chibi/102201_0010.png",
+    "https://media.gametora.com/umamusume/characters/chibi/102301_0010.png",
+    "https://media.gametora.com/umamusume/characters/chibi/102401_0010.png",
+    "https://media.gametora.com/umamusume/characters/chibi/102501_0010.png",
+    "https://media.gametora.com/umamusume/characters/chibi/102601_0010.png",
+    "https://media.gametora.com/umamusume/characters/chibi/102701_0010.png",
+    "https://media.gametora.com/umamusume/characters/chibi/102801_0010.png",
+    "https://media.gametora.com/umamusume/characters/chibi/102901_0010.png",
+    "https://media.gametora.com/umamusume/characters/chibi/103001_0010.png",
+    "https://media.gametora.com/umamusume/characters/chibi/103101_0010.png",
+    "https://media.gametora.com/umamusume/characters/chibi/103201_0010.png",
+    "https://media.gametora.com/umamusume/characters/chibi/103301_0010.png",
+    "https://media.gametora.com/umamusume/characters/chibi/103401_0010.png",
+    "https://media.gametora.com/umamusume/characters/chibi/103501_0010.png"
   ];
 
   const STORAGE_PREFIX = "uma-clicker-save-v1";
+  const LEADERBOARD_KEY = "uma-clicker-local-leaderboard-v1";
   const tg = window.Telegram?.WebApp || null;
   const telegramUserId = tg?.initDataUnsafe?.user?.id;
   // Telegram's client-side user object is used only to separate local saves,
@@ -298,7 +332,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
     carrots: 0,
     owned: Array(characters.length).fill(0),
     totalClicks: 0,
-    totalEarned: 0,
+    totalEarned: 0, reincarnations: 0, upgrades: [],
     savedAt: Date.now()
   });
 
@@ -395,6 +429,8 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
       state.carrots = safeNumber(saved.carrots);
       state.totalClicks = Math.floor(safeNumber(saved.totalClicks));
       state.totalEarned = safeNumber(saved.totalEarned);
+      state.reincarnations = Math.floor(safeNumber(saved.reincarnations));
+      state.upgrades = Array.isArray(saved.upgrades) ? saved.upgrades.filter(Number.isInteger) : [];
       state.owned = characters.map((_, i) => Math.min(1_000_000, Math.floor(safeNumber(saved.owned?.[i]))));
       const elapsed = Math.max(0, (Date.now() - safeNumber(saved.savedAt, Date.now())) / 1000);
       const offlineSeconds = Math.min(OFFLINE_CAP_SECONDS, elapsed);
@@ -413,7 +449,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
   function saveState() {
     try {
       state.savedAt = Date.now();
-      localStorage.setItem(storageKey, JSON.stringify(state));
+      localStorage.setItem(storageKey, JSON.stringify(state)); updateLeaderboard();
       els.saveStatus.textContent = "СОХРАНЕНО";
       els.saveStatus.style.color = "#998ba8";
       applyLanguage();
@@ -425,13 +461,19 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
     }
   }
 
-  function incomePerSecond() {
-    return state.owned.reduce((sum, amount, index) => sum + amount * (characters[index].cps || 0), 0);
-  }
-
-  function clickPower() {
-    return 1 + state.owned[0] * (characters[0].click || 1);
-  }
+  const upgradeCatalog=[{threshold:1e3,bonus:.01,cost:500,ru:"Звёздная искра",en:"Stellar spark"},{threshold:1e5,bonus:.02,cost:50000,ru:"Туманность удачи",en:"Lucky nebula"},{threshold:1e7,bonus:.03,cost:5e6,ru:"Пульсар дохода",en:"Income pulsar"},{threshold:1e9,bonus:.04,cost:5e8,ru:"Гравитационный поток",en:"Gravity flow"},{threshold:1e12,bonus:.05,cost:5e11,ru:"Сверхновая прибыль",en:"Supernova profit"}];
+  function upgradeBonus(){return state.upgrades.reduce((v,i)=>v+(upgradeCatalog[i]?.bonus||0),0);}
+  function incomeMultiplier(){return Math.pow(1.2,state.reincarnations)*(1+upgradeBonus());}
+  function incomePerSecond(){return state.owned.reduce((sum,n,i)=>sum+n*(characters[i].cps||0),0)*incomeMultiplier();}
+  function clickPower(){return (1+state.owned[0]*(characters[0].click||1))*incomeMultiplier();}
+  function rebirthRequirement(){return 1e15*Math.pow(10,state.reincarnations);}
+  function doRebirth(){if(state.totalEarned<rebirthRequirement()){showToast("Нужно заработать ещё "+formatNumber(rebirthRequirement()-state.totalEarned)+" 🥕");return;}if(!confirm("Переродиться? Морковки и умы сбросятся, но доход навсегда вырастет на 20%."))return;state.reincarnations++;state.carrots=0;state.owned=Array(characters.length).fill(0);saveState();render();showToast("Перерождение №"+state.reincarnations+"! Доход +20% ✦");}
+  function buyUpgrade(i){const u=upgradeCatalog[i];if(!u||state.upgrades.includes(i)||state.totalEarned<u.threshold||state.carrots<u.cost)return;state.carrots-=u.cost;state.upgrades.push(i);saveState();render();showToast("Улучшение приобретено: +"+Math.round(u.bonus*100)+"%");}
+  function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  function updateLeaderboard(){try{const rows=JSON.parse(localStorage.getItem(LEADERBOARD_KEY)||"[]"),id=String(telegramUserId||"browser-local"),name=tg?.initDataUnsafe?.user?.first_name||"Игрок этого устройства",i=rows.findIndex(x=>x.id===id),row={id,name,earned:state.totalEarned};if(i>=0)rows[i]=row;else rows.push(row);rows.sort((a,b)=>b.earned-a.earned);localStorage.setItem(LEADERBOARD_KEY,JSON.stringify(rows.slice(0,100)));}catch(_){}}
+  function renderLeaderboard(){const el=$("#leaderboard-list");if(!el)return;const rows=JSON.parse(localStorage.getItem(LEADERBOARD_KEY)||"[]");el.innerHTML=rows.slice(0,10).map((x,i)=>'<div class="leader-row"><b>#'+(i+1)+'</b><span>'+escapeHtml(x.name)+'</span><strong>🥕 '+formatNumber(x.earned)+'</strong></div>').join("")||'<p class="stable-description">Пока здесь пусто — сыграй и попади в рейтинг!</p>';}
+  function renderUpgrades(){const el=$("#upgrade-list");if(!el)return;el.innerHTML=upgradeCatalog.map((u,i)=>{const unlocked=state.totalEarned>=u.threshold,owned=state.upgrades.includes(i),title=language==="en"?u.en:u.ru;return '<article class="upgrade-card '+(unlocked?'':'locked')+'"><div><b>'+title+'</b><small>+'+Math.round(u.bonus*100)+'% · '+(language==='en'?'Unlock at':'Открытие при')+' '+formatNumber(u.threshold)+'</small></div><button class="buy-button" data-upgrade="'+i+'" '+(!unlocked||owned||state.carrots<u.cost?'disabled':'')+'>'+(owned?(language==='en'?'OWNED':'КУПЛЕНО'):(unlocked?'🥕 '+formatNumber(u.cost):(language==='en'?'LOCKED':'ЗАКРЫТО')) )+'</button></article>';}).join("");}
+  function setTab(t){document.querySelectorAll('[data-tab-panel]').forEach(x=>x.hidden=x.dataset.tabPanel!==t);document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===t));if(t==='leaderboard')renderLeaderboard();if(t==='upgrades')renderUpgrades();}
 
   function totalOwned() {
     return state.owned.reduce((sum, amount) => sum + amount, 0);
@@ -516,10 +558,11 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
     els.totalClicks.textContent = formatNumber(state.totalClicks, 0);
     els.totalOwned.textContent = formatNumber(owned, 0);
     els.totalEarned.textContent = formatNumber(state.totalEarned);
+    $("#rebirth-requirement").textContent=formatNumber(rebirthRequirement());
     const unlocked = unlockedCharacters();
     els.progress.style.width = `${(unlocked / characters.length) * 100}%`;
     els.rosterLabel.textContent = `${unlocked} / ${characters.length} открыто`;
-    updateShop();
+    updateShop(); renderUpgrades(); updateLeaderboard(); renderLeaderboard();
     applyLanguage();
   }
 
@@ -844,7 +887,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
     const gain = clickPower();
     state.carrots += gain;
     state.totalEarned += gain;
-    state.totalClicks += 1;
+    state.totalClicks += 1; updateLeaderboard();
     spawnFloat(event, gain);
     playClickSound();
     tg?.HapticFeedback?.impactOccurred?.("light");
@@ -884,7 +927,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
     const gain = incomePerSecond() * elapsed;
     if (gain > 0) {
       state.carrots += gain;
-      state.totalEarned += gain;
+      state.totalEarned += gain; updateLeaderboard();
     }
     if (gain > 0) render();
     if (now - lastSave >= SAVE_INTERVAL) {
@@ -927,6 +970,9 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
 
   function bindEvents() {
     els.clickTarget.addEventListener("click", clickForCarrots);
+    document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.tab)));
+    $("#rebirth-button")?.addEventListener("click",doRebirth);
+    $("#upgrade-list")?.addEventListener("click",e=>{const b=e.target.closest("[data-upgrade]");if(b)buyUpgrade(Number(b.dataset.upgrade));});
     els.grid.addEventListener("click", (event) => {
       const button = event.target.closest("[data-buy]");
       if (button) buyCharacter(Number(button.dataset.buy));
