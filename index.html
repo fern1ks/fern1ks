@@ -417,6 +417,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
     "🏆 Лидерборд":"🏆 Leaderboard",
     "✨ КОСМИЧЕСКИЕ УЛУЧШЕНИЯ":"✨ COSMIC UPGRADES",
     "Статистика":"Statistics",
+    "Игрок":"Player",
     "СТАТИСТИКА":"STATISTICS",
     "Магазин девочек":"Uma Musume shop",
     "Количество покупки":"Purchase quantity",
@@ -438,6 +439,15 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
   function translateText(value) {
     if (language === "ru") return value;
     if (translations[value] !== undefined) return translations[value];
+    const hired = value.match(/^(.+?) присоединилась ×(\d+)\. (.*)$/);
+    if (hired) {
+      const translatedName = translations[hired[1]] || hired[1];
+      const bonus = hired[3]
+        .replace(/^Сила клика теперь /, "Click power is now ")
+        .replace(/^Доход: /, "Income: ")
+        .replace(/ \/ сек$/, " / sec");
+      return translatedName + " joined ×" + hired[2] + ". " + bonus;
+    }
     return value
       .replace(/^(.+), нажимай, зарабатывай морковки и открывай новых звёзд!$/, "$1, tap to earn carrots and unlock new stars!")
       .replace(/^Чиби-девочка (.+)$/, "Uma Musume chibi: $1")
@@ -449,9 +459,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
       .replace(/^Доход: /, "Income: ")
       .replace(/^Купить ×(.+)$/, "Buy ×$1")
       .replace(/^\+(.+) клик$/, "+$1 click")
-      .replace(/^\+(.+) \/ сек$/, "+$1 / sec")
-      .replace(/ присоединилась ×/, " joined ×")
-      .replace(/ /g, " ");
+      .replace(/^\+(.+) \/ сек$/, "+$1 / sec");
   }
   function applyLanguage() {
     document.documentElement.lang = language;
@@ -636,10 +644,10 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
       { threshold: 1e33, ru: "дециллн", en: "decillion" },
       { threshold: 1e30, ru: "нониллн", en: "nonillion" },
       { threshold: 1e27, ru: "октиллн", en: "octillion" },
-      { threshold: 1e24, ru: "септиллн", en: "septillion" },
-      { threshold: 1e21, ru: "секстиллн", en: "sextillion" },
-      { threshold: 1e18, ru: "квинтиллн", en: "quintillion" },
-      { threshold: 1e15, ru: "квадриллн", en: "quadrillion" },
+      { threshold: 1e24, ru: "септлн", en: "septillion" },
+      { threshold: 1e21, ru: "секстлн", en: "sextillion" },
+      { threshold: 1e18, ru: "квинтлн", en: "quintillion" },
+      { threshold: 1e15, ru: "квадрлн", en: "quadrillion" },
       { threshold: 1e12, ru: "трлн", en: "trillion" },
       { threshold: 1e9, ru: "млрд", en: "billion" },
       { threshold: 1e6, ru: "млн", en: "million" },
