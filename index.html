@@ -170,6 +170,42 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
 .season-badge[data-league="4"]{border-color:rgba(241,139,211,.7);background:linear-gradient(145deg,rgba(111,47,105,.3),rgba(40,28,47,.65));box-shadow:0 0 24px rgba(241,139,211,.12)}
 @media(max-width:600px){.click-carrot{width:112px;height:112px}.clicker-hat{top:-25px;right:2px;width:82px;height:63px}}
 
+
+/* Long-term progression modules — matching the original Uma Clicker palette. */
+.tab-bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}.tab-button{flex:0 0 auto;white-space:nowrap}
+.event-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding:13px 15px;border-color:rgba(255,213,138,.25);background:linear-gradient(115deg,rgba(74,49,32,.34),rgba(27,18,43,.96))}
+.event-banner[hidden]{display:none!important}.event-copy{display:grid;gap:4px;min-width:0}.event-copy strong{color:var(--gold);font-family:"Russo One",sans-serif;font-size:11px;font-weight:400;letter-spacing:.5px}.event-copy small{color:var(--muted);font-size:9px;line-height:1.45}
+.event-actions{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex:0 0 auto}.event-time{color:#f2d5a5;font-size:10px;font-weight:800;white-space:nowrap}
+.event-claim{border:1px solid rgba(255,213,138,.38);border-radius:9px;padding:8px 11px;color:#fff1d2;background:linear-gradient(135deg,#9a682e,#684322);font-size:9px;font-weight:800;cursor:pointer}
+.event-banner.is-x5{border-color:rgba(142,232,189,.32);background:linear-gradient(115deg,rgba(35,82,63,.3),rgba(27,18,43,.96))}.event-banner.is-x5 .event-copy strong{color:var(--green)}
+.stable-decor-display{display:flex;gap:6px;flex-wrap:wrap;margin:0 19px 10px;min-height:20px}.stable-decor-display span{display:inline-grid;place-items:center;min-width:25px;height:23px;padding:0 6px;border:1px solid var(--line);border-radius:7px;background:rgba(168,108,255,.09);font-size:13px}
+#stable[data-background="sakura"]{background:radial-gradient(ellipse at 75% 4%,rgba(241,139,211,.13),transparent 42%),linear-gradient(145deg,rgba(41,25,53,.97),rgba(17,11,28,.98))}
+#stable[data-background="nebula"]{background:radial-gradient(ellipse at 25% 0%,rgba(109,91,204,.24),transparent 48%),linear-gradient(145deg,rgba(31,23,60,.97),rgba(17,11,28,.98))}
+#stable[data-background="aurora"]{background:radial-gradient(ellipse at 90% 0%,rgba(91,190,170,.15),transparent 42%),linear-gradient(145deg,rgba(25,42,55,.97),rgba(17,11,28,.98))}
+#click-target[data-skin="fire"] .click-carrot svg{filter:hue-rotate(-28deg) saturate(1.55) drop-shadow(0 0 8px rgba(255,105,66,.35))}
+#click-target[data-skin="ice"] .click-carrot svg{filter:hue-rotate(142deg) saturate(1.35) drop-shadow(0 0 8px rgba(105,208,255,.4))}
+#click-target[data-skin="holiday"] .click-carrot svg{filter:hue-rotate(28deg) saturate(1.45) drop-shadow(0 0 9px rgba(255,220,145,.4))}
+#click-target[data-skin="galaxy"] .click-carrot svg{filter:hue-rotate(225deg) saturate(1.7) drop-shadow(0 0 12px rgba(177,130,255,.55))}
+.progress-content{display:grid;gap:13px;padding:14px}.progress-feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:9px}
+.progress-block{min-width:0;padding:13px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,rgba(34,23,53,.88),rgba(22,14,34,.9))}
+.progress-block h3{margin:0 0 8px;color:#eadbfa;font-family:"Russo One",sans-serif;font-size:12px;font-weight:400;letter-spacing:.35px}.progress-block p{margin:0 0 9px;color:var(--muted);font-size:9px;line-height:1.5}
+.progress-main-value{display:flex;align-items:baseline;gap:7px;margin:3px 0 9px}.progress-main-value strong{color:#f2d5a5;font-family:"Russo One",sans-serif;font-size:24px;font-weight:400}.progress-main-value span{color:#a99ab9;font-size:9px}
+.progress-meter{height:7px;overflow:hidden;border-radius:20px;background:#2a1c3c}.progress-meter span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#8f58d0,#ef9bd8);transition:width .25s ease}
+.progress-meta{display:flex;justify-content:space-between;gap:8px;margin-top:6px;color:#9d8cab;font-size:8px}
+.progress-button{margin-top:9px;padding:8px 11px;border:1px solid rgba(171,126,218,.25);border-radius:9px;color:#f7efff;background:linear-gradient(135deg,#8f58d0,#69409f);font-size:9px;font-weight:800;cursor:pointer}
+.progress-button:disabled{opacity:.48;cursor:not-allowed}.progress-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:8px}
+.achievement-card,.daily-quest-card,.cosmetic-card,.prestige-card{display:flex;align-items:center;gap:9px;min-width:0;padding:10px;border:1px solid var(--line);border-radius:12px;background:rgba(25,17,39,.78)}
+.achievement-card.is-done,.daily-quest-card.is-done,.prestige-card.is-open{border-color:rgba(142,232,189,.32);background:rgba(38,75,60,.14)}
+.achievement-icon,.cosmetic-icon{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:10px;background:rgba(168,108,255,.12);font-size:18px}
+.achievement-copy,.quest-copy,.cosmetic-copy,.prestige-copy{flex:1;min-width:0;display:grid;gap:3px}
+.achievement-copy strong,.quest-copy strong,.cosmetic-copy strong,.prestige-copy strong{color:#f0e5fa;font-size:9px;line-height:1.35}
+.achievement-copy small,.quest-copy small,.cosmetic-copy small,.prestige-copy small{color:#9f8eae;font-size:8px;line-height:1.4}
+.achievement-reward{color:#f0d7a8;font-size:8px;font-weight:800;white-space:nowrap}.quest-copy .progress-meter{margin-top:4px;height:5px}
+.cosmetic-card{align-items:flex-start}.cosmetic-card .progress-button{flex:0 0 auto;align-self:center;margin:0;padding:7px 8px}
+.progress-section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 8px}.progress-section-title h3{margin:0;color:#eadbfa;font-family:"Russo One",sans-serif;font-size:13px;font-weight:400}.progress-section-title small{color:#9f8eae;font-size:8px}
+.prestige-card{align-items:flex-start}
+@media(max-width:760px){.event-banner{align-items:flex-start;flex-direction:column;gap:8px;padding:11px 12px}.event-actions{width:100%;justify-content:space-between}.progress-content{padding:10px;gap:10px}.progress-feature-grid,.progress-list{grid-template-columns:1fr}.stable-decor-display{margin-left:14px;margin-right:14px}}
+
 </style>
   <script src="https://telegram.org/js/telegram-web-app.js?65"></script>
   </head>
@@ -220,7 +256,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
         </article>
       </section>
 
-      <nav class="tab-bar"><button class="tab-button active" data-tab="game">🏠 Игра</button><button class="tab-button" data-tab="upgrades">✨ Улучшения</button><button class="tab-button" data-tab="leaderboard">🏆 Лидерборд</button></nav><section data-tab-panel="game"><div class="panel bottom-note" style="margin-bottom:12px"><div class="note-icon">🌌</div><div><strong>ПЕРЕРОЖДЕНИЕ</strong><p>Нужно накопить <b id="rebirth-requirement">1 квдрлн</b> общей прибыли. Сбросит текущую конюшню, но навсегда даст +20% к доходу.</p></div><button class="reset-button" id="rebirth-button">Переродиться</button></div>
+      <nav class="tab-bar"><button class="tab-button active" data-tab="game">🏠 Игра</button><button class="tab-button" data-tab="upgrades">✨ Улучшения</button><button class="tab-button" data-tab="progress">🌱 Прогресс</button><button class="tab-button" data-tab="leaderboard">🏆 Лидерборд</button></nav><section data-tab-panel="game"><div class="panel bottom-note" style="margin-bottom:12px"><div class="note-icon">🌌</div><div><strong>ПЕРЕРОЖДЕНИЕ</strong><p>Нужно накопить <b id="rebirth-requirement">1 квдрлн</b> общей прибыли. Сбросит текущую конюшню, но навсегда даст +20% к доходу.</p></div><button class="reset-button" id="rebirth-button">Переродиться</button></div><div class="event-banner panel" id="event-banner" hidden aria-live="polite"><div class="event-copy"><strong id="event-title"></strong><small id="event-description"></small></div><div class="event-actions"><span class="event-time" id="event-time"></span><button class="event-claim" id="event-claim" type="button" hidden>Забрать</button></div></div>
       <div class="game-layout">
         <section class="training-panel panel" aria-label="Тренировка">
           <div class="panel-heading">
@@ -256,6 +292,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
             </div>
           </div>
           <p class="stable-description">Нанимай девочек, улучшай доход и открывай следующие ранги.</p>
+          <div class="stable-decor-display" id="stable-decor-display" aria-label="Украшения конюшни"></div>
           <div class="stable-progress"><div class="progress-track"><span id="roster-progress"></span></div><span id="roster-label">0 / 35 открыто</span></div>
           <div class="character-grid" id="character-grid"></div>
         </section>
@@ -265,7 +302,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
         <div class="note-icon">🌙</div>
         <div><strong>ТВОЯ КОНЮШНЯ НЕ СПИТ</strong><p>Пассивный доход продолжает копиться, пока игра закрыта. При возвращении начислим накопленные морковки (максимум за 6 часов).</p></div>
         <button class="reset-button" id="reset-game" type="button">Сбросить игру</button>
-      </section></section><section class="panel extra-panel" data-tab-panel="upgrades" hidden><div class="panel-heading"><div><p class="eyebrow">03 / STAR POWER</p><h2>✨ КОСМИЧЕСКИЕ УЛУЧШЕНИЯ</h2></div></div><p class="stable-description">Открываются по общей прибыли; каждый бонус усиливает весь доход.</p><div id="upgrade-list" class="extra-list"></div></section><section class="panel extra-panel" data-tab-panel="leaderboard" hidden><div class="panel-heading"><div><p class="eyebrow">04 / TOP TRAINERS</p><h2>🏆 LEADERBOARD · TOP 1000</h2></div></div><p class="stable-description">Локальный рейтинг на этом устройстве. Общий онлайн-рейтинг для всех игроков требует серверного хранилища.</p><div id="leaderboard-list" class="extra-list"></div></section>
+      </section></section><section class="panel extra-panel" data-tab-panel="upgrades" hidden><div class="panel-heading"><div><p class="eyebrow">03 / STAR POWER</p><h2>✨ КОСМИЧЕСКИЕ УЛУЧШЕНИЯ</h2></div></div><p class="stable-description">Открываются по общей прибыли; каждый бонус усиливает весь доход.</p><div id="upgrade-list" class="extra-list"></div></section><section class="panel extra-panel" id="progress-root" data-tab-panel="progress" hidden><div class="panel-heading"><div><p class="eyebrow">05 / LONG-TERM TRAINING</p><h2>🌱 ДОЛГОСРОЧНЫЙ ПРОГРЕСС</h2></div></div><div class="progress-content"><div class="progress-feature-grid"><div id="trainer-card" class="progress-block"></div><div id="daily-card" class="progress-block"></div><div id="banner-card" class="progress-block"></div></div><section><div class="progress-section-title"><h3>📅 ЕЖЕДНЕВНЫЕ ЗАДАНИЯ</h3><small id="daily-date-label"></small></div><div id="daily-quests" class="progress-list"></div></section><section><div class="progress-section-title"><h3>🏆 ДОСТИЖЕНИЯ</h3><small id="achievement-count"></small></div><div id="achievement-list" class="progress-list"></div></section><section><div class="progress-section-title"><h3>🥕 СКИНЫ МОРКОВКИ</h3><small>Визуальные стили</small></div><div id="skin-list" class="progress-list"></div></section><section><div class="progress-section-title"><h3>🏡 УКРАШЕНИЕ КОНЮШНИ</h3><small>Фоны, растения, статуэтки и декор</small></div><div id="decor-list" class="progress-list"></div></section><section><div class="progress-section-title"><h3>✨ ПРЕСТИЖ</h3><small>Фиксированные бонусы за перерождения</small></div><div id="prestige-list" class="progress-list"></div></section></div></section><section class="panel extra-panel" data-tab-panel="leaderboard" hidden><div class="panel-heading"><div><p class="eyebrow">04 / TOP TRAINERS</p><h2>🏆 LEADERBOARD · TOP 1000</h2></div></div><p class="stable-description">Локальный рейтинг на этом устройстве. Общий онлайн-рейтинг для всех игроков требует серверного хранилища.</p><div id="leaderboard-list" class="extra-list"></div></section>
     </main>
 
     <footer class="footer"><span>UMA CLICKER</span><span>MADE FOR YOUR MINI APP <b>✦</b></span></footer>
@@ -385,6 +422,12 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
     owned: Array(characters.length).fill(0),
     totalClicks: 0,
     totalEarned: 0, reincarnations: 0, upgrades: [],
+    trainerXp: 0, trainerRewardLevel: 1, tickets: 0, xpRemainder: 0,
+    achievements: [], totalQuestsCompleted: 0, goldenCarrots: 0,
+    carrotSkin: "classic", ownedSkins: ["classic"], ownedDecor: [],
+    equippedDecor: { background: "default", plant: "", statue: "", light: "" },
+    daily: { date: "", claimed: false, streak: 0, lastClaimDate: "", buy: 0, earned: 0, clicks: 0, claimedQuests: [], earnTarget: 5000, allBonusClaimed: false },
+    activeEvent: null, nextEventAt: Date.now() + 240000 + Math.random() * 180000, boosterUntil: 0,
     savedAt: Date.now()
   });
 
@@ -415,6 +458,8 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
     "🏠 Игра":"🏠 Game",
     "✨ Улучшения":"✨ Upgrades",
     "🏆 Лидерборд":"🏆 Leaderboard",
+    "🌱 Прогресс":"🌱 Progress",
+    "ДОЛГОСРОЧНЫЙ ПРОГРЕСС":"LONG-TERM PROGRESS","ЕЖЕДНЕВНЫЕ ЗАДАНИЯ":"DAILY QUESTS","ДОСТИЖЕНИЯ":"ACHIEVEMENTS","СКИНЫ МОРКОВКИ":"CARROT SKINS","Визуальные стили":"Visual styles","УКРАШЕНИЕ КОНЮШНИ":"STABLE DECOR","Фоны, растения, статуэтки и декор":"Backgrounds, plants, statues and decorations","ПРЕСТИЖ":"PRESTIGE",
     "✨ КОСМИЧЕСКИЕ УЛУЧШЕНИЯ":"✨ COSMIC UPGRADES",
     "Статистика":"Statistics",
     "Игрок":"Player",
@@ -519,13 +564,18 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
       state.totalEarned = safeNumber(saved.totalEarned);
       state.reincarnations = Math.floor(safeNumber(saved.reincarnations));
       state.upgrades = Array.isArray(saved.upgrades) ? saved.upgrades.filter(Number.isInteger) : [];
-      state.owned = characters.map((_, i) => Math.min(1_000_000, Math.floor(safeNumber(saved.owned?.[i]))));
+      state.trainerXp=safeNumber(saved.trainerXp);state.trainerRewardLevel=Math.max(1,Math.floor(safeNumber(saved.trainerRewardLevel,1)));state.tickets=Math.floor(safeNumber(saved.tickets));state.xpRemainder=safeNumber(saved.xpRemainder);
+      state.achievements=Array.isArray(saved.achievements)?saved.achievements.filter(x=>typeof x==="string"):[];state.totalQuestsCompleted=Math.floor(safeNumber(saved.totalQuestsCompleted));state.goldenCarrots=Math.floor(safeNumber(saved.goldenCarrots));
+      state.carrotSkin=typeof saved.carrotSkin==="string"?saved.carrotSkin:"classic";state.ownedSkins=Array.isArray(saved.ownedSkins)?saved.ownedSkins.filter(x=>typeof x==="string"):["classic"];if(!state.ownedSkins.includes("classic"))state.ownedSkins.unshift("classic");
+      state.ownedDecor=Array.isArray(saved.ownedDecor)?saved.ownedDecor.filter(x=>typeof x==="string"):[];state.equippedDecor={background:"default",plant:"",statue:"",light:"",...(saved.equippedDecor||{})};
+      state.daily=saved.daily&&typeof saved.daily==="object"?{...freshState().daily,...saved.daily}:freshState().daily;state.activeEvent=saved.activeEvent&&typeof saved.activeEvent==="object"?saved.activeEvent:null;
+      state.nextEventAt=safeNumber(saved.nextEventAt,Date.now()+240000+Math.random()*180000);state.boosterUntil=safeNumber(saved.boosterUntil);
+      state.owned = characters.map((_, i) => Math.min(1_000_000, Math.floor(safeNumber(saved.owned?.[i]))));ensureDailyState();normalizeEventSchedule();
       const elapsed = Math.max(0, (Date.now() - safeNumber(saved.savedAt, Date.now())) / 1000);
       const offlineSeconds = Math.min(OFFLINE_CAP_SECONDS, elapsed);
       const offlineGain = incomePerSecond() * offlineSeconds;
       if (offlineGain > 0) {
-        state.carrots += offlineGain;
-        state.totalEarned += offlineGain;
+        addCarrots(offlineGain);
         window.setTimeout(() => showToast(`Пока тебя не было: +${formatNumber(offlineGain)} 🥕`), 650);
       }
     } catch (error) {
@@ -555,6 +605,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
   function updateCarrotVisual(){
     const el=$("#click-target");if(!el)return;
     const stage=carrotStage();
+    el.dataset.skin = state.carrotSkin || "classic";
     el.dataset.stage=String(stage);
     el.classList.remove("carrot-stage-0","carrot-stage-1","carrot-stage-2","carrot-stage-3","carrot-stage-4","carrot-stage-5","carrot-stage-6");
     el.classList.add("carrot-stage-"+stage);
@@ -595,11 +646,13 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
     $("#league-name").textContent = language === "en" ? level.en : level.ru;
     $("#league-label").textContent = language === "en" ? "LEAGUE" : "ЛИГА";
   }
-  function incomeMultiplier(){return Math.pow(1.2,state.reincarnations)*(1+upgradeBonus());}
+  function prestigeMultiplier(){return 1+prestigeMilestones.reduce((s,m)=>s+(state.reincarnations>=m.rebirths?m.bonus:0),0);}
+  function temporaryMultiplier(){let v=1;if(state.activeEvent?.type==="x5"&&state.activeEvent.endsAt>Date.now())v*=5;if(state.boosterUntil>Date.now())v*=2;return v;}
+  function incomeMultiplier(){return Math.pow(1.2,state.reincarnations)*(1+upgradeBonus())*prestigeMultiplier()*temporaryMultiplier();}
   function incomePerSecond(){return state.owned.reduce((sum,n,i)=>sum+n*(characters[i].cps||0),0)*incomeMultiplier();}
   function clickPower(){return (1+state.owned[0]*(characters[0].click||1))*incomeMultiplier();}
   function rebirthRequirement(){return 1e15*Math.pow(10,state.reincarnations);}
-  function doRebirth(){if(state.totalEarned<rebirthRequirement()){showToast((language==="en"?"You need to earn ":"Нужно заработать ещё ")+formatNumber(rebirthRequirement()-state.totalEarned)+" 🥕");return;}const promptText=language==="en"?"Rebirth? Your carrots and Uma will reset, but your income will permanently increase by 20%.":"Переродиться? Морковки и умы сбросятся, но доход навсегда вырастет на 20%.";if(!confirm(promptText))return;state.reincarnations++;state.carrots=0;state.owned=Array(characters.length).fill(0);saveState();render();showToast(language==="en"?"Rebirth #"+state.reincarnations+"! Income +20% ✦":"Перерождение №"+state.reincarnations+"! Доход +20% ✦");}
+  function doRebirth(){if(state.totalEarned<rebirthRequirement()){showToast((language==="en"?"You need to earn ":"Нужно заработать ещё ")+formatNumber(rebirthRequirement()-state.totalEarned)+" 🥕");return;}const promptText=language==="en"?"Rebirth? Your carrots and Uma will reset, but your income will permanently increase by 20%.":"Переродиться? Морковки и умы сбросятся, но доход навсегда вырастет на 20%.";if(!confirm(promptText))return;state.reincarnations++;state.carrots=0;state.owned=Array(characters.length).fill(0);checkAchievements();saveState();render();showToast(language==="en"?"Rebirth #"+state.reincarnations+"! Income +20% ✦":"Перерождение №"+state.reincarnations+"! Доход +20% ✦");}
   function buyUpgrade(i){const u=upgradeCatalog[i];if(!u||state.upgrades.includes(i)||state.totalEarned<u.threshold||state.carrots<u.cost)return;state.carrots-=u.cost;state.upgrades.push(i);saveState();render();showToast(language === "en" ? "Upgrade purchased: +"+Math.round(u.bonus*100)+"%" : "Улучшение приобретено: +"+Math.round(u.bonus*100)+"%");}
   function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
   function getPlayerId(){try{let id=localStorage.getItem(PLAYER_ID_KEY);if(!id){id=crypto.randomUUID();localStorage.setItem(PLAYER_ID_KEY,id);}return id;}catch(_){return "00000000-0000-4000-8000-000000000001";}}
@@ -622,6 +675,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
     tabTransitionTimer=window.setTimeout(()=>next.classList.remove("tab-enter"),380);
     if(t==="leaderboard")renderLeaderboard();
     if(t==="upgrades")renderUpgrades();
+    if(t==="progress")renderProgressPanel();
   }
 
   function totalOwned() {
@@ -699,14 +753,64 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
       const affordable = state.carrots >= price;
       owned.textContent = amount > 999 ? `${formatNumber(amount, 0)}` : String(amount);
       priceLabel.textContent = `🥕 ${formatNumber(price)}`;
-      rateLabel.textContent = index === 0 ? `+${amount ? formatNumber(amount, 0) : "1"} клик` : `+${formatNumber(character.cps)} / сек`;
+      rateLabel.textContent = index === 0 ? `+${amount ? formatNumber(amount, 0) : "1"}` + (language === "en" ? " click" : " клик") : `+${formatNumber(character.cps)} / ` + (language === "en" ? "sec" : "сек");
       card.classList.toggle("affordable", affordable);
       card.classList.toggle("maxed", amount >= 1_000_000);
       button.disabled = !affordable || amount >= 1_000_000;
-      button.textContent = amount >= 1_000_000 ? "МАКС." : affordable ? (buyMode === "max" ? "Купить MAX" : `Купить ×${buyMode}`) : "Не хватает";
+      button.textContent = amount >= 1_000_000 ? (language === "en" ? "MAXED" : "МАКС.") : affordable ? (buyMode === "max" ? (language === "en" ? "Buy MAX" : "Купить MAX") : (language === "en" ? "Buy ×" : "Купить ×") + buyMode) : (language === "en" ? "Not enough" : "Не хватает");
     });
-    applyLanguage();
   }
+
+
+  const prestigeMilestones=[{rebirths:3,bonus:.05,ru:"Звёздный тренер",en:"Star Trainer"},{rebirths:5,bonus:.1,ru:"Мастер конюшни",en:"Stable Master"},{rebirths:10,bonus:.2,ru:"Легенда трека",en:"Track Legend"},{rebirths:20,bonus:.35,ru:"Вечная чемпионка",en:"Eternal Champion"}];
+  const carrotSkinCatalog=[{id:"classic",ru:"Классическая",en:"Classic",emoji:"🥕",cost:0,descRu:"Исходный стиль",descEn:"Original style"},{id:"fire",ru:"Огненная",en:"Flame",emoji:"🔥",cost:25000,descRu:"Огненный оттенок",descEn:"Fiery orange-red look"},{id:"ice",ru:"Ледяная",en:"Ice",emoji:"❄️",cost:250000,descRu:"Холодное сияние",descEn:"Cool icy glow"},{id:"holiday",ru:"Новогодняя",en:"Holiday",emoji:"🎄",cost:2500000,descRu:"Праздничные цвета",descEn:"Festive colors"},{id:"galaxy",ru:"Галактическая",en:"Galactic",emoji:"🌌",cost:25000000,descRu:"Космическое свечение",descEn:"Cosmic shimmer"}];
+  const decorCatalog=[{id:"sakura-bg",category:"background",ru:"Сакура",en:"Sakura",emoji:"🌸",cost:120000,descRu:"Цветущий фон",descEn:"Blossom background"},{id:"nebula-bg",category:"background",ru:"Туманность",en:"Nebula",emoji:"🌌",cost:4000000,descRu:"Звёздный фон",descEn:"Starfield background"},{id:"aurora-bg",category:"background",ru:"Северное сияние",en:"Aurora",emoji:"🌠",cost:15000000,descRu:"Переливы света",descEn:"Soft aurora lights"},{id:"clover-plant",category:"plant",ru:"Клевер",en:"Clover",emoji:"🍀",cost:12000,descRu:"Талисман удачи",descEn:"Lucky charm"},{id:"sakura-plant",category:"plant",ru:"Сакура в горшке",en:"Potted Sakura",emoji:"🪴",cost:250000,descRu:"Цветущее растение",descEn:"Flowering plant"},{id:"gold-statue",category:"statue",ru:"Золотой кубок",en:"Golden Cup",emoji:"🏆",cost:1200000,descRu:"Награда чемпиона",descEn:"Champion's trophy"},{id:"star-statue",category:"statue",ru:"Звёздная статуэтка",en:"Star Statue",emoji:"⭐",cost:15000000,descRu:"Символ конюшни",descEn:"Stable legend symbol"},{id:"lantern-light",category:"light",ru:"Фонарики",en:"Lanterns",emoji:"🏮",cost:35000,descRu:"Тёплый свет",descEn:"Warm evening lights"},{id:"champion-flags",category:"light",ru:"Флаги чемпионов",en:"Champion Flags",emoji:"🚩",cost:350000,descRu:"Праздничный декор",descEn:"Celebration decor"}];
+  const achievementCatalog=[
+    {id:"clicks1000",ru:"Первые 1 000 кликов",en:"First 1,000 clicks",descRu:"Нажми на морковку тысячу раз.",descEn:"Tap the carrot one thousand times.",icon:"👆",goal:1000,progress:()=>state.totalClicks,reward:5000,xp:60,done:()=>state.totalClicks>=1000},
+    {id:"legendary",ru:"Первая легендарная ума",en:"First Legendary Uma",descRu:"Найми любую легендарную ума-мусуме.",descEn:"Hire any Legendary Uma Musume.",icon:"👑",goal:1,progress:()=>characters.some((c,i)=>c.rarity==="Легендарная"&&state.owned[i]>0)?1:0,reward:25000,xp:150,done:()=>characters.some((c,i)=>c.rarity==="Легендарная"&&state.owned[i]>0)},
+    {id:"rebirth10",ru:"Десять перерождений",en:"Ten Rebirths",descRu:"Переродись десять раз.",descEn:"Rebirth ten times.",icon:"♻️",goal:10,progress:()=>state.reincarnations,reward:1000000,xp:500,done:()=>state.reincarnations>=10},
+    {id:"uma10",ru:"Большая команда",en:"Growing Team",descRu:"Найми десять ума-мусуме.",descEn:"Hire ten Uma Musume.",icon:"🐎",goal:10,progress:()=>totalOwned(),reward:8000,xp:100,done:()=>totalOwned()>=10},
+    {id:"trainer10",ru:"Тренер десятого уровня",en:"Trainer Level 10",descRu:"Получи десятый уровень тренера.",descEn:"Reach trainer level ten.",icon:"🎓",goal:10,progress:()=>trainerLevel(),reward:50000,xp:200,done:()=>trainerLevel()>=10},
+    {id:"million",ru:"Первый миллион",en:"First Million",descRu:"Заработай миллион морковок за всё время.",descEn:"Earn one million carrots in total.",icon:"🥕",goal:1000000,progress:()=>state.totalEarned,reward:15000,xp:100,done:()=>state.totalEarned>=1000000},
+    {id:"week",ru:"Неделя дисциплины",en:"A Week of Training",descRu:"Забирай подарок семь дней подряд.",descEn:"Claim daily gifts seven days in a row.",icon:"📅",goal:7,progress:()=>state.daily?.streak||0,reward:30000,xp:120,done:()=>(state.daily?.streak||0)>=7},
+    {id:"quests30",ru:"Мастер ежедневных дел",en:"Daily Task Expert",descRu:"Выполни тридцать ежедневных заданий.",descEn:"Complete thirty daily quests.",icon:"📋",goal:30,progress:()=>state.totalQuestsCompleted,reward:75000,xp:250,done:()=>state.totalQuestsCompleted>=30},
+    {id:"golden",ru:"Золотая удача",en:"Golden Luck",descRu:"Собери золотую морковку.",descEn:"Collect a golden carrot event.",icon:"✨",goal:1,progress:()=>state.goldenCarrots,reward:12000,xp:75,done:()=>state.goldenCarrots>0}
+  ];
+  const dailyQuestIds=["buy","earn","click"];let lastShopRefresh=0,lastProgressRefresh=0,lastEventRefresh=0;
+  function trainerLevel(){return Math.max(1,Math.min(999,Math.floor((1+Math.sqrt(1+8*safeNumber(state.trainerXp)/100))/2)));}
+  function trainerXpForLevel(l){return 50*Math.max(0,l-1)*Math.max(0,l);}
+  function localDateKey(t=Date.now()){const d=new Date(t);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+  function dailyEarnTarget(){return Math.max(5000,Math.ceil(incomePerSecond()*180+clickPower()*100));}
+  function ensureDailyState(){const today=localDateKey(),prev=state.daily&&typeof state.daily==="object"?state.daily:{};if(prev.date!==today){const yesterday=localDateKey(Date.now()-86400000),streak=prev.lastClaimDate===yesterday?Math.floor(safeNumber(prev.streak)):0;state.daily={date:today,claimed:prev.lastClaimDate===today,streak,lastClaimDate:prev.lastClaimDate||"",buy:0,earned:0,clicks:0,claimedQuests:[],earnTarget:dailyEarnTarget(),allBonusClaimed:false};}else state.daily={date:today,claimed:Boolean(prev.claimed),streak:Math.floor(safeNumber(prev.streak)),lastClaimDate:prev.lastClaimDate||"",buy:Math.floor(safeNumber(prev.buy)),earned:safeNumber(prev.earned),clicks:Math.floor(safeNumber(prev.clicks)),claimedQuests:Array.isArray(prev.claimedQuests)?prev.claimedQuests.filter(x=>dailyQuestIds.includes(x)):[],earnTarget:Math.max(5000,safeNumber(prev.earnTarget,dailyEarnTarget())),allBonusClaimed:Boolean(prev.allBonusClaimed)};}
+  function normalizeEventSchedule(){const now=Date.now();if(state.activeEvent&&safeNumber(state.activeEvent.endsAt)<=now)state.activeEvent=null;if(state.activeEvent&&!["gold","x5"].includes(state.activeEvent.type))state.activeEvent=null;if(!state.activeEvent&&(!state.nextEventAt||state.nextEventAt<now))state.nextEventAt=now+240000+Math.random()*180000;}
+  function addCarrots(amount,opts={}){const v=Math.max(0,Number(amount)||0);if(!v)return 0;state.carrots+=v;if(opts.lifetime!==false)state.totalEarned+=v;if(opts.daily!==false){ensureDailyState();state.daily.earned+=v;}if(opts.xp!==false){const t=safeNumber(state.xpRemainder)+v,x=Math.floor(t/2000);state.xpRemainder=t-x*2000;if(x)grantTrainerXp(x);}return v;}
+  function grantTrainerXp(amount){const xp=Math.max(0,Math.floor(Number(amount)||0));if(!xp)return;const old=trainerLevel();state.trainerXp=safeNumber(state.trainerXp)+xp;const next=trainerLevel();let reached=state.trainerRewardLevel||1;while(reached<next){reached++;const reward=Math.min(250000,Math.round(200*Math.pow(1.18,Math.min(30,reached-2))));addCarrots(reward,{xp:false,daily:false});if(reached%5===0)state.tickets++;}state.trainerRewardLevel=Math.max(state.trainerRewardLevel||1,reached);if(next>old)showToast(language==="en"?"Trainer level "+next+"! Rewards collected.":"Уровень тренера "+next+"! Награда получена.");}
+  function checkAchievements(){const unlocked=[];achievementCatalog.forEach(a=>{if(!state.achievements.includes(a.id)&&a.done()){state.achievements.push(a.id);addCarrots(a.reward,{xp:false,daily:false});grantTrainerXp(a.xp);unlocked.push(a);}});if(unlocked.length)showToast((language==="en"?"Achievement unlocked: ":"Достижение открыто: ")+unlocked.map(a=>language==="en"?a.en:a.ru).join(", "));}
+  function achievementProgress(a){return Math.min(a.goal,Math.max(0,Number(a.progress())||0));}
+  function dailyGiftAmount(){return Math.max(1000,Math.floor((incomePerSecond()*45+clickPower()*20)*(1+Math.min(6,state.daily?.streak||0)*.1)));}
+  function getDailyQuests(){const d=state.daily,t=d.earnTarget||dailyEarnTarget();return[{id:"buy",ru:"Купи 3 умы",en:"Hire 3 Uma",descRu:"Пополняй команду в конюшне.",descEn:"Add new runners to your stable.",current:d.buy,target:3,reward:Math.max(800,Math.floor(clickPower()*35))},{id:"earn",ru:"Заработай морковки",en:"Earn carrots",descRu:"Накопи нужную сумму за сегодня.",descEn:"Earn the target amount today.",current:d.earned,target:t,reward:Math.max(1200,Math.floor(t*.15))},{id:"click",ru:"Сделай 500 кликов",en:"Make 500 clicks",descRu:"Тренируйся вручную.",descEn:"Keep tapping the carrot.",current:d.clicks,target:500,reward:Math.max(1500,Math.floor(clickPower()*100))}];}
+  function claimDailyReward(){ensureDailyState();if(state.daily.claimed)return;const yesterday=localDateKey(Date.now()-86400000);state.daily.streak=state.daily.lastClaimDate===yesterday?state.daily.streak+1:1;state.daily.lastClaimDate=localDateKey();state.daily.claimed=true;const n=dailyGiftAmount();addCarrots(n,{xp:false,daily:false});state.tickets+=1+(state.daily.streak%7===0?1:0);grantTrainerXp(25);saveState();render();showToast(language==="en"?"Daily gift: +"+formatNumber(n)+" carrots and a ticket!":"Ежедневный подарок: +"+formatNumber(n)+" морковок и билет!");}
+  function claimDailyQuest(id){ensureDailyState();const q=getDailyQuests().find(x=>x.id===id);if(!q||state.daily.claimedQuests.includes(id)||q.current<q.target)return;state.daily.claimedQuests.push(id);state.totalQuestsCompleted++;addCarrots(q.reward,{xp:false,daily:false});grantTrainerXp(20);const all=getDailyQuests().every(x=>state.daily.claimedQuests.includes(x.id));if(all&&!state.daily.allBonusClaimed){state.daily.allBonusClaimed=true;state.tickets+=2;}checkAchievements();saveState();render();showToast(all?(language==="en"?"All daily quests done! Bonus: +2 tickets.":"Все задания выполнены! Бонус: +2 билета."):(language==="en"?"Quest reward: +"+formatNumber(q.reward)+" carrots!":"Награда за задание: +"+formatNumber(q.reward)+" морковок!"));}
+  function drawBanner(){if(state.tickets<1){showToast(language==="en"?"You need a banner ticket.":"Нужен билет на баннер.");return;}state.tickets--;const r=Math.random();let msg="";if(r<.55){const n=Math.max(1500,Math.floor(incomePerSecond()*100+clickPower()*35));addCarrots(n,{xp:false});msg=language==="en"?"Carrot bundle: +"+formatNumber(n):"Набор морковок: +"+formatNumber(n);}else if(r<.8){state.boosterUntil=Math.max(Date.now(),state.boosterUntil)+300000;msg=language==="en"?"×2 income for 5 minutes!":"Доход ×2 на 5 минут!";}else if(r<.95){state.tickets+=2;const n=Math.max(1000,Math.floor(incomePerSecond()*25));addCarrots(n,{xp:false});msg=language==="en"?"+2 tickets and +"+formatNumber(n)+" carrots!":"+2 билета и +"+formatNumber(n)+" морковок!";}else{const pool=carrotSkinCatalog.filter(x=>x.id!=="classic"&&!state.ownedSkins.includes(x.id));if(pool.length){const s=pool[Math.floor(Math.random()*pool.length)];state.ownedSkins.push(s.id);state.carrotSkin=s.id;msg=language==="en"?"Rare skin unlocked: "+s.en:"Редкий скин открыт: "+s.ru;}else{const n=Math.max(5000,Math.floor(incomePerSecond()*200));addCarrots(n,{xp:false});msg=language==="en"?"Duplicate exchanged for "+formatNumber(n)+" carrots.":"Дубликат обменян на "+formatNumber(n)+" морковок.";}}updateCarrotVisual();checkAchievements();saveState();render();showToast(msg);}
+  function buyOrEquipSkin(id){const s=carrotSkinCatalog.find(x=>x.id===id);if(!s)return;if(!state.ownedSkins.includes(id)){if(state.carrots<s.cost)return;state.carrots-=s.cost;state.ownedSkins.push(id);}state.carrotSkin=id;updateCarrotVisual();saveState();render();showToast(language==="en"?s.en+" carrot equipped!":"Скин «"+s.ru+"» надет!");}
+  function buyOrEquipDecor(id){const d=decorCatalog.find(x=>x.id===id);if(!d)return;if(!state.ownedDecor.includes(id)){if(state.carrots<d.cost)return;state.carrots-=d.cost;state.ownedDecor.push(id);}state.equippedDecor[d.category]=id;updateStableDecor();saveState();render();showToast(language==="en"?d.en+" equipped!":"Украшение «"+d.ru+"» установлено!");}
+  function updateStableDecor(){const stable=$("#stable"),display=$("#stable-decor-display");if(!stable||!display)return;const bg=state.equippedDecor?.background||"default";stable.dataset.background=bg==="sakura-bg"?"sakura":bg==="nebula-bg"?"nebula":bg==="aurora-bg"?"aurora":"default";const items=decorCatalog.filter(x=>state.equippedDecor?.[x.category]===x.id);display.innerHTML=items.length?items.map(x=>'<span title="'+(language==="en"?x.en:x.ru)+'">'+x.emoji+"</span>").join(""):'<span title="'+(language==="en"?"No decorations equipped":"Украшения пока не выбраны")+'">🏡</span>';}
+  function renderEventPanel(){const p=$("#event-banner");if(!p)return;const e=state.activeEvent;if(!e||e.endsAt<=Date.now()){p.hidden=true;p.classList.remove("is-x5");return;}p.hidden=false;const s=Math.max(0,Math.ceil((e.endsAt-Date.now())/1000));if(e.type==="gold"){p.classList.remove("is-x5");$("#event-title").textContent=language==="en"?"✨ GOLDEN CARROT FOUND!":"✨ НАЙДЕНА ЗОЛОТАЯ МОРКОВКА!";$("#event-description").textContent=language==="en"?"Collect it before it disappears for a carrot reward.":"Забери её, пока она не исчезла, и получи бонус морковками.";$("#event-claim").hidden=false;$("#event-claim").textContent=language==="en"?"COLLECT":"ЗАБРАТЬ";}else{p.classList.add("is-x5");$("#event-title").textContent=language==="en"?"⚡ RANDOM BONUS ×5":"⚡ ВНЕЗАПНЫЙ БОНУС ×5";$("#event-description").textContent=language==="en"?"Click power and passive income are multiplied by five.":"Сила клика и пассивный доход увеличены в пять раз.";$("#event-claim").hidden=true;}$("#event-time").textContent=s+"s";}
+  function startRandomEvent(now=Date.now()){if(state.activeEvent)return;const type=Math.random()<.55?"gold":"x5";state.activeEvent={type,startedAt:now,endsAt:now+60000};state.nextEventAt=now+240000+Math.random()*180000;showToast(type==="gold"?(language==="en"?"A golden carrot appeared!":"Появилась золотая морковка!"):(language==="en"?"Random ×5 bonus for 60 seconds!":"Случайный бонус ×5 на 60 секунд!"));renderEventPanel();saveState();}
+  function claimGoldenCarrot(){const e=state.activeEvent;if(!e||e.type!=="gold"||e.endsAt<=Date.now())return;const n=Math.max(3000,Math.floor(incomePerSecond()*90+clickPower()*50));addCarrots(n);state.goldenCarrots++;if(Math.random()<.15)state.tickets++;state.activeEvent=null;checkAchievements();saveState();render();showToast(language==="en"?"Golden carrot: +"+formatNumber(n)+" carrots!":"Золотая морковка: +"+formatNumber(n)+" морковок!");}
+  function checkRandomEvents(now){if(state.activeEvent&&state.activeEvent.endsAt<=now){const old=state.activeEvent.type;state.activeEvent=null;if(old==="gold")showToast(language==="en"?"The golden carrot disappeared.":"Золотая морковка исчезла.");}if(!state.activeEvent&&now>=state.nextEventAt)startRandomEvent(now);}
+  function renderProgressPanel(){const root=$("#progress-root");if(!root||root.hidden)return;ensureDailyState();const l=trainerLevel(),base=trainerXpForLevel(l),next=trainerXpForLevel(l+1),into=Math.max(0,state.trainerXp-base),need=Math.max(1,next-base),pct=Math.min(100,into/need*100);
+    $("#trainer-card").innerHTML='<h3>🎓 '+(language==="en"?"TRAINER LEVEL":"УРОВЕНЬ ТРЕНЕРА")+'</h3><div class="progress-main-value"><strong>Lv. '+l+'</strong><span>'+formatNumber(state.trainerXp,0)+' XP</span></div><div class="progress-meter"><span style="width:'+pct+'%"></span></div><div class="progress-meta"><span>'+(language==="en"?"To next level":"До следующего уровня")+'</span><b>'+formatNumber(into,0)+' / '+formatNumber(need,0)+' XP</b></div><p style="margin-top:9px">'+(language==="en"?"Every level grants carrots; every fifth level also gives a banner ticket.":"Каждый уровень приносит морковки, а каждый пятый — билет на баннер.")+'</p>';
+    const gift=dailyGiftAmount();$("#daily-card").innerHTML='<h3>🎁 '+(language==="en"?"DAILY GIFT":"ЕЖЕДНЕВНЫЙ ПОДАРОК")+'</h3><div class="progress-main-value"><strong>🥕 '+formatNumber(gift)+'</strong><span>🎟 '+(language==="en"?"+1 ticket":"+1 билет")+'</span></div><p>'+(language==="en"?"Login streak: ":"Серия входов: ")+state.daily.streak+(language==="en"?" day(s)":" дн.")+'</p><button class="progress-button" data-progress-action="daily" '+(state.daily.claimed?"disabled":"")+'>'+(state.daily.claimed?(language==="en"?"CLAIMED TODAY":"УЖЕ ПОЛУЧЕНО"):(language==="en"?"CLAIM DAILY GIFT":"ЗАБРАТЬ ПОДАРОК"))+'</button>';
+    const qs=getDailyQuests();$("#daily-quests").innerHTML=qs.map(q=>{const done=state.daily.claimedQuests.includes(q.id),cur=Math.min(q.target,Math.max(0,q.current)),p=Math.min(100,cur/q.target*100);return '<article class="daily-quest-card '+(done?"is-done":"")+'"><div class="quest-copy"><strong>'+(language==="en"?q.en:q.ru)+'</strong><small>'+(language==="en"?q.descEn:q.descRu)+'</small><div class="progress-meter"><span style="width:'+p+'%"></span></div><small>'+formatNumber(cur,0)+' / '+formatNumber(q.target,0)+' · 🥕 '+formatNumber(q.reward)+'</small></div><button class="progress-button" data-progress-action="quest" data-id="'+q.id+'" '+(done||cur<q.target?"disabled":"")+'>'+(done?(language==="en"?"DONE":"ГОТОВО"):(cur>=q.target?(language==="en"?"CLAIM":"ЗАБРАТЬ"):(language==="en"?"IN PROGRESS":"В ПРОЦЕССЕ")))+'</button></article>';}).join("");
+    $("#daily-date-label").textContent=localDateKey();$("#achievement-count").textContent=state.achievements.length+" / "+achievementCatalog.length;
+    $("#achievement-list").innerHTML=achievementCatalog.map(a=>{const done=state.achievements.includes(a.id);return '<article class="achievement-card '+(done?"is-done":"")+'"><span class="achievement-icon">'+a.icon+'</span><div class="achievement-copy"><strong>'+(language==="en"?a.en:a.ru)+'</strong><small>'+(language==="en"?a.descEn:a.descRu)+'</small><small>'+formatNumber(achievementProgress(a),0)+' / '+formatNumber(a.goal,0)+'</small></div><span class="achievement-reward">'+(done?"✓":"🥕 "+formatNumber(a.reward))+'</span></article>';}).join("");
+    $("#skin-list").innerHTML=carrotSkinCatalog.map(s=>{const own=state.ownedSkins.includes(s.id),equipped=state.carrotSkin===s.id,btn=equipped?(language==="en"?"EQUIPPED":"НАДЕТО"):own?(language==="en"?"EQUIP":"НАДЕТЬ"):(language==="en"?"BUY · ":"КУПИТЬ · ")+formatNumber(s.cost);return '<article class="cosmetic-card"><span class="cosmetic-icon">'+s.emoji+'</span><div class="cosmetic-copy"><strong>'+(language==="en"?s.en:s.ru)+'</strong><small>'+(language==="en"?s.descEn:s.descRu)+'</small></div><button class="progress-button" data-progress-action="skin" data-id="'+s.id+'" '+(equipped||(!own&&state.carrots<s.cost)?"disabled":"")+'>'+btn+'</button></article>';}).join("");
+    $("#decor-list").innerHTML=decorCatalog.map(d=>{const own=state.ownedDecor.includes(d.id),equipped=state.equippedDecor[d.category]===d.id,cat=language==="en"?({background:"Background",plant:"Plant",statue:"Statue",light:"Decor"}[d.category]):({background:"Фон",plant:"Растение",statue:"Статуэтка",light:"Декор"}[d.category]),btn=equipped?(language==="en"?"EQUIPPED":"УСТАНОВЛЕНО"):own?(language==="en"?"EQUIP":"УСТАНОВИТЬ"):(language==="en"?"BUY · ":"КУПИТЬ · ")+formatNumber(d.cost);return '<article class="cosmetic-card"><span class="cosmetic-icon">'+d.emoji+'</span><div class="cosmetic-copy"><strong>'+(language==="en"?d.en:d.ru)+'</strong><small>'+cat+' · '+(language==="en"?d.descEn:d.descRu)+'</small></div><button class="progress-button" data-progress-action="decor" data-id="'+d.id+'" '+(equipped||(!own&&state.carrots<d.cost)?"disabled":"")+'>'+btn+'</button></article>';}).join("");
+    $("#prestige-list").innerHTML=prestigeMilestones.map(x=>{const open=state.reincarnations>=x.rebirths;return '<article class="prestige-card '+(open?"is-open":"")+'"><span class="achievement-icon">✨</span><div class="prestige-copy"><strong>'+(language==="en"?x.en:x.ru)+'</strong><small>'+(language==="en"?"Requires ":"Открывается после ")+x.rebirths+(language==="en"?" rebirths":" перерождений")+' · +'+Math.round(x.bonus*100)+'% '+(language==="en"?"permanent income":"к постоянному доходу")+'</small></div><span class="achievement-reward">'+(open?"✓":"🔒")+'</span></article>';}).join("");
+    const boost=Math.max(0,Math.ceil((state.boosterUntil-Date.now())/1000));$("#banner-card").innerHTML='<h3>🎟 '+(language==="en"?"REWARD BANNER":"БАННЕР НАГРАД")+'</h3><div class="progress-main-value"><strong>'+state.tickets+'</strong><span>'+(language==="en"?"tickets available":"билетов доступно")+'</span></div><p>'+(boost?(language==="en"?"×2 booster active for "+boost+"s.":"Бустер ×2 активен ещё "+boost+" сек."):(language==="en"?"Spend a ticket for carrots, a ×2 booster or a rare skin.":"Потрать билет и получи морковки, бустер ×2 или редкий скин."))+'</p><button class="progress-button" data-progress-action="banner" '+(state.tickets<1?"disabled":"")+'>'+(language==="en"?"DRAW · 1 TICKET":"КРУТИТЬ · 1 БИЛЕТ")+'</button>';
+  }
+  function renderLiveStats(now=Date.now()){els.balance.textContent=formatNumber(state.carrots,2);els.clickPower.textContent="+"+formatNumber(clickPower(),0);els.income.textContent=formatRate(incomePerSecond());els.totalEarned.textContent=formatNumber(state.totalEarned);els.totalClicks.textContent=formatNumber(state.totalClicks,0);els.totalOwned.textContent=formatNumber(totalOwned(),0);if(now-lastShopRefresh>=1000){updateShop();lastShopRefresh=now;}if(now-lastEventRefresh>=500){renderEventPanel();lastEventRefresh=now;}const p=$("#progress-root");if(p&&!p.hidden&&now-lastProgressRefresh>=1000){renderProgressPanel();lastProgressRefresh=now;}}
 
   function render() {
     const cps = incomePerSecond();
@@ -719,14 +823,14 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
     els.totalOwned.textContent = formatNumber(owned, 0);
     els.totalEarned.textContent = formatNumber(state.totalEarned);
     updateCarrotVisual();
+    updateStableDecor();renderEventPanel();
     updateLeagueBadge();
     $("#rebirth-requirement").textContent=formatNumber(rebirthRequirement());
     const unlocked = unlockedCharacters();
     document.querySelector(".stable-heading .count-chip").textContent = characters.length;
     els.progress.style.width = `${(unlocked / characters.length) * 100}%`;
     els.rosterLabel.textContent = `${unlocked} / ${characters.length} открыто`;
-    updateShop(); renderUpgrades(); updateLeaderboard(); renderLeaderboard();
-    applyLanguage();
+    updateShop();const upPanel=document.querySelector('[data-tab-panel="upgrades"]');if(upPanel&&!upPanel.hidden)renderUpgrades();const progressPanel=$("#progress-root");if(progressPanel&&!progressPanel.hidden)renderProgressPanel();applyLanguage();
   }
 
   function showToast(message) {
@@ -1045,17 +1149,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
     window.setTimeout(() => target.classList.remove("is-shaking"), 210);
   }
 
-  function clickForCarrots(event) {
-    animateClicker();
-    const gain = clickPower();
-    state.carrots += gain;
-    state.totalEarned += gain;
-    state.totalClicks += 1; updateLeaderboard();
-    spawnFloat(event, gain);
-    playClickSound();
-    tg?.HapticFeedback?.impactOccurred?.("light");
-    render();
-  }
+  function clickForCarrots(event){animateClicker();const gain=clickPower();addCarrots(gain,{xp:false});state.totalClicks++;ensureDailyState();state.daily.clicks++;grantTrainerXp(1);checkAchievements();spawnFloat(event,gain);playClickSound();tg?.HapticFeedback?.impactOccurred?.("light");renderLiveStats();}
 
   function buyCharacter(index) {
     if (!Number.isInteger(index) || index < 0 || index >= characters.length) return;
@@ -1074,7 +1168,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
       showToast("Пока не хватает морковок 🥕");
       return;
     }
-    const girl = characters[index];
+    const girl = characters[index];ensureDailyState();state.daily.buy+=bought;grantTrainerXp(bought*10);checkAchievements();
     playBuySound();
     const bonus = index === 0 ? `Сила клика теперь +${formatNumber(clickPower(), 0)}!` : `Доход: +${formatNumber(girl.cps * bought)} / сек`;
     showToast(`${girl.name} присоединилась ×${bought}. ${bonus}`);
@@ -1083,21 +1177,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
     saveState();
   }
 
-  function gameTick() {
-    const now = Date.now();
-    const elapsed = Math.min(5, Math.max(0, (now - lastTick) / 1000));
-    lastTick = now;
-    const gain = incomePerSecond() * elapsed;
-    if (gain > 0) {
-      state.carrots += gain;
-      state.totalEarned += gain; updateLeaderboard();
-    }
-    if (gain > 0) render();
-    if (now - lastSave >= SAVE_INTERVAL) {
-      saveState();
-      lastSave = now;
-    }
-  }
+  function gameTick(){const now=Date.now(),elapsed=Math.min(5,Math.max(0,(now-lastTick)/1000));lastTick=now;checkRandomEvents(now);const gain=incomePerSecond()*elapsed;if(gain>0)addCarrots(gain);checkAchievements();renderLiveStats(now);if(now-lastSave>=SAVE_INTERVAL){saveState();lastSave=now;}}
 
   function setBuyMode(mode) {
     if (!["1", "10", "max"].includes(mode)) return;
@@ -1136,6 +1216,8 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
     document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.tab)));
     $("#rebirth-button")?.addEventListener("click",doRebirth);
     $("#upgrade-list")?.addEventListener("click",e=>{const b=e.target.closest("[data-upgrade]");if(b)buyUpgrade(Number(b.dataset.upgrade));});
+    $("#progress-root")?.addEventListener("click",e=>{const b=e.target.closest("[data-progress-action]");if(!b||b.disabled)return;const a=b.dataset.progressAction;if(a==="daily")claimDailyReward();else if(a==="quest")claimDailyQuest(b.dataset.id);else if(a==="banner")drawBanner();else if(a==="skin")buyOrEquipSkin(b.dataset.id);else if(a==="decor")buyOrEquipDecor(b.dataset.id);});
+    $("#event-claim")?.addEventListener("click",claimGoldenCarrot);
     els.grid.addEventListener("click", (event) => {
       const button = event.target.closest("[data-buy]");
       if (button) buyCharacter(Number(button.dataset.buy));
@@ -1178,17 +1260,13 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
   function start() {
     initSeasonalSnow();
     initTelegram();
-    loadState();
+    loadState();ensureDailyState();normalizeEventSchedule();
     buildShop();
     bindEvents();
     updateMusicButton();
     applyLanguage();
     startMusic(); // Музыка включена по умолчанию; браузер запустит звук после первого касания, если автозапуск заблокирован.
-    render();
-    saveState();
-    renderLeaderboard();
-    lastSave = Date.now();
-    window.setInterval(gameTick, 250);
+    checkAchievements();render();saveState();renderLeaderboard();lastSave=Date.now();window.setInterval(gameTick,500);
   }
 
   start();
