@@ -202,7 +202,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
 
         <section class="stable-panel panel" id="stable" aria-label="Магазин девочек">
           <div class="panel-heading stable-heading">
-            <div><p class="eyebrow">02 / НАБОР В КОМАНДУ</p><h2>КОНЮШНЯ <span class="count-chip">20</span></h2></div>
+            <div><p class="eyebrow">02 / НАБОР В КОМАНДУ</p><h2>КОНЮШНЯ <span class="count-chip">35</span></h2></div>
             <div class="buy-mode" role="group" aria-label="Количество покупки">
               <button type="button" class="mode-button active" data-mode="1">×1</button>
               <button type="button" class="mode-button" data-mode="10">×10</button>
@@ -210,7 +210,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
             </div>
           </div>
           <p class="stable-description">Нанимай девочек, улучшай доход и открывай следующие ранги.</p>
-          <div class="stable-progress"><div class="progress-track"><span id="roster-progress"></span></div><span id="roster-label">0 / 20 открыто</span></div>
+          <div class="stable-progress"><div class="progress-track"><span id="roster-progress"></span></div><span id="roster-label">0 / 35 открыто</span></div>
           <div class="character-grid" id="character-grid"></div>
         </section>
       </div>
@@ -341,7 +341,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
   let language = localStorage.getItem("uma-clicker-language") === "en" ? "en" : "ru";
   const translations = {
     "ТВОЯ МАЛЕНЬКАЯ КОНЮШНЯ":"YOUR LITTLE STABLE","СОХРАНЕНО":"SAVED","ОШИБКА SAVE":"SAVE ERROR",
-    "СТАРТ ТРЕНИРОВКИ":"TRAINING START","СЕЗОН 01":"SEASON 01","СОБЕРИ СВОЮ":"BUILD YOUR", "01 / ТРЕНИРОВКА":"01 / TRAINING", "02 / НАБОР В КОМАНДУ":"02 / JOIN THE TEAM", "Включить саундтрек":"Enable soundtrack", "Выключить музыку и звуки":"Turn off music and sounds", "Включить музыку и звуки":"Turn on music and sounds", "Выключить саундтрек":"Turn off soundtrack","КОМАНДУ":"TEAM","КОНЮШНЯ":"STABLE","Спешл Уик":"Special Week","Сайленс Судзука":"Silence Suzuka","Токай Тейо":"Tokai Teio","Марузенский":"Maruzensky","Фудзи Кисэки":"Fuji Kiseki","Огури Кэп":"Oguri Cap","Голд Шип":"Gold Ship","Водка":"Vodka","Дайва Скарлет":"Daiwa Scarlet","Тайки Шаттл":"Taiki Shuttle","Грасс Уандер":"Grass Wonder","Хиши Амазон":"Hishi Amazon","Мэйдзиро Маккуин":"Mejiro McQueen","Эль Кондор Паса":"El Condor Pasa","Т.М. Опера О":"T.M. Opera O","Нарита Брайан":"Narita Brian","Симболик Рудольф":"Symboli Rudolf","Эйр Грув":"Air Groove","Агнес Диджитал":"Agnes Digital","Сэйун Скай":"Seiun Sky",
+    "СТАРТ ТРЕНИРОВКИ":"TRAINING START","СЕЗОН 01":"SEASON 01","СОБЕРИ СВОЮ":"BUILD YOUR", "01 / ТРЕНИРОВКА":"01 / TRAINING", "02 / НАБОР В КОМАНДУ":"02 / JOIN THE TEAM", "Включить саундтрек":"Enable soundtrack", "Выключить музыку и звуки":"Turn off music and sounds", "Включить музыку и звуки":"Turn on music and sounds", "Выключить саундтрек":"Turn off soundtrack","КОМАНДУ":"TEAM","КОНЮШНЯ":"STABLE","Спешл Уик":"Special Week","Сайленс Судзука":"Silence Suzuka","Токай Тейо":"Tokai Teio","Марузенский":"Maruzensky","Фудзи Кисэки":"Fuji Kiseki","Огури Кэп":"Oguri Cap","Голд Шип":"Gold Ship","Водка":"Vodka","Дайва Скарлет":"Daiwa Scarlet","Тайки Шаттл":"Taiki Shuttle","Грасс Уандер":"Grass Wonder","Хиши Амазон":"Hishi Amazon","Мэйдзиро Маккуин":"Mejiro McQueen","Эль Кондор Паса":"El Condor Pasa","Т.М. Опера О":"T.M. Opera O","Нарита Брайан":"Narita Brian","Симболик Рудольф":"Symboli Rudolf","Эйр Грув":"Air Groove","Агнес Диджитал":"Agnes Digital","Сэйун Скай":"Seiun Sky","Найс Натюр":"Nice Nature","Мудрая и спокойная, но всегда верит в свой шанс":"Wise and calm, but always believes in her chance","Кинг Хало":"King Halo","Рождена блистать и доказать своё величие":"Born to shine and prove her greatness","Матиканэфуккитару":"Matikanefukukitaru","Предсказания, удача и немного хаоса":"Fortunes, luck and a little chaos","Мэйсё Дото":"Meisho Doto","Скромная трудяга с огромным сердцем":"A humble hard worker with a huge heart","Твин Турбо":"Twin Turbo","Только полный газ и никаких тормозов":"Full throttle and no brakes","Икуно Диктус":"Ikuno Dictus","Расчёт, дисциплина и идеальная стратегия":"Calculation, discipline and perfect strategy","Мэйдзиро Палмер":"Mejiro Palmer","Свободный дух и любовь к неожиданным поворотам":"A free spirit who loves unexpected turns","Дайтаку Хелиос":"Daitaku Helios","Энергия вечеринки и солнечный характер":"Party energy and a sunny personality","Мэйдзиро Ардан":"Mejiro Ardan","Изящная грация и несгибаемая воля":"Elegant grace and unbreakable will","Сакура Чиёно О":"Sakura Chiyono O","Романтика гонок и дух настоящего чемпиона":"Racing romance and a true champion's spirit","Яэно Мутэки":"Yaeno Muteki","Самурайская решимость и мощный рывок":"Samurai resolve and a powerful burst","Цурумару Цуёси":"Tsurumaru Tsuyoshi","Маленькая, но невероятно упорная":"Small, but incredibly determined","Мэйдзиро Брайт":"Mejiro Bright","Невозмутимость и бесконечная выносливость":"Composure and seemingly endless stamina","Сатоно Даймонд":"Satono Diamond","Бриллиантовая воля и королевская скорость":"Diamond will and royal speed","Китасан Блэк":"Kitasan Black","Яркая звезда, которая никогда не сдаётся":"A shining star who never gives up",
     "Нажимай, зарабатывай морковки и открывай новых звёзд!":"Tap, earn carrots and unlock new stars!",
     "ЛИГА":"LEAGUE","НОВИЧОК":"ROOKIE","ТВОИ МОРКОВКИ":"YOUR CARROTS","Основная валюта":"Main currency",
     "ЗА КЛИК":"PER CLICK","Сила тренировки":"Click power","В СЕКУНДУ":"PER SECOND","Пассивный доход":"Passive income",
@@ -560,6 +560,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
     els.totalEarned.textContent = formatNumber(state.totalEarned);
     $("#rebirth-requirement").textContent=formatNumber(rebirthRequirement());
     const unlocked = unlockedCharacters();
+    document.querySelector(".stable-heading .count-chip").textContent = characters.length;
     els.progress.style.width = `${(unlocked / characters.length) * 100}%`;
     els.rosterLabel.textContent = `${unlocked} / ${characters.length} открыто`;
     updateShop(); renderUpgrades(); updateLeaderboard(); renderLeaderboard();
