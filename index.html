@@ -1022,7 +1022,6 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
     startMusic(); // Музыка включена по умолчанию; браузер запустит звук после первого касания, если автозапуск заблокирован.
     render();
     saveState();
-    syncLeaderboard(true);
     renderLeaderboard();
     lastSave = Date.now();
     window.setInterval(gameTick, 250);
