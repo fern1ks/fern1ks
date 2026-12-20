@@ -128,10 +128,29 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
   .click-target{overflow:visible;transition:background .35s ease,box-shadow .35s ease,border-color .35s ease}.click-carrot{transition:filter .35s ease,transform .15s ease,text-shadow .35s ease}.click-target.carrot-stage-1{border-color:#9bd8ff;box-shadow:0 0 0 9px #79caff18,0 0 32px #60baff66,inset 0 0 28px #83d8ff2b}.click-target.carrot-stage-1 .click-carrot{filter:drop-shadow(0 0 13px #72caff)}.click-target.carrot-stage-2{border-color:#9e8cff;background:radial-gradient(circle at 35% 25%,#54468e,#24163f 68%);box-shadow:0 0 0 10px #9a7aff20,0 0 44px #9871ff88,inset 0 0 30px #a88cff38}.click-target.carrot-stage-2 .click-carrot{filter:drop-shadow(0 0 17px #a78aff) saturate(1.3)}.click-target.carrot-stage-3{border-color:#59e7dc;background:radial-gradient(circle at 35% 25%,#256d78,#14233e 68%);box-shadow:0 0 0 11px #59e7dc22,0 0 54px #42e7dfaa,inset 0 0 34px #5be9e533}.click-target.carrot-stage-3 .click-carrot{filter:drop-shadow(0 0 20px #5af5e9) saturate(1.5)}.click-target.carrot-stage-4{border-color:#f5c66d;background:radial-gradient(circle at 35% 25%,#82602f,#332047 68%);box-shadow:0 0 0 12px #f4c46d26,0 0 62px #f2b958bb,inset 0 0 36px #ffe0a044}.click-target.carrot-stage-4 .click-carrot{filter:drop-shadow(0 0 23px #ffcf69) saturate(1.7)}.click-target.carrot-stage-5{border-color:#ff8cf1;background:radial-gradient(circle at 35% 25%,#87428c,#21133d 68%);box-shadow:0 0 0 13px #ff8cf126,0 0 70px #ff70e8cc,inset 0 0 42px #ff9aef55}.click-target.carrot-stage-5 .click-carrot{filter:drop-shadow(0 0 26px #ff8df2) saturate(1.9)}.click-target.carrot-stage-6{border-color:#fff;background:radial-gradient(circle at 35% 25%,#fff0a8,#7550c8 45%,#11142f 78%);box-shadow:0 0 0 15px #fff3a522,0 0 22px #fff,0 0 88px #b88aff,inset 0 0 48px #fff8cc88;animation:cosmic-carrot 3s ease-in-out infinite}.click-target.carrot-stage-6 .click-carrot{filter:drop-shadow(0 0 30px #fff) saturate(2.2) brightness(1.3);text-shadow:0 0 30px white}.click-target.carrot-stage-6 .click-ring{color:#fff3b5;border-color:#fff8;background:#2c1a55dd;box-shadow:0 0 18px #fff8}@keyframes cosmic-carrot{50%{filter:brightness(1.25);transform:translateY(-2px)}}
   .tab-bar{display:flex;gap:7px;margin:0 0 13px;padding:5px;border:1px solid var(--line);border-radius:14px;background:rgba(20,13,32,.88)}.tab-button{flex:1;border:1px solid transparent;border-radius:10px;padding:10px 6px;background:transparent;color:#aa98bd;font-size:10px;font-weight:800;cursor:pointer}.tab-button.active{color:#fff;border-color:rgba(190,139,255,.32);background:linear-gradient(135deg,rgba(143,88,208,.42),rgba(83,51,127,.38))}.extra-panel{padding:0 0 14px;margin-bottom:13px;overflow:hidden}.extra-list{display:grid;gap:8px;padding:0 14px}.upgrade-card,.leader-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid rgba(171,125,218,.18);border-radius:12px;background:linear-gradient(145deg,rgba(41,28,59,.8),rgba(24,16,38,.95))}.upgrade-card.locked{opacity:.58}.upgrade-card b{display:block;color:#f3eaff;font-size:11px}.upgrade-card small{display:block;margin-top:4px;color:#a99ab9;font-size:9px}.leader-row b{color:#d5b8ff;min-width:28px}.leader-row span{flex:1;font-size:11px}.leader-row strong{color:#f3d9a6;font-size:10px;white-space:nowrap}[hidden]{display:none!important}body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.22;background-image:radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent 100%),radial-gradient(1px 1px at 74% 8%,#d7b4ff 50%,transparent 100%),radial-gradient(1.5px 1.5px at 88% 62%,#fff 50%,transparent 100%);background-size:230px 190px,310px 260px,270px 230px}
   @media(max-width:760px){.tab-button{font-size:9px;padding:9px 3px}.upgrade-card{align-items:flex-start}}
-  </style>
+  
+/* Небольшие новогодние украшения — базовая палитра и интерфейс не меняются */
+.seasonal-garland{position:fixed;z-index:25;top:0;left:0;width:100%;height:27px;pointer-events:none;overflow:hidden}
+.seasonal-garland:before{content:"";position:absolute;left:-2%;top:-14px;width:104%;height:28px;border-bottom:2px solid rgba(220,205,190,.62);border-radius:0 0 50% 50%}
+.garland-bulbs{position:absolute;inset:0;display:flex;justify-content:space-around;align-items:flex-start;padding:0 2.5%}
+.garland-bulbs i{display:block;position:relative;width:9px;height:13px;margin-top:17px;border-radius:45% 45% 50% 50%;background:var(--bulb-color);box-shadow:0 0 8px var(--bulb-glow),0 0 15px var(--bulb-glow);animation:holiday-glow 2.2s ease-in-out infinite alternate}
+.garland-bulbs i:nth-child(3n){margin-top:20px}.garland-bulbs i:nth-child(2n){animation-delay:-.8s}
+.garland-bulbs i:before{content:"";position:absolute;width:5px;height:3px;left:2px;top:-3px;border-radius:2px 2px 0 0;background:#9a8b86}
+.clicker-hat{position:absolute;z-index:4;width:48px;height:37px;top:-17px;right:19px;transform:rotate(25deg);pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.clicker-hat:before{content:"";position:absolute;left:7px;top:1px;width:0;height:0;border-left:5px solid transparent;border-right:28px solid transparent;border-bottom:34px solid #c83d4b;transform:rotate(19deg)}
+.clicker-hat:after{content:"";position:absolute;left:1px;bottom:2px;width:43px;height:9px;border-radius:9px;background:#f4eee8;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.hat-pom{position:absolute;right:8px;top:-2px;width:10px;height:10px;border-radius:50%;background:#fff8ef;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.snowfall{position:fixed;z-index:24;inset:0;overflow:hidden;pointer-events:none}
+.snowflake{position:absolute;top:-12px;left:var(--snow-x);width:var(--snow-size);height:var(--snow-size);border-radius:50%;background:rgba(255,255,255,var(--snow-opacity));box-shadow:0 0 5px rgba(255,255,255,.35);animation:snow-drift var(--snow-duration) linear var(--snow-delay) infinite;will-change:transform}
+@keyframes holiday-glow{from{opacity:.62;filter:brightness(.85)}to{opacity:1;filter:brightness(1.3)}}
+@keyframes snow-drift{0%{transform:translate3d(0,-3vh,0)}50%{transform:translate3d(var(--snow-sway),50vh,0)}100%{transform:translate3d(calc(var(--snow-sway)*-.5),106vh,0)}}
+@media(prefers-reduced-motion:reduce){.garland-bulbs i,.snowflake{animation:none!important}.snowflake{display:none}}
+</style>
   <script src="https://telegram.org/js/telegram-web-app.js?65"></script>
   </head>
 <body>
+<div class="seasonal-garland" aria-hidden="true"><div class="garland-bulbs"><i style="--bulb-color:#ff6574;--bulb-glow:rgba(255,101,116,.65)"></i><i style="--bulb-color:#ffd36b;--bulb-glow:rgba(255,211,107,.65)"></i><i style="--bulb-color:#66d6a5;--bulb-glow:rgba(102,214,165,.65)"></i><i style="--bulb-color:#73baff;--bulb-glow:rgba(115,186,255,.65)"></i><i style="--bulb-color:#c49aff;--bulb-glow:rgba(196,154,255,.65)"></i><i style="--bulb-color:#ff6574;--bulb-glow:rgba(255,101,116,.65)"></i><i style="--bulb-color:#ffd36b;--bulb-glow:rgba(255,211,107,.65)"></i><i style="--bulb-color:#66d6a5;--bulb-glow:rgba(102,214,165,.65)"></i><i style="--bulb-color:#73baff;--bulb-glow:rgba(115,186,255,.65)"></i><i style="--bulb-color:#c49aff;--bulb-glow:rgba(196,154,255,.65)"></i><i style="--bulb-color:#ff6574;--bulb-glow:rgba(255,101,116,.65)"></i><i style="--bulb-color:#ffd36b;--bulb-glow:rgba(255,211,107,.65)"></i><i style="--bulb-color:#66d6a5;--bulb-glow:rgba(102,214,165,.65)"></i><i style="--bulb-color:#73baff;--bulb-glow:rgba(115,186,255,.65)"></i><i style="--bulb-color:#c49aff;--bulb-glow:rgba(196,154,255,.65)"></i></div></div>
+<div class="snowfall" id="snowfall" aria-hidden="true"></div>
   <div class="app-shell">
     <header class="topbar">
       <a class="brand" href="#top" aria-label="Uma Clicker — наверх">
@@ -186,7 +205,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
             <div class="orbit orbit-one"></div>
             <div class="orbit orbit-two"></div>
             <div class="spark spark-a">✦</div><div class="spark spark-b">✧</div><div class="spark spark-c">✦</div>
-            <button class="click-target" id="click-target" type="button" aria-label="Нажми, чтобы получить морковки">
+            <button class="click-target" id="click-target" type="button" aria-label="Нажми, чтобы получить морковки"><span class="clicker-hat" aria-hidden="true"><span class="hat-pom"></span></span>
               <span class="click-glow"></span>
               <span class="click-carrot">🥕</span>
               <span class="click-ring">CLICK!</span>
@@ -1012,7 +1031,25 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
     window.addEventListener("beforeunload", saveState);
   }
 
+  function initSeasonalSnow() {
+    const layer = document.getElementById("snowfall");
+    if (!layer || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const count = window.innerWidth < 600 ? 24 : 38;
+    for (let i = 0; i < count; i += 1) {
+      const flake = document.createElement("i");
+      flake.className = "snowflake";
+      flake.style.setProperty("--snow-x", (Math.random() * 100) + "vw");
+      flake.style.setProperty("--snow-size", (2 + Math.random() * 3.2) + "px");
+      flake.style.setProperty("--snow-opacity", (0.28 + Math.random() * 0.58).toFixed(2));
+      flake.style.setProperty("--snow-duration", (9 + Math.random() * 13) + "s");
+      flake.style.setProperty("--snow-delay", (-Math.random() * 20) + "s");
+      flake.style.setProperty("--snow-sway", (Math.random() * 70 - 35) + "px");
+      layer.appendChild(flake);
+    }
+  }
+
   function start() {
+    initSeasonalSnow();
     initTelegram();
     loadState();
     buildShop();
