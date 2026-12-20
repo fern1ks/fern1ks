@@ -411,19 +411,47 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
     "Обычная":"Common","Необычная":"Uncommon","Редкая":"Rare","Элитная":"Elite","Эпическая":"Epic","Легендарная":"Legendary","Мифическая":"Mythic","Божественная":"Divine",
     "Мечтает стать лучшей ума-мусуме Японии":"Dreams of becoming Japan’s top Uma Musume","Убегает вперёд и не оглядывается":"Runs ahead and never looks back","Оптимизм и фирменный Тейо-степ":"Optimism and the signature Teio step","Легенда скорости с безупречным стилем":"A speed legend with flawless style","Настоящая звезда и мастер сцены":"A true star and master of the stage","Невероятная выносливость и аппетит":"Incredible stamina and appetite","Хаос, юмор и непредсказуемая скорость":"Chaos, humor and unpredictable speed","Дерзкая гонщица с характером":"A bold racer with attitude","Всегда стремится быть первой":"Always strives to be first","Энергичный спринтер с мощным драйвом":"An energetic sprinter with a powerful drive","Спокойствие и точность на дистанции":"Calm and precision on the track","Мощь и настоящий боевой дух":"Power and true fighting spirit","Элегантность и королевская выносливость":"Elegance and royal stamina","Маска, стиль и чемпионский характер":"A mask, style and a champion’s spirit","Король сцены и великий артист":"King of the stage and a great performer","Хладнокровная сила и мощный финиш":"Cool-headed strength and a powerful finish","Императорская дисциплина и лидерство":"Imperial discipline and leadership","Железная воля и королевская грация":"Iron will and royal grace","Фанатка ума-мусуме до кончиков ушей":"An Uma Musume fan through and through","Спокойная тактика и неожиданное ускорение":"Calm tactics and a surprise burst of speed"
   };
+  Object.assign(translations, {
+    "🏠 Игра":"🏠 Game",
+    "✨ Улучшения":"✨ Upgrades",
+    "🏆 Лидерборд":"🏆 Leaderboard",
+    "✨ КОСМИЧЕСКИЕ УЛУЧШЕНИЯ":"✨ COSMIC UPGRADES",
+    "Статистика":"Statistics",
+    "СТАТИСТИКА":"STATISTICS",
+    "Магазин девочек":"Uma Musume shop",
+    "Количество покупки":"Purchase quantity",
+    "Тренировка":"Training",
+    "Старт тренировки":"Training start",
+    "Наверх":"Back to top",
+    "СТАРТ ТРЕНИРОВКИ":"TRAINING START",
+    "Нужно заработать ещё":"You need to earn more",
+    "Улучшение приобретено":"Upgrade purchased",
+    "Точно начать заново? Весь прогресс этой конюшни будет удалён.":"Start over? All progress in this stable will be permanently deleted.",
+    "Переродиться? Морковки и умы сбросятся, но доход навсегда вырастет на 20%.":"Rebirth? Your carrots and Uma will reset, but your income will permanently increase by 20%.",
+    "Весь прогресс этой конюшни будет удалён.":"All progress in this stable will be permanently deleted.",
+    "Сохранено":"Saved",
+    "Новый игрок начинает с 0 морковок.":"A new player starts with 0 carrots.",
+    "ПЕРЕРОДИТЬСЯ":"REBIRTH"
+  });
   const textOriginals = new WeakMap();
   const attrOriginals = new WeakMap();
   function translateText(value) {
     if (language === "ru") return value;
     if (translations[value] !== undefined) return translations[value];
-    return value.replace(/^(\d+) \/ (\d+) открыто$/, "$1 / $2 unlocked")
-      .replace(/^\+(.+) клик$/, "+$1 click")
-      .replace(/^\+(.+) \/ сек$/, "+$1 / sec")
-      .replace(/^Купить ×(.+)$/, "Buy ×$1")
+    return value
+      .replace(/^(.+), нажимай, зарабатывай морковки и открывай новых звёзд!$/, "$1, tap to earn carrots and unlock new stars!")
+      .replace(/^Чиби-девочка (.+)$/, "Uma Musume chibi: $1")
+      .replace(/^Нужно заработать ещё (.+) 🥕$/, "You need to earn $1 more 🥕")
+      .replace(/^Перерождение №(\d+)! Доход \+20% ✦$/, "Rebirth #$1! Income +20% ✦")
+      .replace(/^Улучшение приобретено: \+(\d+)%$/, "Upgrade purchased: +$1%")
       .replace(/^Пока тебя не было: /, "While you were away: ")
       .replace(/^Сила клика теперь /, "Click power is now ")
       .replace(/^Доход: /, "Income: ")
-      .replace(/ присоединилась ×/, " joined ×");
+      .replace(/^Купить ×(.+)$/, "Buy ×$1")
+      .replace(/^\+(.+) клик$/, "+$1 click")
+      .replace(/^\+(.+) \/ сек$/, "+$1 / sec")
+      .replace(/ присоединилась ×/, " joined ×")
+      .replace(/ /g, " ");
   }
   function applyLanguage() {
     document.documentElement.lang = language;
@@ -563,8 +591,8 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
   function incomePerSecond(){return state.owned.reduce((sum,n,i)=>sum+n*(characters[i].cps||0),0)*incomeMultiplier();}
   function clickPower(){return (1+state.owned[0]*(characters[0].click||1))*incomeMultiplier();}
   function rebirthRequirement(){return 1e15*Math.pow(10,state.reincarnations);}
-  function doRebirth(){if(state.totalEarned<rebirthRequirement()){showToast("Нужно заработать ещё "+formatNumber(rebirthRequirement()-state.totalEarned)+" 🥕");return;}if(!confirm("Переродиться? Морковки и умы сбросятся, но доход навсегда вырастет на 20%."))return;state.reincarnations++;state.carrots=0;state.owned=Array(characters.length).fill(0);saveState();render();showToast("Перерождение №"+state.reincarnations+"! Доход +20% ✦");}
-  function buyUpgrade(i){const u=upgradeCatalog[i];if(!u||state.upgrades.includes(i)||state.totalEarned<u.threshold||state.carrots<u.cost)return;state.carrots-=u.cost;state.upgrades.push(i);saveState();render();showToast("Улучшение приобретено: +"+Math.round(u.bonus*100)+"%");}
+  function doRebirth(){if(state.totalEarned<rebirthRequirement()){showToast((language==="en"?"You need to earn ":"Нужно заработать ещё ")+formatNumber(rebirthRequirement()-state.totalEarned)+" 🥕");return;}const promptText=language==="en"?"Rebirth? Your carrots and Uma will reset, but your income will permanently increase by 20%.":"Переродиться? Морковки и умы сбросятся, но доход навсегда вырастет на 20%.";if(!confirm(promptText))return;state.reincarnations++;state.carrots=0;state.owned=Array(characters.length).fill(0);saveState();render();showToast(language==="en"?"Rebirth #"+state.reincarnations+"! Income +20% ✦":"Перерождение №"+state.reincarnations+"! Доход +20% ✦");}
+  function buyUpgrade(i){const u=upgradeCatalog[i];if(!u||state.upgrades.includes(i)||state.totalEarned<u.threshold||state.carrots<u.cost)return;state.carrots-=u.cost;state.upgrades.push(i);saveState();render();showToast(language === "en" ? "Upgrade purchased: +"+Math.round(u.bonus*100)+"%" : "Улучшение приобретено: +"+Math.round(u.bonus*100)+"%");}
   function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
   function getPlayerId(){try{let id=localStorage.getItem(PLAYER_ID_KEY);if(!id){id=crypto.randomUUID();localStorage.setItem(PLAYER_ID_KEY,id);}return id;}catch(_){return "00000000-0000-4000-8000-000000000001";}}
   function currentPlayerName(){return String(tg?.initDataUnsafe?.user?.first_name||"Игрок").trim().slice(0,24)||"Игрок";}
@@ -1073,12 +1101,12 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
   }
 
   function resetGame() {
-    const confirmed = window.confirm("Точно начать заново? Весь прогресс этой конюшни будет удалён.");
+    const confirmed = window.confirm(language === "en" ? "Start over? All progress in this stable will be permanently deleted." : "Точно начать заново? Весь прогресс этой конюшни будет удалён.");
     if (!confirmed) return;
     state = freshState();
     saveState();
     render();
-    showToast("Новая тренировка началась! ✨");
+    showToast(language === "en" ? "A new training session has begun! ✨" : "Новая тренировка началась! ✨");
   }
 
   function initTelegram() {
@@ -1089,7 +1117,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
       tg.setHeaderColor?.("#0b0713");
       tg.setBackgroundColor?.("#0b0713");
       const firstName = tg.initDataUnsafe?.user?.first_name;
-      if (firstName) els.welcome.textContent = `${firstName}, нажимай, зарабатывай морковки и открывай новых звёзд!`;
+      if (firstName) els.welcome.textContent = language === "en" ? `${firstName}, tap to earn carrots and unlock new stars!` : `${firstName}, нажимай, зарабатывай морковки и открывай новых звёзд!`;
     } catch (error) {
       console.debug("Telegram WebApp bridge unavailable", error);
     }
