@@ -130,39 +130,36 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
   @media(max-width:760px){.tab-button{font-size:9px;padding:9px 3px}.upgrade-card{align-items:flex-start}}
   
 
-/* Тихая зимняя атмосфера: оформление игры остаётся прежним */
-.holiday-garland{height:25px;position:relative;margin:-7px 0 7px;pointer-events:none;opacity:.92}
-.holiday-garland:before{content:"";position:absolute;left:2%;right:2%;top:0;height:18px;border-top:1px solid rgba(218,202,183,.22);border-radius:50% 50% 0 0}
+
+.holiday-garland{height:30px;position:relative;margin:7px 0 12px;pointer-events:none;opacity:.95}
+.holiday-garland:before{content:"";position:absolute;left:2%;right:2%;top:0;height:20px;border-bottom:1px solid rgba(226,208,235,.35);border-radius:0 0 50% 50%}
 .holiday-lights{position:absolute;inset:0 3%;display:flex;justify-content:space-between}
-.holiday-lights i{position:relative;width:7px;height:10px;margin-top:8px;border-radius:2px 2px 5px 5px;background:var(--lamp);box-shadow:0 0 8px var(--lamp-glow);animation:lamp-soft 3.4s ease-in-out infinite alternate}
-.holiday-lights i:before{content:"";position:absolute;left:2px;top:-3px;width:3px;height:3px;border-radius:2px;background:#a89a91}
-.holiday-lights i:nth-child(2n){animation-delay:-1.7s}
+.holiday-lights i{position:relative;width:8px;height:11px;margin-top:12px;border-radius:3px 3px 5px 5px;background:var(--lamp);box-shadow:0 0 5px var(--lamp-glow),0 0 11px var(--lamp-glow);animation:lamp-soft 3.2s ease-in-out infinite alternate}
+.holiday-lights i:before{content:"";position:absolute;left:2px;top:-3px;width:4px;height:3px;border-radius:2px;background:#a89a91}
+.holiday-lights i:nth-child(2n){animation-delay:-1.6s}
 .snowfall{position:fixed;z-index:24;inset:0;overflow:hidden;pointer-events:none}
 .snowflake{position:absolute;top:-10px;left:var(--snow-x);width:var(--snow-size);height:var(--snow-size);border-radius:50%;background:rgba(245,249,255,var(--snow-opacity));box-shadow:0 0 4px rgba(220,235,255,.25);animation:snow-drift var(--snow-duration) linear var(--snow-delay) infinite;will-change:transform}
-.clicker-hat{position:absolute;z-index:4;width:43px;height:35px;top:17px;left:calc(50% + 14px);transform:rotate(24deg);pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
-.clicker-hat:before{content:"";position:absolute;left:8px;top:0;width:0;height:0;border-left:4px solid transparent;border-right:26px solid transparent;border-bottom:31px solid #bd3948;transform:rotate(18deg)}
-.clicker-hat:after{content:"";position:absolute;left:1px;bottom:2px;width:39px;height:8px;border-radius:8px;background:#f4eee9;box-shadow:0 1px 3px #0005}
-.hat-pom{position:absolute;right:7px;top:-3px;width:9px;height:9px;border-radius:50%;background:#fff8f1;box-shadow:0 1px 4px #0005}
-.click-carrot{width:118px;height:118px;display:grid;place-items:center;transform:rotate(-13deg);transition:transform .2s ease}
-.click-carrot svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 7px 7px rgba(0,0,0,.34))}
-.click-target:active .click-carrot{transform:rotate(-13deg) scale(1.13)}
-.click-target .click-carrot{font-size:0}
-.click-target.carrot-stage-1 .click-carrot svg{filter:drop-shadow(0 0 7px #f7bd65aa)}
-.click-target.carrot-stage-2 .click-carrot svg{filter:drop-shadow(0 0 9px #b58affbb)}
-.click-target.carrot-stage-3 .click-carrot svg{filter:drop-shadow(0 0 10px #69e4d5bb)}
-.click-target.carrot-stage-4 .click-carrot svg{filter:drop-shadow(0 0 11px #ffd36bbb)}
-.click-target.carrot-stage-5 .click-carrot svg{filter:drop-shadow(0 0 12px #f18bd3bb)}
-.click-target.carrot-stage-6 .click-carrot svg{filter:drop-shadow(0 0 13px #9eeaffcc)}
-@keyframes lamp-soft{from{opacity:.68}to{opacity:1}}
+.click-target{box-shadow:0 0 0 9px rgba(157,100,213,.09),0 0 28px rgba(190,139,255,.24),0 0 58px rgba(255,191,111,.14),0 17px 45px rgba(0,0,0,.35),inset 0 2px 18px rgba(255,255,255,.09)}
+.click-glow{inset:-17px;background:radial-gradient(circle,rgba(213,169,255,.34),rgba(255,198,115,.13) 42%,transparent 72%);filter:blur(4px);animation:pulse 3s ease-in-out infinite}
+.clicker-hat{position:absolute;z-index:5;top:24px;left:calc(50% + 5px);width:54px;height:43px;transform:rotate(19deg);pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.48))}
+.clicker-hat svg{display:block;width:100%;height:100%;overflow:visible}
+.tab-bar{position:relative;isolation:isolate}
+.tab-button{position:relative;z-index:1;transition:color .28s ease,background .32s ease,border-color .32s ease,transform .28s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.tab-button:active{transform:scale(.96)}
+.tab-button.active{transform:translateY(-1px);box-shadow:0 4px 16px rgba(161,105,222,.14),inset 0 1px rgba(255,255,255,.08)}
+[data-tab-panel]{transform-origin:top center}
+[data-tab-panel].tab-enter{animation:tab-enter .34s cubic-bezier(.2,.75,.25,1) both}
+@keyframes tab-enter{from{opacity:0;transform:translateY(12px) scale(.992);filter:blur(2px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes lamp-soft{from{opacity:.62;filter:brightness(.85)}to{opacity:1;filter:brightness(1.25)}}
 @keyframes snow-drift{0%{transform:translate3d(0,-2vh,0)}50%{transform:translate3d(var(--snow-sway),50vh,0)}100%{transform:translate3d(calc(var(--snow-sway)*-.45),105vh,0)}}
-@media(max-width:600px){.holiday-garland{margin-top:-3px}.click-carrot{width:108px;height:108px}}
-@media(prefers-reduced-motion:reduce){.holiday-lights i,.snowflake{animation:none!important}.snowflake{display:none}}
+@media(max-width:600px){.holiday-garland{margin:6px 0 10px}.clicker-hat{top:26px;left:calc(50% + 1px);width:52px;height:41px}}
+@media(prefers-reduced-motion:reduce){.holiday-lights i,.snowflake,[data-tab-panel].tab-enter{animation:none!important}.snowflake{display:none}.tab-button{transition:none}}
 </style>
   <script src="https://telegram.org/js/telegram-web-app.js?65"></script>
   </head>
 <body>
 <div class="snowfall" id="snowfall" aria-hidden="true"></div>
-  <div class="holiday-garland" aria-hidden="true"><div class="holiday-lights"><i style="--lamp:#e96d78;--lamp-glow:#e96d7866"></i><i style="--lamp:#e8c16c;--lamp-glow:#e8c16c66"></i><i style="--lamp:#72c6a0;--lamp-glow:#72c6a066"></i><i style="--lamp:#83b6e8;--lamp-glow:#83b6e866"></i><i style="--lamp:#e96d78;--lamp-glow:#e96d7866"></i><i style="--lamp:#e8c16c;--lamp-glow:#e8c16c66"></i><i style="--lamp:#72c6a0;--lamp-glow:#72c6a066"></i><i style="--lamp:#83b6e8;--lamp-glow:#83b6e866"></i><i style="--lamp:#e96d78;--lamp-glow:#e96d7866"></i><i style="--lamp:#e8c16c;--lamp-glow:#e8c16c66"></i><i style="--lamp:#72c6a0;--lamp-glow:#72c6a066"></i><i style="--lamp:#83b6e8;--lamp-glow:#83b6e866"></i><i style="--lamp:#e96d78;--lamp-glow:#e96d7866"></i></div></div>
+  
   <div class="app-shell">
     <header class="topbar">
       <a class="brand" href="#top" aria-label="Uma Clicker — наверх">
@@ -178,6 +175,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
       </div>
     </header>
 
+    <div class="holiday-garland" aria-hidden="true"><div class="holiday-lights"><i style="--lamp:#e96d78;--lamp-glow:#e96d7866"></i><i style="--lamp:#e8c16c;--lamp-glow:#e8c16c66"></i><i style="--lamp:#72c6a0;--lamp-glow:#72c6a066"></i><i style="--lamp:#83b6e8;--lamp-glow:#83b6e866"></i><i style="--lamp:#e96d78;--lamp-glow:#e96d7866"></i><i style="--lamp:#e8c16c;--lamp-glow:#e8c16c66"></i><i style="--lamp:#72c6a0;--lamp-glow:#72c6a066"></i><i style="--lamp:#83b6e8;--lamp-glow:#83b6e866"></i><i style="--lamp:#e96d78;--lamp-glow:#e96d7866"></i><i style="--lamp:#e8c16c;--lamp-glow:#e8c16c66"></i><i style="--lamp:#72c6a0;--lamp-glow:#72c6a066"></i><i style="--lamp:#83b6e8;--lamp-glow:#83b6e866"></i><i style="--lamp:#e96d78;--lamp-glow:#e96d7866"></i></div></div>
     <main id="top">
       <section class="welcome-row">
         <div>
@@ -217,7 +215,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
             <div class="orbit orbit-one"></div>
             <div class="orbit orbit-two"></div>
             <div class="spark spark-a">✦</div><div class="spark spark-b">✧</div><div class="spark spark-c">✦</div>
-            <button class="click-target" id="click-target" type="button" aria-label="Нажми, чтобы получить морковки"><span class="clicker-hat" aria-hidden="true"><span class="hat-pom"></span></span>
+            <button class="click-target" id="click-target" type="button" aria-label="Нажми, чтобы получить морковки"><span class="clicker-hat" aria-hidden="true"><svg viewBox="0 0 64 48"><path d="M8 34C13 20 24 6 39 5c10 0 12 9 8 19l-5 12Z" fill="#c93649" stroke="#8f2435" stroke-width="2"/><path d="M8 33c11 4 25 10 38 7 5-1 7-5 4-9-3-4-7-3-11-2-10 2-20-4-29-7-5-2-9 5-2 11Z" fill="#f8f1eb" stroke="#d8c9c4" stroke-width="2"/><circle cx="48" cy="5" r="6" fill="#fff8ef" stroke="#d8c9c4" stroke-width="1.5"/></svg></span>
               <span class="click-glow"></span>
               <span class="click-carrot">🥕</span>
               <span class="click-ring">CLICK!</span>
@@ -543,7 +541,20 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
   function renderLeaderboardRows(rows){const el=$("#leaderboard-list");if(!el)return;el.innerHTML=rows.slice(0,100).map((x,i)=>'<div class="leader-row"><b>#'+(i+1)+'</b><span>'+escapeHtml(x.player_name||x.name||"Игрок")+'</span><strong>🥕 '+formatNumber(Number(x.total_earned??x.earned)||0)+'</strong></div>').join("")||'<p class="stable-description">Пока здесь пусто — сыграй и попади в рейтинг!</p>';}
   async function renderLeaderboard(){const el=$("#leaderboard-list");if(!el)return;try{const response=await fetch(SUPABASE_URL+"/rest/v1/uma_leaderboard?select=player_name,total_earned,rebirths&order=total_earned.desc,updated_at.asc&limit=100",{headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY}});if(!response.ok)throw new Error("Leaderboard load "+response.status);leaderboardRows=await response.json();renderLeaderboardRows(leaderboardRows);}catch(error){console.debug("Global leaderboard load failed:",error);const rows=JSON.parse(localStorage.getItem(LEADERBOARD_KEY)||"[]");renderLeaderboardRows(rows.map(x=>({player_name:x.name,total_earned:x.earned})));}}
   function renderUpgrades(){const el=$("#upgrade-list");if(!el)return;el.innerHTML=upgradeCatalog.map((u,i)=>{const unlocked=state.totalEarned>=u.threshold,owned=state.upgrades.includes(i),title=language==="en"?u.en:u.ru;return '<article class="upgrade-card '+(unlocked?'':'locked')+'"><div><b>'+title+'</b><small>+'+Math.round(u.bonus*100)+'% · '+(language==='en'?'Unlock at':'Открытие при')+' '+formatNumber(u.threshold)+'</small></div><button class="buy-button" data-upgrade="'+i+'" '+(!unlocked||owned||state.carrots<u.cost?'disabled':'')+'>'+(owned?(language==='en'?'OWNED':'КУПЛЕНО'):(unlocked?'🥕 '+formatNumber(u.cost):(language==='en'?'LOCKED':'ЗАКРЫТО')) )+'</button></article>';}).join("");}
-  function setTab(t){document.querySelectorAll('[data-tab-panel]').forEach(x=>x.hidden=x.dataset.tabPanel!==t);document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===t));if(t==='leaderboard')renderLeaderboard();if(t==='upgrades')renderUpgrades();}
+  let tabTransitionTimer=0;
+  function setTab(t){
+    const panels=[...document.querySelectorAll("[data-tab-panel]")];
+    const next=panels.find(x=>x.dataset.tabPanel===t);
+    if(!next||(!next.hidden&&next.classList.contains("tab-enter")))return;
+    panels.forEach(x=>{x.hidden=x!==next;x.classList.remove("tab-enter");});
+    document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab===t));
+    void next.offsetWidth;
+    next.classList.add("tab-enter");
+    window.clearTimeout(tabTransitionTimer);
+    tabTransitionTimer=window.setTimeout(()=>next.classList.remove("tab-enter"),380);
+    if(t==="leaderboard")renderLeaderboard();
+    if(t==="upgrades")renderUpgrades();
+  }
 
   function totalOwned() {
     return state.owned.reduce((sum, amount) => sum + amount, 0);
@@ -1067,23 +1078,6 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
     });
     window.addEventListener("pagehide", saveState);
     window.addEventListener("beforeunload", saveState);
-  }
-
-  function initSeasonalSnow() {
-    const layer = document.getElementById("snowfall");
-    if (!layer || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const count = window.innerWidth < 600 ? 24 : 38;
-    for (let i = 0; i < count; i += 1) {
-      const flake = document.createElement("i");
-      flake.className = "snowflake";
-      flake.style.setProperty("--snow-x", (Math.random() * 100) + "vw");
-      flake.style.setProperty("--snow-size", (2 + Math.random() * 3.2) + "px");
-      flake.style.setProperty("--snow-opacity", (0.28 + Math.random() * 0.58).toFixed(2));
-      flake.style.setProperty("--snow-duration", (9 + Math.random() * 13) + "s");
-      flake.style.setProperty("--snow-delay", (-Math.random() * 20) + "s");
-      flake.style.setProperty("--snow-sway", (Math.random() * 70 - 35) + "px");
-      layer.appendChild(flake);
-    }
   }
 
   function initSeasonalSnow(){
