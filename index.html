@@ -154,6 +154,22 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
 @keyframes snow-drift{0%{transform:translate3d(0,-2vh,0)}50%{transform:translate3d(var(--snow-sway),50vh,0)}100%{transform:translate3d(calc(var(--snow-sway)*-.45),105vh,0)}}
 @media(max-width:600px){.holiday-garland{margin:6px 0 10px}.clicker-hat{top:26px;left:calc(50% + 1px);width:52px;height:41px}}
 @media(prefers-reduced-motion:reduce){.holiday-lights i,.snowflake,[data-tab-panel].tab-enter{animation:none!important}.snowflake{display:none}.tab-button{transition:none}}
+
+/* Clicker artwork fixes */
+.click-carrot{position:relative;z-index:2;width:122px;height:122px;display:grid;place-items:center;font-size:0;line-height:0;transform:rotate(-13deg);transition:transform .2s ease}
+.click-carrot svg{display:block;width:100%;height:100%;max-width:122px;max-height:122px;overflow:visible}
+.click-target:active .click-carrot{transform:rotate(-13deg) scale(1.13)}
+.click-glow{z-index:0}
+.click-ring{z-index:4}
+.clicker-hat{position:absolute;z-index:5;top:-29px;right:5px;left:auto;width:88px;height:67px;transform:rotate(18deg);pointer-events:none;filter:drop-shadow(0 5px 5px rgba(0,0,0,.42))}
+.clicker-hat svg{display:block;width:100%;height:100%;overflow:visible}
+.season-badge[data-league="0"]{border-color:rgba(185,160,214,.28)}
+.season-badge[data-league="1"]{border-color:rgba(196,132,91,.58);background:linear-gradient(145deg,rgba(119,74,43,.27),rgba(40,28,47,.65))}
+.season-badge[data-league="2"]{border-color:rgba(190,205,220,.58);background:linear-gradient(145deg,rgba(77,94,117,.25),rgba(40,28,47,.65))}
+.season-badge[data-league="3"]{border-color:rgba(245,198,103,.62);background:linear-gradient(145deg,rgba(121,89,39,.25),rgba(40,28,47,.65))}
+.season-badge[data-league="4"]{border-color:rgba(241,139,211,.7);background:linear-gradient(145deg,rgba(111,47,105,.3),rgba(40,28,47,.65));box-shadow:0 0 24px rgba(241,139,211,.12)}
+@media(max-width:600px){.click-carrot{width:112px;height:112px}.clicker-hat{top:-25px;right:2px;width:82px;height:63px}}
+
 </style>
   <script src="https://telegram.org/js/telegram-web-app.js?65"></script>
   </head>
@@ -183,7 +199,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
           <h1>СОБЕРИ СВОЮ <em>КОМАНДУ</em></h1>
           <p class="welcome-sub" id="welcome-sub">Нажимай, зарабатывай морковки и открывай новых звёзд!</p>
         </div>
-        <div class="season-badge"><span>🏆</span><small>ЛИГА</small><b>НОВИЧОК</b></div>
+        <div class="season-badge" id="season-badge" data-league="0"><span id="league-icon">🌱</span><small id="league-label">ЛИГА</small><b id="league-name">НОВИЧОК</b></div>
       </section>
 
       <section class="stats-strip" aria-label="Статистика">
@@ -215,7 +231,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
             <div class="orbit orbit-one"></div>
             <div class="orbit orbit-two"></div>
             <div class="spark spark-a">✦</div><div class="spark spark-b">✧</div><div class="spark spark-c">✦</div>
-            <button class="click-target" id="click-target" type="button" aria-label="Нажми, чтобы получить морковки"><span class="clicker-hat" aria-hidden="true"><svg viewBox="0 0 64 48"><path d="M8 34C13 20 24 6 39 5c10 0 12 9 8 19l-5 12Z" fill="#c93649" stroke="#8f2435" stroke-width="2"/><path d="M8 33c11 4 25 10 38 7 5-1 7-5 4-9-3-4-7-3-11-2-10 2-20-4-29-7-5-2-9 5-2 11Z" fill="#f8f1eb" stroke="#d8c9c4" stroke-width="2"/><circle cx="48" cy="5" r="6" fill="#fff8ef" stroke="#d8c9c4" stroke-width="1.5"/></svg></span>
+            <button class="click-target" id="click-target" type="button" aria-label="Нажми, чтобы получить морковки"><span class="clicker-hat" aria-hidden="true"><svg viewBox="0 0 100 76" aria-hidden="true"><path d="M16 57C22 34 39 10 63 8c14-1 18 12 12 28L65 61Z" fill="#c92f43" stroke="#8f2032" stroke-width="3"/><path d="M27 27C42 18 59 12 69 17" fill="none" stroke="#f57c86" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M12 52C27 53 53 68 75 60c8-3 13-9 8-15-5-7-13-4-20-2-16 5-31-8-45-10-12-2-17 13-6 19Z" fill="#fff7ef" stroke="#dacbc5" stroke-width="3"/><path d="M21 51C39 56 56 66 78 57" fill="none" stroke="#e5d7cf" stroke-width="2" stroke-linecap="round"/><circle cx="79" cy="9" r="9" fill="#fffaf4" stroke="#ded0ca" stroke-width="2"/><circle cx="76" cy="6" r="2" fill="#fff"/></svg></span>
               <span class="click-glow"></span>
               <span class="click-carrot">🥕</span>
               <span class="click-ring">CLICK!</span>
@@ -523,9 +539,25 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
     const extras=stage>=2?'<path d="M25 42l-4-5m69 13 5-5M28 82l-6 2m69 3 6 3" stroke="'+p.light+'" stroke-width="2.5" stroke-linecap="round"/><circle cx="87" cy="31" r="3" fill="'+p.light+'"/><circle cx="28" cy="27" r="2" fill="#fff2b0"/>':"";
     const crown=stage>=4?'<path d="M37 24l7-9 9 8 8-12 8 12 9-8 6 9" fill="none" stroke="'+p.light+'" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>':"";
     const svg='<svg viewBox="0 0 120 130" role="img" aria-label="'+labels[stage]+'" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="carrotBody" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+p.light+'"/><stop offset=".48" stop-color="'+p.body+'"/><stop offset="1" stop-color="'+p.dark+'"/></linearGradient></defs>'+extras+crown+'<path d="M58 39 C37 23 37 8 45 8 C54 8 58 20 60 28 C61 12 72 1 79 7 C85 13 75 28 64 38 C77 25 94 27 94 36 C93 44 76 44 62 42 C47 49 29 43 30 35 C31 27 47 29 58 39Z" fill="'+p.leaf+'" stroke="'+p.leaf2+'" stroke-width="2.5" stroke-linejoin="round"/><path d="M60 37Q57 20 46 12M62 37Q70 16 78 11M61 39Q79 31 89 34" fill="none" stroke="'+p.leaf2+'" stroke-width="2" stroke-linecap="round"/><path d="'+carrotPath+'" fill="url(#carrotBody)" stroke="'+p.dark+'" stroke-width="2.5"/>'+veins+'<path d="M47 42Q39 50 42 59" fill="none" stroke="#fff4d5" stroke-width="4" stroke-linecap="round" opacity=".55"/>'+ (stage>=3?'<path d="M57 100l3 5 5-2-2 6 4 4-7 0-3 6-2-6-6-1 5-4-1-6 5 3Z" fill="'+p.light+'" opacity=".9"/>':"")+'</svg>';
-    const carrot=el.querySelector(".click-carrot");if(carrot&&carrot.dataset.stage!==String(stage)){carrot.innerHTML=svg;carrot.dataset.stage=String(stage);}
-    else if(carrot&&!carrot.innerHTML)carrot.innerHTML=svg;
+    const carrot=el.querySelector(".click-carrot");if(carrot&&(carrot.dataset.stage!==String(stage)||!carrot.querySelector("svg"))){carrot.innerHTML=svg;carrot.dataset.stage=String(stage);}
     const ring=el.querySelector(".click-ring");if(ring)ring.textContent=labels[stage];
+  }
+  const leagueLevels = [
+    { threshold: 0, icon: "🌱", ru: "НОВИЧОК", en: "ROOKIE" },
+    { threshold: 1e9, icon: "🥉", ru: "БРОНЗОВАЯ", en: "BRONZE" },
+    { threshold: 1e15, icon: "🥈", ru: "СЕРЕБРЯНАЯ", en: "SILVER" },
+    { threshold: 1e20, icon: "🥇", ru: "ЗОЛОТАЯ", en: "GOLD" },
+    { threshold: 1e24, icon: "👑", ru: "ЧЕМПИОН", en: "CHAMPION" }
+  ];
+  function updateLeagueBadge() {
+    const levelIndex = leagueLevels.reduce((index, item, i) => state.totalEarned >= item.threshold ? i : index, 0);
+    const level = leagueLevels[levelIndex];
+    const badge = $("#season-badge");
+    if (!badge) return;
+    badge.dataset.league = String(levelIndex);
+    $("#league-icon").textContent = level.icon;
+    $("#league-name").textContent = language === "en" ? level.en : level.ru;
+    $("#league-label").textContent = language === "en" ? "LEAGUE" : "ЛИГА";
   }
   function incomeMultiplier(){return Math.pow(1.2,state.reincarnations)*(1+upgradeBonus());}
   function incomePerSecond(){return state.owned.reduce((sum,n,i)=>sum+n*(characters[i].cps||0),0)*incomeMultiplier();}
@@ -571,23 +603,34 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
 
   function formatNumber(value, digits = 1) {
     const n = Math.max(0, Number(value) || 0);
+    const locale = language === "en" ? "en-US" : "ru-RU";
     const units = [
-      [1e15, "квдрлн"], [1e12, "трлн"], [1e9, "млрд"], [1e6, "млн"], [1e3, "тыс"]
+      { threshold: 1e33, ru: "дециллн", en: "decillion" },
+      { threshold: 1e30, ru: "нониллн", en: "nonillion" },
+      { threshold: 1e27, ru: "октиллн", en: "octillion" },
+      { threshold: 1e24, ru: "септиллн", en: "septillion" },
+      { threshold: 1e21, ru: "секстиллн", en: "sextillion" },
+      { threshold: 1e18, ru: "квинтиллн", en: "quintillion" },
+      { threshold: 1e15, ru: "квадриллн", en: "quadrillion" },
+      { threshold: 1e12, ru: "трлн", en: "trillion" },
+      { threshold: 1e9, ru: "млрд", en: "billion" },
+      { threshold: 1e6, ru: "млн", en: "million" },
+      { threshold: 1e3, ru: "тыс", en: "thousand" }
     ];
-    for (const [threshold, suffix] of units) {
-      if (n >= threshold) {
-        const scaled = n / threshold;
+    for (const unit of units) {
+      if (n >= unit.threshold) {
+        const scaled = n / unit.threshold;
         const maxFractionDigits = scaled >= 100 ? 0 : scaled >= 10 ? 1 : digits;
-        return `${scaled.toLocaleString(language === "en" ? "en-US" : "ru-RU", { maximumFractionDigits: maxFractionDigits })} ${language === "en" ? ({ "квдрлн":"Q", "трлн":"T", "млрд":"B", "млн":"M", "тыс":"K" }[suffix]) : suffix}`;
+        return scaled.toLocaleString(locale, { maximumFractionDigits: maxFractionDigits }) + " " + (language === "en" ? unit.en : unit.ru);
       }
     }
-    return Math.floor(n).toLocaleString(language === "en" ? "en-US" : "ru-RU");
+    return Math.floor(n).toLocaleString(locale, { maximumFractionDigits: 0 });
   }
 
   function formatRate(value) {
+    const locale = language === "en" ? "en-US" : "ru-RU";
     if (value >= 1000) return formatNumber(value);
-    if (value > 0 && value < 1) return value.toLocaleString(language === "en" ? "en-US" : "ru-RU", { maximumFractionDigits: 2 });
-    return Math.floor(value).toLocaleString("ru-RU");
+    return Number(value || 0).toLocaleString(locale, { maximumFractionDigits: value > 0 && value < 1 ? 2 : 0 });
   }
 
   function buildShop() {
@@ -640,6 +683,7 @@ h1 em { color:#c28cff; font-style:normal; text-shadow:0 0 28px rgba(175,113,255,
     els.totalOwned.textContent = formatNumber(owned, 0);
     els.totalEarned.textContent = formatNumber(state.totalEarned);
     updateCarrotVisual();
+    updateLeagueBadge();
     $("#rebirth-requirement").textContent=formatNumber(rebirthRequirement());
     const unlocked = unlockedCharacters();
     document.querySelector(".stable-heading .count-chip").textContent = characters.length;
